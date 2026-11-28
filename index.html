@@ -32,7 +32,7 @@ h1{font:400 clamp(34px,7vw,58px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;
 .meter i{display:block;height:100%;background:#1a0b2e;border-radius:3px}
 .tabs{position:sticky;top:0;z-index:6;background:#1a0b2e;border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tab{font:600 15px Inter,sans-serif;white-space:nowrap;padding:14px 14px 12px;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);cursor:pointer}
+.tab{flex:0 0 auto;font:600 15px Inter,sans-serif;white-space:nowrap;padding:14px 14px 12px;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);cursor:pointer}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
 .warn{background:var(--card);border-bottom:1px solid var(--line);padding-block:14px}
 .warn h2,.sec h2{font:400 22px/1.1 Anton,Impact,sans-serif;color:var(--orange);margin:0 0 8px;letter-spacing:.02em}
@@ -88,6 +88,23 @@ main{padding-block:6px 60px}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
 footer a{color:var(--orange)}
 .small{font-size:13px}
+.mapinha{display:block;position:relative;width:100%;max-width:520px;margin-top:8px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0e1736;cursor:pointer}
+.mapinha svg{display:block;width:100%;height:auto;aspect-ratio:2.4/1}
+.mapinha span{position:absolute;left:6px;bottom:6px;font:600 11px/1.3 Inter,sans-serif;background:rgba(20,10,36,.85);color:var(--soft);padding:2px 7px;border-radius:6px}
+.semmapa{font-size:13px;color:var(--soft);margin:6px 0 0}
+.foto{position:relative;margin:8px 0 0;max-width:520px}
+.foto img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+.foto button{position:absolute;right:6px;top:6px;font:600 12px Inter,sans-serif;border:0;border-radius:999px;padding:5px 10px;background:rgba(20,10,36,.85);color:var(--ink);cursor:pointer}
+.links button{font:600 13px Inter,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--card2);cursor:pointer}
+.links button:hover{border-color:var(--pink)}
+.mapa{overflow:auto;max-height:82vh;border:1px solid var(--line);border-radius:14px;background:#0e1736;margin-top:8px;overscroll-behavior:contain}
+.mapa svg{display:block;height:auto}
+.bolha{cursor:pointer}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:8px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#mapaLista{position:fixed;left:0;right:0;bottom:0;z-index:9;max-height:55vh;overflow:auto;margin:0 auto;max-width:980px;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px #000c}
+#mapaLista .lh{position:sticky;top:0;z-index:1;align-items:center}
+#mapaLista .lh button{font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
 @media(max-width:600px){.sky{grid-template-columns:repeat(3,minmax(0,1fr))}.big,.big small{text-align:left}}
 </style>
 </head>
@@ -97,7 +114,7 @@ footer a{color:var(--orange)}
     <div class="top">
       <div>
         <h1>GTA VI · GUIA DE LEONIDA</h1>
-        <p class="sub">Missões secundárias, armas únicas e carros raros. Marque o que já fez: fica salvo neste aparelho.</p>
+        <p class="sub">Missões secundárias, armas únicas e carros raros, cada um com o lugar no mapa. Marque o que já fez: fica salvo neste aparelho.</p>
       </div>
       <div class="big"><span id="nFeito">0</span>/<span id="nTotal">0</span><small>missões feitas</small></div>
     </div>
@@ -107,6 +124,7 @@ footer a{color:var(--orange)}
 
 <nav class="tabs band" aria-label="Seções"><div class="wrap" role="tablist">
   <button class="tab" role="tab" data-t="missoes" aria-selected="true">Missões</button>
+  <button class="tab" role="tab" data-t="mapa" aria-selected="false">Mapa</button>
   <button class="tab" role="tab" data-t="armas" aria-selected="false">Armas únicas</button>
   <button class="tab" role="tab" data-t="carros" aria-selected="false">Carros raros</button>
   <button class="tab" role="tab" data-t="rapidos" aria-selected="false">10 mais rápidos</button>
@@ -131,6 +149,30 @@ footer a{color:var(--orange)}
   </div></div>
   <main class="band"><div class="wrap" id="lista"></div></main>
 </section>
+
+<section id="p-mapa" hidden><main class="band"><div class="wrap">
+  <p class="intro">Mapa desenhado por mim, fora de escala: mostra a região e o bairro, não o ponto exato (para o ponto exato, use o vídeo). Toque num número para ver o que tem ali. Círculo tracejado = só se sabe a região.</p>
+  <div class="row1">
+    <div class="seg" id="segTipo" role="group" aria-label="Mostrar">
+      <button type="button" data-k="" aria-pressed="true">Tudo</button>
+      <button type="button" data-k="m" aria-pressed="false">Missões</button>
+      <button type="button" data-k="a" aria-pressed="false">Armas</button>
+      <button type="button" data-k="c" aria-pressed="false">Carros</button>
+    </div>
+    <div class="seg" role="group" aria-label="Tamanho do mapa">
+      <button type="button" id="zMenos" aria-label="Afastar">−</button>
+      <button type="button" id="zMais" aria-label="Aproximar">+</button>
+    </div>
+  </div>
+  <div class="leg"><span><i style="background:#ff3d8b"></i>Missões</span><span><i style="background:#ffb84d"></i>Armas</span><span><i style="background:#2fe0c2"></i>Carros</span><span><i style="background:#f6eefc"></i>Misturado</span><span>✓ = tudo feito ali</span></div>
+  <h2 class="chtitle">LEONIDA</h2>
+  <div class="mapa" id="mapaL"></div>
+  <h2 class="chtitle">VICE CITY DE PERTO</h2>
+  <div class="mapa" id="mapaV"></div>
+</div></main></section>
+<div class="line" id="mapaLista" hidden></div>
+<input type="file" id="arqFoto" accept="image/*" hidden>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
 <section id="p-armas" hidden><main class="band"><div class="wrap">
   <p class="intro">As armas únicas são versões especiais (pintura e nome próprios). No mapa aparecem com ícone de pistola dourada. Os guias contam uns 130; estas são as que já têm local confirmado. Para ver o lugar, use "Ver no YouTube".</p>
@@ -165,7 +207,7 @@ footer a{color:var(--orange)}
   Carros: <a href="https://gtascoop.com/guides/gta-6-rare-car-locations/">GTA Scoop</a>, <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/">AllThings</a> e <a href="https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list">Leonida Players</a>.
   Velocidade: <a href="https://timesaver.gg/tools/gta-6/cars/fastest">Timesaver</a> e <a href="https://www.dexerto.com/wikis/gta-6/fastest-cars/">Dexerto</a>.</p>
   <p class="small">Os guias ainda estão sendo completados e discordam em alguns pontos; quando discordam, a nota avisa. "Troféu E&M" = conta para o troféu dos Estranhos e Malucos. Sem spoiler: onde há escolha, só avisa que existe.
-  Os nomes em português são do República DG ou meus; o jogo pode usar outros. Imagens e mapas ficam nos sites dos guias (botão "Ver no guia").</p>
+  Os nomes em português são do República DG ou meus; o jogo pode usar outros. Os mapas daqui são desenhados por mim e aproximados (não são o mapa do jogo); as imagens dos guias ficam nos sites deles (botão "Ver no guia"). O botão "Pôr meu print" guarda a sua foto só neste aparelho.</p>
   <p class="small"><button type="button" class="tog" id="zerar">Desmarcar tudo</button></p>
 </div></footer>
 
@@ -388,6 +430,79 @@ const DICAS = [
  ['Velocidade dos carros','Ainda ninguém mediu a velocidade máxima de verdade. O ranking usa o atributo "Velocidade" do próprio jogo (0 a 10). Um guia põe o Truffade Thrax no topo (8,7), mas os outros nem o listam.']
 ];
 
+// Mapa desenhado (28/11/2026): posições APROXIMADAS, fora de escala. Não é o mapa do jogo.
+// [id, regex (texto sem acento, minúsculo), mapa 'L' Leonida | 'V' Vice City, x, y, rótulo, região, tipo, âncora, lx, ly]
+// tipo: R região (área), C condado (área), t cidade (ponto), p lugar (ponto)
+// âncora do rótulo: 'l' texto à direita do ponto, 'r' à esquerda, 'c' centrado acima
+const LUGARES = [
+ // ---- Leonida ----
+ ['vc','vice city','L',886,728,'VICE CITY','vc','R','c',888,835],
+ ['pg','gellhorn','L',232,262,'Port Gellhorn','pg','t','c'],
+ ['kelly','kelly county','L',270,175,'Kelly County','pg','C','c',270,118],
+ ['autodromo','autodromo','L',118,222,'Autódromo','pg','p','c'],
+ ['mckittrick','mckittrick','L',165,170,'Fazenda McKittrick','pg','p','c'],
+ ['pines','scattered pines','L',305,208,'Scattered Pines','pg','p','l'],
+ ['mud','thrillbilly','L',372,168,'Thrillbilly Mud Club','pg','p','l'],
+ ['wildhog','wild hog','L',430,128,'Wild Hog Airfield','pg','p','l'],
+ ['mk','mount kalaga','L',650,195,'MOUNT KALAGA','mk','R','c',640,92],
+ ['lummox','lummox','L',575,225,'Lummox County','mk','C','c',560,330],
+ ['grayson','grayson','L',608,262,'Grayson','mk','t','l'],
+ ['millport','millport','L',520,212,'Millport','mk','t','c'],
+ ['tallaloko','tallaloko','L',668,138,'Lago Tallaloko','mk','p','r'],
+ ['hyde','hyde island','L',712,142,'Hyde Island','mk','p','l'],
+ ['amb','ambrosia','L',700,512,'Ambrosia','amb','t','r'],
+ ['bikers','leste de ambrosia|final chapter|motoqueiros','L',742,535,'Motoqueiros','amb','p','l'],
+ ['leonard','leonard county','L',825,398,'Leonard County','amb','C','c',820,350],
+ ['freddie','norte do lago leonida','L',772,410,'Norte do lago','amb','p','r'],
+ ['lago','(?<!norte do )lago leonida','L',772,470,'Lago Leonida','amb','p','c'],
+ ['sundown','sundown|waning sands','L',868,432,'Sundown Airfield','amb','p','c'],
+ ['belville','belville','L',884,622,'Belville','amb','t','r'],
+ ['gr','grassrivers','L',730,742,'GRASSRIVERS','mar','R','c',728,708],
+ ['mariana','mariana county','L',715,850,'Mariana County','mar','C','c',735,862],
+ ['cottonmouth','cottonmouth','L',768,668,'Cottonmouth Lake','mar','p','c'],
+ ['pelican','pelican valley','L',684,782,'Pelican Valley','mar','p','l'],
+ ['wetman','wetman','L',648,748,'Wetman Bay','mar','p','r'],
+ ['gullet','gullet','L',716,815,'Gullet Marsh','mar','p','l'],
+ ['keys','leonida keys','L',620,958,'LEONIDA KEYS','mar','R','c',560,930],
+ ['hamlet','hamlet','L',768,928,'Hamlet','mar','t','l'],
+ ['capri','capri','L',722,944,'Capri','mar','t','c'],
+ ['lento','key lento|rusty anchor','L',650,960,'Key Lento','mar','t','c',650,990],
+ ['bigpine','big pine','L',566,969,'Big Pine','mar','p','c',566,994],
+ ['permit','permit keys','L',482,973,'Permit Keys','mar','p','r'],
+ // ---- Vice City (mapa de perto) ----
+ ['autoworld','leonida auto world','V',60,62,'Leonida Auto World','vc','p','l'],
+ ['norte','norte de vice city','V',300,70,'Norte de Vice City','vc','p','c'],
+ ['peacock','peacock','V',430,140,'Peacock Estates','vc','p','c'],
+ ['laperle','la perle','V',430,265,'La Perle','vc','t','c'],
+ ['salton','salton','V',250,300,'Salton','vc','t','c'],
+ ['rockridge','rockridge','V',350,372,'Rockridge','vc','t','c'],
+ ['vcia','vcia|aeroporto','V',170,450,'Aeroporto (VCIA)','vc','p','c'],
+ ['crosstown','crosstown|mirimar','V',335,490,'Crosstown','vc','t','c'],
+ ['bayside','bayside','V',528,445,'Bayside','vc','t','r'],
+ ['oeste','^oeste de vice city','V',82,560,'Oeste','vc','p','c'],
+ ['balsero','balsero','V',95,590,'Balsero','vc','t','l'],
+ ['downtown','downtown','V',488,560,'Downtown','vc','t','c'],
+ ['littlecuba','little cuba','V',355,625,'Little Cuba','vc','t','c'],
+ ['stockyard','stockyard','V',215,705,'Stockyard','vc','t','c'],
+ ['tequesta','tequesta','V',490,705,'Tequesta','vc','t','c'],
+ ['southside','southside','V',330,830,'Southside','vc','t','c'],
+ ['sul','sul de vice city','V',430,900,'Sul de Vice City','vc','p','c'],
+ ['southvd','south vice-dale','V',165,935,'South Vice-Dale','vc','p','c'],
+ ['porto','port vice city','V',652,596,'Port Vice City','vc','p','c',652,640],
+ ['dalton','dalton island','V',720,150,'Dalton Island','vc','p','r'],
+ ['casandova','casandova','V',680,228,'Casandova','vc','p','r'],
+ ['waxman','waxman','V',722,300,'Waxman Island','vc','p','r'],
+ ['rialto','rialto','V',662,360,'Rialto Islands','vc','p','r'],
+ ['vespucci','vespucci','V',722,405,'Vespucci Island','vc','p','r'],
+ ['washington','washington island','V',668,455,'Washington Island','vc','p','r'],
+ ['starfish','starfish','V',722,512,'Starfish Island','vc','p','r'],
+ ['leaflinks','leaf links','V',832,168,'Leaf Links','vc','p','l'],
+ ['vicebeach','vice beach','V',836,320,'Vice Beach','vc','t','l'],
+ ['oceanbeach','ocean beach|atlantic avenue','V',846,540,'Ocean Beach','vc','t','l'],
+ ['suloceanb','sul de ocean beach','V',852,662,'Sul de Ocean Beach','vc','p','l'],
+ ['catalan','catalan key|oceanarium','V',792,872,'Catalan Key','vc','p','c',792,800],
+];
+
 const CAPS = [[1,'Capítulo 1'],[2,'Capítulo 2'],[3,'Capítulo 3'],[4,'Capítulo 4'],[0,'Qualquer']];
 const QUEM = {J:['Jason','j'],L:['Lucia','l'],JL:['Jason e Lucia','jl']};
 const AV = {perde:'Perdível',prazo:'Tempo limitado',noite:'Só à noite'};
@@ -396,13 +511,136 @@ const GUIA_A = 'https://screenrant.com/gta-6-unique-weapons-locations/';
 const GUIA_C = 'https://gtascoop.com/guides/gta-6-rare-car-locations/';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent('GTA 6 ' + q);
-const links = (q, guia) => `<div class="links"><a class="yt" href="${yt(q)}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="${guia}" target="_blank" rel="noopener">Ver no guia</a></div>`;
+const links = (q, guia, id) => `<div class="links"><a class="yt" href="${yt(q)}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="${guia}" target="_blank" rel="noopener">Ver no guia</a>${id ? `<button type="button" data-foto="${id}">📷 ${fotos.has(id) ? 'Trocar meu print' : 'Pôr meu print'}</button>` : ''}</div>`;
+// ---------- mapa desenhado (aproximado) ----------
+const LG = LUGARES.map(l => ({id: l[0], re: new RegExp(l[1]), mapa: l[2], x: l[3], y: l[4], rot: l[5], reg: l[6], tipo: l[7], anc: l[8], lx: l[9], ly: l[10]}));
+const LGid = Object.fromEntries(LG.map(l => [l.id, l]));
+const ehArea = l => l.tipo === 'R' || l.tipo === 'C';
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const semA = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function pinsDe(txt) {
+  const s = semA(txt || ''), ach = [];
+  for (const l of LG) { const m = l.re.exec(s); if (m) ach.push([m.index, l]); }
+  ach.sort((a, b) => a[0] - b[0]);
+  let ps = ach.map(a => a[1]);
+  const pts = ps.filter(l => !ehArea(l));
+  ps = ps.filter(l => {
+    if (ehArea(l)) return !pts.some(p => p.reg === l.reg);
+    if (l.tipo === 't') return !pts.some(p => p.tipo === 'p' && p.mapa === l.mapa && dist(p, l) < 130);
+    return true;
+  });
+  const fim = [];
+  for (const l of ps) if (!fim.some(f => f.mapa === l.mapa && !ehArea(f) && !ehArea(l) && dist(f, l) < 40)) fim.push(l);
+  return fim;
+}
+const proj = l => l.mapa === 'V' ? {x: 840 + l.x * .09, y: 670 + l.y * .12} : {x: l.x, y: l.y};
+function rotulos(mapa) {
+  return LG.filter(l => l.mapa === mapa).map(l => {
+    const area = ehArea(l), x = l.lx ?? l.x, y = l.ly ?? l.y;
+    let ax = x, ay = y, an = 'middle';
+    if (l.lx == null) { if (l.anc === 'l') { ax = x + 24; ay = y + 5; an = 'start'; } else if (l.anc === 'r') { ax = x - 24; ay = y + 5; an = 'end'; } else { ay = area ? y : y - 30; } }
+    const st = l.tipo === 'R' ? 'font-family="Anton,Impact,sans-serif" font-size="26" letter-spacing="1" fill="#ffb84d" fill-opacity=".9"'
+      : l.tipo === 'C' ? 'font-family="Inter,sans-serif" font-size="14" font-style="italic" fill="#b9a8d4"'
+      : l.tipo === 't' ? 'font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#efe6fb"'
+      : 'font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#d6cbea"';
+    return (area ? '' : `<circle cx="${l.x}" cy="${l.y}" r="3.5" fill="#b9a8d4"/>`) +
+      `<text x="${ax}" y="${ay}" text-anchor="${an}" ${st} stroke="#120a26" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(l.rot)}</text>`;
+  }).join('');
+}
+function baseL() {
+  const keys = [[766,930,24,8,-8],[722,946,26,8,-6],[650,961,40,10,-4],[598,966,22,7,-2],[566,970,26,8,0],[522,972,22,7,0],[482,974,26,8,2],[440,973,20,6,4]]
+    .map(k => `<ellipse cx="${k[0]}" cy="${k[1]}" rx="${k[2]}" ry="${k[3]}" transform="rotate(${k[4]} ${k[0]} ${k[1]})" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>`).join('');
+  return `<rect width="1000" height="1000" fill="#0e1736"/>
+  <path d="M0,0 H905 L905,140 C915,260 930,380 945,500 C958,600 962,680 945,760 C930,820 900,860 860,890 C830,910 800,915 780,905 C750,890 725,860 700,830 C670,795 640,760 620,720 C595,670 580,610 570,560 C560,505 545,450 525,405 C505,360 485,330 455,312 C420,292 380,282 330,280 C270,278 210,272 150,276 C100,280 60,285 0,292 Z" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>
+  <ellipse cx="650" cy="180" rx="150" ry="95" fill="#3a2c62" opacity=".7"/>
+  <path d="M560,215 l25,-40 l25,40 M610,195 l30,-50 l30,50 M680,215 l22,-36 l22,36" fill="none" stroke="#6b5a99" stroke-width="3"/>
+  <ellipse cx="730" cy="752" rx="100" ry="88" fill="#214a4c" opacity=".55"/>
+  <ellipse cx="700" cy="140" rx="48" ry="24" fill="#16295c" stroke="#2b4a8a" stroke-width="2"/>
+  <ellipse cx="712" cy="142" rx="11" ry="6" fill="#2c2452"/>
+  <ellipse cx="772" cy="470" rx="56" ry="46" fill="#16295c" stroke="#2b4a8a" stroke-width="2"/>
+  <ellipse cx="768" cy="668" rx="30" ry="17" fill="#16295c" stroke="#2b4a8a" stroke-width="2"/>
+  ${keys}
+  <g fill="none" stroke="#7a68aa" stroke-width="3" stroke-opacity=".55" stroke-linecap="round">
+   <path d="M885,790 C900,650 900,500 895,380 C890,250 880,120 875,0"/>
+   <path d="M0,240 C120,236 200,250 232,252 C330,256 450,262 600,262 C700,262 800,255 890,250"/>
+   <path d="M700,512 C760,580 820,640 870,700"/>
+   <path d="M600,262 C640,340 680,430 700,512"/>
+   <path d="M640,742 C720,740 790,738 845,736"/>
+   <path d="M860,790 C820,860 790,900 766,930 L722,946 L650,961 L566,970 L482,974"/>
+  </g>
+  <rect x="842" y="672" width="88" height="116" rx="22" fill="#ff3d8b" fill-opacity=".3" stroke="#ff3d8b" stroke-opacity=".7" stroke-width="2"/>
+  ${rotulos('L')}`;
+}
+function baseV() {
+  const ilha = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>`;
+  return `<rect width="1000" height="1000" fill="#0e1736"/>
+  <path d="M0,0 H600 C590,150 575,300 585,420 C590,520 560,620 565,720 C570,820 590,900 610,1000 H0 Z" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>
+  <path d="M790,40 C810,25 845,28 858,45 L880,690 C874,725 842,735 822,705 Z" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>
+  ${ilha(720,150,34,16)}${ilha(680,228,30,14)}${ilha(722,300,34,15)}${ilha(662,360,32,14)}${ilha(722,405,34,15)}${ilha(668,455,32,14)}${ilha(722,512,38,17)}${ilha(792,872,46,62)}
+  <rect x="600" y="578" width="105" height="36" rx="10" fill="#2c2452" stroke="#4a3a7a" stroke-width="2"/>
+  <rect x="805" y="140" width="50" height="60" rx="14" fill="#2f5a3a" opacity=".8"/>
+  <rect x="425" y="520" width="125" height="90" rx="12" fill="#ff3d8b" fill-opacity=".28"/>
+  <g fill="#4a3a7a"><rect x="105" y="425" width="135" height="11" rx="3"/><rect x="115" y="468" width="120" height="11" rx="3"/></g>
+  <g fill="none" stroke="#7a68aa" stroke-width="4" stroke-opacity=".55" stroke-linecap="round">
+   <path d="M470,0 V1000"/><path d="M0,600 H570"/><path d="M0,300 H585"/>
+   <path d="M585,300 H805"/><path d="M582,500 H812"/><path d="M575,810 C650,830 720,850 760,860"/>
+   <path d="M560,595 H605"/><path d="M820,60 L860,690"/>
+  </g>
+  ${rotulos('V')}`;
+}
+const COR = {m: '#ff3d8b', a: '#ffb84d', c: '#2fe0c2'};
+function mini(pins, cor) {
+  if (!pins.length) return '<p class="semmapa">📍 Sem ponto no mapa: veja o vídeo</p>';
+  const V = pins.every(p => p.mapa === 'V');
+  const pts = pins.map(p => ({...(V ? {x: p.x, y: p.y} : proj(p)), r: ehArea(p) ? (p.tipo === 'R' ? 62 : 78) : 0, p}));
+  const pad = 46;
+  let x1 = Math.min(...pts.map(p => p.x - p.r)) - pad, x2 = Math.max(...pts.map(p => p.x + p.r)) + pad;
+  let y1 = Math.min(...pts.map(p => p.y - p.r)) - pad, y2 = Math.max(...pts.map(p => p.y + p.r)) + pad;
+  let w = Math.max(x2 - x1, V ? 320 : 280), h = Math.max(y2 - y1, w / 2.4);
+  w = Math.min(1000, Math.max(w, h * 2.4)); h = w / 2.4;
+  const x0 = Math.max(0, Math.min(1000 - w, (x1 + x2 - w) / 2)), y0 = Math.max(0, Math.min(1000 - h, (y1 + y2 - h) / 2));
+  const k = w / 340;
+  const svg = pts.map(p => p.r
+    ? `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${cor}" fill-opacity=".16" stroke="${cor}" stroke-width="${3 * k}" stroke-dasharray="${9 * k} ${7 * k}"/>`
+    : `<circle cx="${p.x}" cy="${p.y}" r="${17 * k}" fill="${cor}" fill-opacity=".3"/><circle cx="${p.x}" cy="${p.y}" r="${8 * k}" fill="${cor}" stroke="#fff" stroke-width="${2.6 * k}"/>`).join('');
+  return `<button type="button" class="mapinha" data-lugar="${pins[0].id}" aria-label="Ver ${esc(pins.map(p => p.rot).join(', '))} no mapa grande">
+    <svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><use href="#b${V ? 'V' : 'L'}"/>${svg}</svg>
+    <span>${V ? 'Vice City' : 'Leonida'} · aproximado · toque para ampliar</span></button>`;
+}
+// ---------- prints do próprio jogador (ficam só neste aparelho) ----------
+const fotos = new Map();
+let db = null;
+const abrirDB = () => new Promise((ok, er) => { const r = indexedDB.open('gta6-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => er(r.error); });
+const gravarFoto = (id, blob) => new Promise((ok, er) => { const tx = db.transaction('f', 'readwrite'); const st = tx.objectStore('f'); blob ? st.put(blob, id) : st.delete(id); tx.oncomplete = ok; tx.onerror = () => er(tx.error); });
+const reduzir = file => new Promise((ok, er) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const s = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u); c.toBlob(b => b ? ok(b) : er(new Error('blob')), 'image/jpeg', .85); };
+  im.onerror = () => { URL.revokeObjectURL(u); er(new Error('img')); };
+  im.src = u;
+});
+async function iniciarFotos() {
+  try { db = await abrirDB(); const r = db.transaction('f').objectStore('f').openCursor();
+    r.onsuccess = () => { const c = r.result; if (c) { fotos.set(c.key, URL.createObjectURL(c.value)); c.continue(); } else if (fotos.size) tudo(); };
+  } catch (e) { db = null; }
+}
+const foto = (id, nome) => fotos.has(id) ? `<figure class="foto"><a href="${fotos.get(id)}" target="_blank" rel="noopener"><img src="${fotos.get(id)}" alt="Seu print: ${esc(nome)}" loading="lazy"></a><button type="button" data-tirar="${id}">Tirar print</button></figure>` : '';
 const K = 'gta6-missoes-v1';
 let feito = new Set();
 try { feito = new Set(JSON.parse(localStorage.getItem(K) || '[]')); } catch (e) {}
 const salvar = () => { try { localStorage.setItem(K, JSON.stringify([...feito])); } catch (e) {} };
 const M = D.map((r, i) => ({id: 'm' + i, cap: r[0], linha: r[1], pt: r[2], en: r[3], quem: r[4], av: r[5], onde: r[6], premio: r[7], nota: r[8], tro: r[9]}));
+const ITENS = [
+  ...M.map(m => ({id: m.id, tipo: 'm', nome: m.pt, txt: m.onde})),
+  ...ARMAS.map((a, i) => ({id: 'a' + i, tipo: 'a', nome: a[0], txt: a[1] + '. ' + a[2]})),
+  ...CARROS_TOP.map((c, i) => ({id: 'c' + i, tipo: 'c', nome: c[0], txt: c[3] + '. ' + c[4]})),
+];
+for (const it of ITENS) it.pins = pinsDe(it.txt);
+const ITid = Object.fromEntries(ITENS.map(it => [it.id, it]));
+const PR = RAPIDOS.map(r => pinsDe(r[3]));
 let fCap = null, fProt = '', soPerde = false, escFeito = false, q = '';
+let fTipo = '', zoom = innerWidth < 700 ? 2.6 : 1, lugarSel = null;
 const ck = (id, nome) => `<button type="button" class="ck" data-id="${id}" aria-label="Marcar ${esc(nome)}" aria-pressed="${feito.has(id)}">${feito.has(id) ? '✓' : ''}</button>`;
 
 function topo() {
@@ -436,7 +674,7 @@ function lista() {
         h += `<div class="m${feito.has(m.id) ? ' feito' : ''}" id="${m.id}">${ck(m.id, m.pt)}
           <div><div class="nm">${esc(m.pt)}<span class="en">${esc(m.en)}</span></div>${tg.length ? `<div class="tags">${tg.join('')}</div>` : ''}
           <p class="info"><b>Onde:</b> ${esc(m.onde)}</p><p class="info"><b>Prêmio:</b> ${esc(m.premio)}</p>${m.nota ? `<p class="info">${esc(m.nota)}</p>` : ''}
-          ${links(m.en.split(' / ')[0] + ' mission', GUIA_M)}</div></div>`;
+          ${foto(m.id, m.pt)}${mini(ITid[m.id].pins, COR.m)}${links(m.en.split(' / ')[0] + ' mission', GUIA_M, m.id)}</div></div>`;
       }
       h += '</div>';
     }
@@ -446,25 +684,99 @@ function lista() {
 function extras() {
   const fa = ARMAS.filter((a, i) => true);
   document.getElementById('lst-armas').innerHTML = `<div class="lh"><b>Armas únicas</b><span>${ARMAS.filter((a, i) => feito.has('a' + i)).length}/${ARMAS.length}</span></div>` +
-    ARMAS.map((a, i) => `<div class="m${feito.has('a' + i) ? ' feito' : ''}">${ck('a' + i, a[0])}<div><div class="nm">${esc(a[0])}</div>
+    ARMAS.map((a, i) => `<div class="m${feito.has('a' + i) ? ' feito' : ''}" id="a${i}">${ck('a' + i, a[0])}<div><div class="nm">${esc(a[0])}</div>
       <div class="tags"><span class="tg">${esc(a[1])}</span>${a[4] ? `<span class="tg">Cap. ${a[4]}</span>` : ''}</div>
-      <p class="info"><b>Onde:</b> ${esc(a[2])}</p><p class="info"><b>Como:</b> ${esc(a[3])}</p>${links(a[0].replace(/\(.*\)/, '') + ' unique weapon location', GUIA_A)}</div></div>`).join('');
+      <p class="info"><b>Onde:</b> ${esc(a[2])}</p><p class="info"><b>Como:</b> ${esc(a[3])}</p>${foto('a' + i, a[0])}${mini(ITid['a' + i].pins, COR.a)}${links(a[0].replace(/\(.*\)/, '') + ' unique weapon location', GUIA_A, 'a' + i)}</div></div>`).join('');
   document.getElementById('lst-carros').innerHTML = `<div class="lh"><b>Carros raros</b><span>${CARROS_TOP.filter((c, i) => feito.has('c' + i)).length}/${CARROS_TOP.length}</span></div>` +
-    CARROS_TOP.map((c, i) => `<div class="m${feito.has('c' + i) ? ' feito' : ''}">${ck('c' + i, c[0])}<div><div class="nm">${esc(c[0])}<span class="en">${esc(c[1])}</span></div>
+    CARROS_TOP.map((c, i) => `<div class="m${feito.has('c' + i) ? ' feito' : ''}" id="c${i}">${ck('c' + i, c[0])}<div><div class="nm">${esc(c[0])}<span class="en">${esc(c[1])}</span></div>
       <div class="tags"><span class="tg">${esc(c[3])}</span>${c[2] !== '—' ? `<span class="tg">${esc(c[2])}</span>` : ''}</div>
-      <p class="info">${esc(c[4])}</p>${links(c[0] + ' location', GUIA_C)}</div></div>`).join('');
+      <p class="info">${esc(c[4])}</p>${foto('c' + i, c[0])}${mini(ITid['c' + i].pins, COR.c)}${links(c[0] + ' location', GUIA_C, 'c' + i)}</div></div>`).join('');
   document.getElementById('lst-ganhos').innerHTML = CARROS_GANHOS.map((c, i) => `<div class="m${feito.has('g' + i) ? ' feito' : ''}">${ck('g' + i, c[0])}<div><div class="nm">${esc(c[0])}</div><p class="info">${esc(c[1])}</p></div></div>`).join('');
   document.getElementById('lst-rapidos').innerHTML = RAPIDOS.map((r, i) => `<div class="rank"><div class="pos">${i + 1}</div>
     <div><div class="nm">${esc(r[0])}<span class="en">${esc(r[1])}</span></div><div class="speed"><i style="width:${parseFloat(r[2].replace(',', '.')) * 10}%"></i></div>
-    <p class="info"><b>Raros:</b> ${esc(r[3])}</p>${links(r[0] + ' location', GUIA_C)}</div><div class="nota">${esc(r[2])}</div></div>`).join('');
+    <p class="info"><b>Raros:</b> ${esc(r[3])}</p>${PR[i].length ? mini(PR[i], COR.c) : ''}${links(r[0] + ' location', GUIA_C)}</div><div class="nota">${esc(r[2])}</div></div>`).join('');
+}
+function bolha(l, its, sel) {
+  const n = its.length, tipos = new Set(its.map(i => i.tipo)), cor = tipos.size === 1 ? COR[its[0].tipo] : '#f6eefc';
+  const ok = its.every(i => feito.has(i.id)), r = 14 + Math.min(10, Math.sqrt(n) * 2.2);
+  return `<g class="bolha" data-lugar="${l.id}" role="button" tabindex="0" aria-label="${esc(l.rot)}: ${n}">
+    ${ehArea(l) ? `<circle cx="${l.x}" cy="${l.y}" r="${r + 13}" fill="none" stroke="${cor}" stroke-width="2.5" stroke-dasharray="7 5"/>` : ''}
+    <circle cx="${l.x}" cy="${l.y}" r="${r}" fill="${cor}" fill-opacity="${ok ? .55 : 1}" stroke="${sel ? '#fff' : '#120a26'}" stroke-width="${sel ? 5 : 3}"/>
+    <text x="${l.x}" y="${l.y + 5.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#120a26">${ok ? '✓' : n}</text></g>`;
+}
+function grupos() {
+  const g = new Map();
+  for (const it of ITENS) { if (fTipo && it.tipo !== fTipo) continue;
+    for (const p of it.pins) { if (!g.has(p.id)) g.set(p.id, []); if (!g.get(p.id).includes(it)) g.get(p.id).push(it); } }
+  return g;
+}
+function mapas() {
+  const g = grupos();
+  for (const mp of ['L', 'V']) {
+    let s = '';
+    for (const [id, its] of g) { const l = LGid[id]; if (l.mapa === mp) s += bolha(l, its, lugarSel === id); }
+    document.getElementById('mapa' + mp).innerHTML = `<svg viewBox="0 0 1000 1000" style="width:${zoom * 100}%" role="img" aria-label="Mapa de ${mp === 'L' ? 'Leonida' : 'Vice City'}"><use href="#b${mp}"/>${s}</svg>`;
+  }
+  document.querySelectorAll('#segTipo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === fTipo));
+  listaLugar();
+}
+const TIPO_N = {m: 'Missão', a: 'Arma única', c: 'Carro raro'};
+function listaLugar() {
+  const box = document.getElementById('mapaLista');
+  if (!lugarSel || document.getElementById('p-mapa').hidden) { box.hidden = true; return; }
+  const l = LGid[lugarSel], its = grupos().get(lugarSel) || [];
+  let extra = '';
+  if (lugarSel === 'vc') extra = '<p class="info" style="padding:10px 14px;margin:0">Estes só dizem "Vice City". Os que têm bairro estão no mapa de Vice City de perto, logo abaixo.</p>';
+  box.innerHTML = `<div class="lh"><b>${esc(l.rot)} · ${its.length}</b><button type="button" id="fecharLugar">Fechar</button></div>${extra}` +
+    its.map(it => `<div class="m${feito.has(it.id) ? ' feito' : ''}">${ck(it.id, it.nome)}<div><div class="nm">${esc(it.nome)}<span class="en">${TIPO_N[it.tipo]}</span></div>
+      <p class="info">${esc(it.txt)}</p><div class="links"><button type="button" data-goto="${it.id}">Ver na lista</button></div></div></div>`).join('');
+  box.hidden = false;
+}
+function focar(id) {
+  const l = LGid[id]; if (!l) return;
+  lugarSel = id; mapas();
+  const c = document.getElementById('mapa' + l.mapa), sv = c.querySelector('svg'), lado = sv.getBoundingClientRect().width;
+  c.scrollLeft = l.x / 1000 * lado - c.clientWidth / 2; c.scrollTop = l.y / 1000 * lado - c.clientHeight / 2;
+  const py = c.getBoundingClientRect().top + l.y / 1000 * lado - c.scrollTop;
+  window.scrollTo({top: Math.max(0, scrollY + py - innerHeight * .3), behavior: 'smooth'});
+}
+function irPara(id) {
+  const t = id[0] === 'm' ? 'missoes' : id[0] === 'a' ? 'armas' : 'carros';
+  if (t === 'missoes') { fCap = null; fProt = ''; soPerde = false; escFeito = false; q = ''; document.getElementById('busca').value = ''; syncBotoes(); }
+  lugarSel = null; abrir(t); tudo();
+  const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 function videos() {
   document.getElementById('lst-videos').innerHTML = VIDEOS.map(v => `<div class="vid"><button type="button" class="tela" data-v="${esc(v[0])}" aria-label="Assistir ${esc(v[1])}">
     <img src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ASSISTIR</span></button><p><b>${esc(v[1])}</b>${esc(v[2])}</p></div>`).join('');
   document.getElementById('lst-dicas').innerHTML = DICAS.map(d => `<div class="dica"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join('');
 }
-function tudo() { topo(); lista(); extras(); }
+function tudo() { topo(); lista(); extras(); mapas(); }
+const arq = document.getElementById('arqFoto');
+let fotoAlvo = null;
+arq.onchange = async () => {
+  const f = arq.files[0], id = fotoAlvo; if (!f || !id) return;
+  try { if (!db) throw new Error('db'); const b = await reduzir(f); await gravarFoto(id, b);
+    if (fotos.has(id)) URL.revokeObjectURL(fotos.get(id)); fotos.set(id, URL.createObjectURL(b)); tudo();
+  } catch (e) { alert('Não deu para guardar o print neste navegador (modo anônimo?).'); }
+};
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.bolha'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lugarSel = g.dataset.lugar; mapas(); } });
 document.addEventListener('click', e => {
+  const fb = e.target.closest('[data-foto]');
+  if (fb) { fotoAlvo = fb.dataset.foto; arq.value = ''; arq.click(); return; }
+  const tf = e.target.closest('[data-tirar]');
+  if (tf) { const id = tf.dataset.tirar; (db ? gravarFoto(id, null) : Promise.resolve()).then(() => { if (fotos.has(id)) URL.revokeObjectURL(fotos.get(id)); fotos.delete(id); tudo(); }); return; }
+  const mi = e.target.closest('.mapinha');
+  if (mi) { fTipo = ''; abrir('mapa'); focar(mi.dataset.lugar); return; }
+  const bo = e.target.closest('.bolha');
+  if (bo) { lugarSel = lugarSel === bo.dataset.lugar ? null : bo.dataset.lugar; mapas(); return; }
+  if (e.target.closest('#fecharLugar')) { lugarSel = null; mapas(); return; }
+  const go = e.target.closest('[data-goto]');
+  if (go) { irPara(go.dataset.goto); return; }
+  const tk = e.target.closest('#segTipo button');
+  if (tk) { fTipo = tk.dataset.k; mapas(); return; }
+  if (e.target.closest('#zMais')) { zoom = Math.min(4, +(zoom * 1.5).toFixed(2)); mapas(); return; }
+  if (e.target.closest('#zMenos')) { zoom = Math.max(1, +(zoom / 1.5).toFixed(2)); mapas(); return; }
   const b = e.target.closest('.ck');
   if (b) { const id = b.dataset.id; feito.has(id) ? feito.delete(id) : feito.add(id); salvar(); tudo(); return; }
   const tela = e.target.closest('.tela');
@@ -482,8 +794,13 @@ document.addEventListener('click', e => {
 });
 function abrir(t) {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  for (const s of ['missoes', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
+  for (const s of ['missoes', 'mapa', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  if (t === 'mapa' && !lugarSel) for (const [mp, cx, cy] of [['L', 700, 620], ['V', 500, 450]]) {
+    const c = document.getElementById('mapa' + mp), lado = c.scrollWidth;
+    c.scrollLeft = cx / 1000 * lado - c.clientWidth / 2; c.scrollTop = cy / 1000 * lado - c.clientHeight / 2;
+  }
+  listaLugar();
 }
 function syncBotoes() {
   document.querySelectorAll('#segProt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === fProt));
@@ -498,8 +815,9 @@ document.getElementById('zerar').onclick = () => {
   if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Clique de novo para confirmar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Desmarcar tudo'; }, 4000); return; }
   feito.clear(); salvar(); b.dataset.conf = ''; b.textContent = 'Desmarcar tudo'; tudo();
 };
-tudo(); videos();
-const h0 = location.hash.slice(1); if (['armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
+document.getElementById('defs').innerHTML = `<defs><g id="bL">${baseL()}</g><g id="bV">${baseV()}</g></defs>`;
+tudo(); videos(); iniciarFotos();
+const h0 = location.hash.slice(1); if (['mapa', 'armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
 }
 </script>
 </body>
