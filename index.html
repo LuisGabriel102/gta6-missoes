@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GTA VI · Guia de Leonida</title>
+<meta name="theme-color" content="#1a0b2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -177,6 +182,48 @@ footer a{color:var(--orange)}
 #qrBox svg{background:#fff;padding:8px;border-radius:8px;max-width:260px;width:100%;height:auto}
 #qrBox textarea{width:100%;min-height:70px;font:12px monospace;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px}
 .pdesc{font-size:13px;margin:4px 0 6px;color:var(--ink)}
+.gi{display:block;width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#baixo{display:none}
+#mapaWrap{position:relative}
+#mapaFab{position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:8px}
+#mapaFab button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(26,11,46,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #000a}
+#mapaFab button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.folha{position:fixed;left:0;right:0;bottom:0;z-index:1200;max-height:62vh;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px #000c;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.folha .alca{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 8px}
+.folha .fx{position:sticky;top:0;float:right;font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);padding:6px 12px;cursor:pointer;z-index:2}
+.folha .pop b{font-size:17px}
+.folha .pi .ck{width:34px;height:34px}
+#maisSheet button.tab{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 4px;color:var(--ink);font-size:16px}
+.inib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.inib button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink);cursor:pointer;font:600 14px Inter,sans-serif}
+.inib button b{display:block;font:400 28px/1.1 Anton,Impact,sans-serif;color:var(--orange)}
+.inib .meter{background:var(--card2);margin-top:6px}
+.inib .meter i{background:var(--teal)}
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.cartao .tog{margin-top:8px}
+@media(max-width:760px){
+  header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px}
+  header .sub,header .sky{display:none}
+  h1{font-size:24px}
+  .big{font-size:26px}.big small{font-size:11px}
+  .top{flex-wrap:nowrap;align-items:center}
+  nav.tabs{display:none}
+  #baixo{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1100;background:#1a0b2e;border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom,0px)}
+  #baixo button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;border:0;background:none;color:var(--soft);font:600 11px Inter,sans-serif;cursor:pointer}
+  #baixo button[aria-current=true]{color:var(--pink)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .folha{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  body.modoMapa header,body.modoMapa footer,body.modoMapa #p-mapa .intro{display:none}
+  body.modoMapa #p-mapa main{padding:0}
+  body.modoMapa #p-mapa .wrap{max-width:none}
+  body.modoMapa #mapaLeaf{height:calc(100dvh - 58px - env(safe-area-inset-bottom,0px));min-height:0;margin:0;border:0;border-radius:0}
+  body.modoMapa #mapaCtl{display:none}
+  body.modoMapa.ctlAberto #mapaCtl{display:block;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:1150;max-height:70vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px #000c;padding:12px 14px}
+  body.modoMapa{padding-bottom:0}
+  .ck{width:34px;height:34px}
+}
+#mapaCtl .fx{display:none}
+@media(max-width:760px){body.modoMapa.ctlAberto #mapaCtl .fx{display:inline-block;float:right;font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);padding:6px 12px}}
 @media(max-width:600px){.sky{grid-template-columns:repeat(3,minmax(0,1fr))}.big,.big small{text-align:left}}
 </style>
 </head>
@@ -195,6 +242,7 @@ footer a{color:var(--orange)}
 </header>
 
 <nav class="tabs band" aria-label="Seções"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-t="inicio" aria-selected="false">Início</button>
   <button class="tab" role="tab" data-t="missoes" aria-selected="true">Missões</button>
   <button class="tab" role="tab" data-t="mapa" aria-selected="false">Mapa</button>
   <button class="tab" role="tab" data-t="colec" aria-selected="false">Colecionáveis</button>
@@ -204,6 +252,19 @@ footer a{color:var(--orange)}
   <button class="tab" role="tab" data-t="rapidos" aria-selected="false">10 mais rápidos</button>
   <button class="tab" role="tab" data-t="videos" aria-selected="false">Vídeos e dicas</button>
 </div></nav>
+
+<section id="p-inicio" hidden><main class="band"><div class="wrap">
+  <h2 class="chtitle">ONDE VOCÊ ESTÁ</h2>
+  <div class="cartao" id="iniHist"></div>
+  <div id="iniGate"></div>
+  <h2 class="chtitle">FAÇA LOGO</h2>
+  <div class="chips" id="iniUrg"></div>
+  <h2 class="chtitle">SEU PROGRESSO</h2>
+  <div class="inib" id="iniProg"></div>
+  <h2 class="chtitle">CAPÍTULOS</h2>
+  <div class="sky" id="iniSky" style="margin-top:8px"></div>
+  <p class="small" style="margin-top:16px">Dica: no celular, toque em "Compartilhar" (iPhone) ou no menu ⋮ (Android) e escolha "Adicionar à tela inicial". O guia vira um app e abre até sem internet.</p>
+</div></main></section>
 
 <section id="p-missoes">
   <div class="warn band"><div class="wrap">
@@ -228,6 +289,7 @@ footer a{color:var(--orange)}
 
 <section id="p-mapa" hidden><main class="band"><div class="wrap">
   <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. Toque num número para ver e marcar o que tem ali. Círculo tracejado = só se sabe a região; o resto fica no ponto ou no bairro citado pelos guias.</p>
+  <div id="mapaCtl"><button type="button" class="fx" id="ctlFechar">Fechar</button>
   <div class="row1">
     <div class="seg" id="segTipo" role="group" aria-label="Mostrar">
       <button type="button" data-k="" aria-pressed="true">Tudo</button>
@@ -245,7 +307,15 @@ footer a{color:var(--orange)}
   <div id="buscaRes"></div>
   <details class="camadas" id="camadasBox"><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). Aproxime o mapa para ver os ícones.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
   <div class="leg"><span><i style="background:#ff3d8b"></i>Missões</span><span><i style="background:#ffb84d"></i>Armas</span><span><i style="background:#2fe0c2"></i>Carros</span><span>● pontinhos = colecionáveis e atividades (cor da categoria)</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
-  <div id="mapaLeaf"></div>
+  </div>
+  <div id="mapaWrap"><div id="mapaLeaf"></div>
+    <div id="mapaFab">
+      <button type="button" id="fabBusca" aria-label="Buscar lugar"><i class="gi" style="--i:url(vendor/gi/magnifying-glass.svg)"></i></button>
+      <button type="button" id="fabCam" aria-label="Camadas e filtros"><i class="gi" style="--i:url(vendor/gi/stack.svg)"></i></button>
+      <button type="button" id="fabCalor" aria-label="Mapa de calor do que falta" aria-pressed="false"><i class="gi" style="--i:url(vendor/gi/flame.svg)"></i></button>
+      <button type="button" id="fabMarcar" aria-label="Marcar meu ponto" aria-pressed="false"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i></button>
+    </div>
+  </div>
 </div></main></section>
 
 <section id="p-colec" hidden><main class="band"><div class="wrap">
@@ -297,6 +367,22 @@ footer a{color:var(--orange)}
   <div id="lst-dicas"></div>
 </div></main></section>
 
+<nav id="baixo" aria-label="Navegação">
+  <button type="button" data-t="inicio"><i class="gi" style="--i:url(vendor/gi/house.svg)"></i>Início</button>
+  <button type="button" data-t="missoes"><i class="gi" style="--i:url(vendor/gi/scroll-unfurled.svg)"></i>Missões</button>
+  <button type="button" data-t="mapa"><i class="gi" style="--i:url(vendor/gi/treasure-map.svg)"></i>Mapa</button>
+  <button type="button" data-t="colec"><i class="gi" style="--i:url(vendor/gi/gems.svg)"></i>Coleção</button>
+  <button type="button" data-t="mais"><i class="gi" style="--i:url(vendor/gi/hamburger-menu.svg)"></i>Mais</button>
+</nav>
+<div class="folha" id="folha" hidden><div class="alca"></div><button type="button" class="fx" id="folhaX">Fechar</button><div id="folhaC"></div></div>
+<div class="folha" id="maisSheet" hidden><div class="alca"></div><button type="button" class="fx" data-fechar="maisSheet">Fechar</button>
+  <button type="button" class="tab" data-t="trofeus"><i class="gi" style="--i:url(vendor/gi/trophy.svg)"></i>Troféus e 100%</button>
+  <button type="button" class="tab" data-t="armas"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Armas únicas</button>
+  <button type="button" class="tab" data-t="carros"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Carros raros</button>
+  <button type="button" class="tab" data-t="rapidos"><i class="gi" style="--i:url(vendor/gi/backward-time.svg)"></i>10 mais rápidos</button>
+  <button type="button" class="tab" data-t="videos"><i class="gi" style="--i:url(vendor/gi/checklist.svg)"></i>Vídeos e dicas</button>
+</div>
+
 <footer class="band"><div class="wrap">
   <p>Juntado em 28/11/2026, nove dias depois do lançamento. Missões: <a href="https://game-checklists.com/gta6/side-missions-checklist/">Game-Checklists</a> (a base),
   <a href="https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/">PowerPyx</a>, <a href="https://gta6vibe.app/guides/gta-6-strangers-and-freaks/">GTA6Vibe</a>,
@@ -309,7 +395,7 @@ footer a{color:var(--orange)}
   <h2 class="chtitle" style="font-size:22px">LEVAR MEU PROGRESSO PARA OUTRO APARELHO</h2>
   <div class="ferr"><button type="button" class="tog" id="bExport">Gerar link / QR code</button><button type="button" class="tog" id="bBaixar">Baixar arquivo de backup</button><label class="tog" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar de arquivo<input type="file" id="arqBackup" accept=".json,application/json" hidden></label></div>
   <div id="qrBox"></div>
-  <p class="small">Mais créditos: pontos sem volta e prazos das missões, <a href="https://github.com/dividedby/leonida-log">leonida-log</a> (MIT); rodovias e nomes do mapa oficial, <a href="https://github.com/enkerewpo/leonida-online-map">Leonida Online Map</a> (MIT); segredos, <a href="https://github.com/obileonardo/thevicefiles">The Vice Files</a> (CC BY-NC 4.0, uso sem fins lucrativos); ícones <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC BY 4.0); <a href="https://github.com/Leaflet/Leaflet.markercluster">Leaflet.markercluster</a>, <a href="https://github.com/elmarquis/Leaflet.GestureHandling">GestureHandling</a>, <a href="https://github.com/brunob/leaflet.fullscreen">leaflet.fullscreen</a>, <a href="https://github.com/pieroxy/lz-string">lz-string</a> e <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (MIT); <a href="https://github.com/krisk/Fuse">Fuse.js</a> (Apache 2.0). Descrições em inglês traduzidas por máquina com o <a href="https://github.com/argosopentech/argos-translate">Argos Translate</a>.</p>
+  <p class="small">Mais créditos: pontos sem volta e prazos das missões, <a href="https://github.com/dividedby/leonida-log">leonida-log</a> (MIT); rodovias e nomes do mapa oficial, <a href="https://github.com/enkerewpo/leonida-online-map">Leonida Online Map</a> (MIT); segredos, <a href="https://github.com/obileonardo/thevicefiles">The Vice Files</a> (CC BY-NC 4.0, uso sem fins lucrativos); ícones <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC BY 4.0); <a href="https://github.com/Leaflet/Leaflet.markercluster">Leaflet.markercluster</a>, <a href="https://github.com/elmarquis/Leaflet.GestureHandling">GestureHandling</a>, <a href="https://github.com/brunob/leaflet.fullscreen">leaflet.fullscreen</a>, <a href="https://github.com/pieroxy/lz-string">lz-string</a> e <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (MIT); <a href="https://github.com/krisk/Fuse">Fuse.js</a> (Apache 2.0); ícones das abas: <a href="https://game-icons.net">game-icons.net</a> (Delapouite, Lorc e Carl Olsen, CC BY 3.0); <a href="https://github.com/Leaflet/Leaflet.heat">Leaflet.heat</a> (BSD-2); funcionamento sem internet com <a href="https://github.com/GoogleChrome/workbox">Workbox</a> (MIT). Descrições em inglês traduzidas por máquina com o <a href="https://github.com/argosopentech/argos-translate">Argos Translate</a>.</p>
   <p class="small"><button type="button" class="tog" id="zerar">Desmarcar tudo</button></p>
 </div></footer>
 
@@ -324,6 +410,7 @@ footer a{color:var(--orange)}
 <script src="vendor/fuse.js" defer></script>
 <script src="vendor/lz-string.js" defer></script>
 <script src="vendor/qrcode.js" defer></script>
+<script src="vendor/leaflet-heat.js" defer></script>
 <script>
 {
 const D = [
@@ -821,6 +908,23 @@ const ck = (id, nome) => `<button type="button" class="ck" data-id="${id}" aria-
 const KH = 'gta6-historia-v1';
 let hAtual = ''; try { hAtual = localStorage.getItem(KH) || ''; } catch (e) {}
 const HIDX = Object.fromEntries(HIST.map((x, i) => [x[0], i]));
+function inicio() {
+  const iA = hAtual in HIDX ? HIDX[hAtual] : -1;
+  document.getElementById('iniHist').innerHTML = iA < 0 ? '<p class="info">Você ainda não disse em que missão da história está. Escolha para o guia avisar o que vai sumir.</p><button type="button" class="tog" data-ir-hist="1">Escolher a missão</button>'
+    : `<p class="nm">${HIST[iA][1] ? esc(HIST[iA][1]) + ' · ' : ''}${esc(HIST[iA][0])}</p><p class="info">Capítulo ${HIST[iA][2]} · missão ${iA + 1} de ${HIST.length} da história</p><button type="button" class="tog" data-ir-hist="1">Mudar</button>`;
+  const g = GATES.map(x => [x, HIDX[x[0]]]).filter(([x, i]) => i != null && (iA < 0 || i >= iA)).sort((a, b) => a[1] - b[1])[0];
+  document.getElementById('iniGate').innerHTML = g ? `<div class="gate" style="margin-top:10px"><b style="color:var(--orange)">⛔ Próximo ponto sem volta: ${esc(g[0][0])}</b><p class="info">${iA < 0 ? '' : (g[1] - iA === 0 ? 'É a missão em que você está! ' : `Faltam ${g[1] - iA} missões da história. `)}${g[0][2].filter(it => feito.has('g:' + it[0])).length} de ${g[0][2].length} coisas feitas antes dele.</p><button type="button" class="tog" data-ir-gate="1">Ver a checklist</button></div>` : '';
+  const urg = [...document.querySelectorAll('#perdiveis .chip.urgente:not(.ok)')].map(c => c.outerHTML).join('');
+  document.getElementById('iniUrg').innerHTML = urg || `<p class="info">${iA < 0 ? 'Escolha a missão em que você está para ver o que é urgente.' : 'Nada urgente agora. 🎉'}</p>`;
+  const nK = OP ? OP.filter(p => (OPkind[p.kind] || {}).grupo === 'Colecionáveis') : null;
+  const card = (t, f, n, aba) => `<button type="button" data-aba="${aba}"><b>${n ? Math.round(100 * f / n) : 0}%</b>${t}<br><span class="small">${f} de ${n}</span><span class="meter"><i style="width:${n ? Math.round(100 * f / n) : 0}%"></i></span></button>`;
+  document.getElementById('iniProg').innerHTML = card('Missões secundárias', M.filter(m => feito.has(m.id)).length, M.length, 'missoes')
+    + (nK ? card('Colecionáveis', nK.filter(p => feito.has(p.id)).length, nK.length, 'colec') : '')
+    + card('Troféus', TROFEUS.filter(t => feito.has('t' + t[0])).length, TROFEUS.length, 'trofeus')
+    + card('Requisitos dos 100%', REQ100.filter(r => feito.has('r:' + r[0])).length, REQ100.length, 'trofeus')
+    + card('Segredos', SG.filter(s => feito.has(s.id)).length, SG.length, 'colec');
+  document.getElementById('iniSky').innerHTML = document.getElementById('sky').innerHTML;
+}
 function pontoSemVolta(iA) {
   const box = document.getElementById('gateBox');
   const prox = GATES.map(g => [g, HIDX[g[0]]]).filter(([g, i]) => i != null && (iA < 0 || i >= iA)).sort((a, b) => a[1] - b[1])[0];
@@ -1018,6 +1122,13 @@ function iniciarMapa() {
   carregarPontos().then(() => { camadasUI(); desenharPontos(); desenharSeg(); }).catch(() => {});
   carregarCamadas().then(desenharVias).catch(() => {});
   mapa.on('zoomend', desenharVias);
+  mapa.on('popupopen', e => {
+    if (!celular()) return;
+    const pp = e.popup, fn = pp._content, src = pp._source;
+    folhaFn = () => typeof fn === 'function' ? fn(src) : fn;
+    abrirFolha();
+    setTimeout(() => mapa.closePopup(pp), 0);
+  });
   mapa.on('moveend', () => { if (!document.getElementById('p-mapa').hidden) { const c = ll2xy(mapa.getCenter()); history.replaceState(null, '', `#mapa/${mapa.getZoom()}/${c.x}/${c.y}`); } });
   mapa.on('click', e => {
     if (!marcando) return;
@@ -1026,6 +1137,22 @@ function iniciarMapa() {
     const p = ll2xy(e.latlng); meus.push({n: nome.slice(0, 80), x: p.x, y: p.y, t: Date.now()}); salvarMeus(); desenharMeus();
   });
   desenharItens(); desenharMeus();
+}
+const celular = () => matchMedia('(max-width: 760px)').matches;
+let folhaFn = null, calorLigado = false, camCalor = null;
+function abrirFolha() { const f = document.getElementById('folha'); document.getElementById('folhaC').innerHTML = folhaFn ? folhaFn() : ''; f.hidden = false; f.scrollTop = 0; }
+function atualizarFolha() { const f = document.getElementById('folha'); if (!f.hidden && folhaFn) document.getElementById('folhaC').innerHTML = folhaFn(); }
+function fecharFolhas() { document.getElementById('folha').hidden = true; document.getElementById('maisSheet').hidden = true; folhaFn = null; }
+function abrirMais() { document.getElementById('folha').hidden = true; document.getElementById('maisSheet').hidden = false; }
+function desenharCalor() {
+  if (!mapa || !window.L || !L.heatLayer) return;
+  if (camCalor) { camCalor.remove(); camCalor = null; }
+  if (!calorLigado) return;
+  const pts = [];
+  const pc = (x, y, w) => { const ll = xy2ll(x, y); pts.push([ll.lat, ll.lng, w]); };
+  if (OP) for (const p of OP) if (camadas.has(p.kind) && !feito.has(p.id)) pc(p.x, p.y, .6);
+  for (const it of ITENS) if (!feito.has(it.id)) for (const q of it.pins) if (!ehArea(q)) pc(q.x, q.y, 1);
+  camCalor = L.heatLayer(pts, {radius: 22, blur: 26, maxZoom: 6, minOpacity: .25, gradient: {.2: '#2fe0c2', .5: '#ffb84d', .8: '#ff3d8b', 1: '#ffffff'}}).addTo(mapa);
 }
 function vistaHash() {
   const m = location.hash.match(/^#mapa\/([\d.]+)\/(-?\d+)\/(-?\d+)/);
@@ -1160,6 +1287,7 @@ function syncMarcar() {
   const b = document.getElementById('bMarcar'); b.setAttribute('aria-pressed', marcando);
   b.textContent = marcando ? 'Toque no mapa…' : '＋ Marcar meu ponto';
   document.getElementById('mapaLeaf').classList.toggle('marcando', marcando);
+  const fm = document.getElementById('fabMarcar'); if (fm) fm.setAttribute('aria-pressed', marcando);
 }
 function mapas() {
   document.querySelectorAll('#segTipo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === fTipo));
@@ -1217,7 +1345,7 @@ function videos() {
     `<h3 class="vgrupo">${esc(g)}</h3><div class="vids">${todos.filter(v => v[3] === g).map(card).join('')}</div>`).join('');
   document.getElementById('lst-dicas').innerHTML = DICAS.map(d => `<div class="dica"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join('');
 }
-function tudo() { topo(); lista(); extras(); colecionaveis(); segredos(); trofeus(); completas(); mapas(); carregarMinis(); }
+function tudo() { topo(); lista(); extras(); colecionaveis(); segredos(); trofeus(); completas(); mapas(); inicio(); atualizarFolha(); if (calorLigado) desenharCalor(); carregarMinis(); }
 const arq = document.getElementById('arqFoto');
 let fotoAlvo = null;
 arq.onchange = async () => {
@@ -1236,7 +1364,7 @@ document.addEventListener('click', e => {
   const go = e.target.closest('[data-goto]');
   if (go) { e.preventDefault(); irPara(go.dataset.goto); return; }
   const ixy = e.target.closest('[data-ir-xy]');
-  if (ixy) { const [x, y] = ixy.dataset.irXy.split(',').map(Number); irXY(x, y, ixy.textContent); return; }
+  if (ixy) { const [x, y] = ixy.dataset.irXy.split(',').map(Number); document.body.classList.remove('ctlAberto'); irXY(x, y, ixy.textContent); return; }
   const ap = e.target.closest('[data-apagar]');
   if (ap) { meus.splice(+ap.dataset.apagar, 1); salvarMeus(); mapa.closePopup(); desenharMeus(); return; }
   const ver = e.target.closest('[data-ver]');
@@ -1244,6 +1372,18 @@ document.addEventListener('click', e => {
   const sg = e.target.closest('[data-seg]');
   if (sg) { const s = SGid[sg.dataset.seg], p = s && (s.pins.find(q => !ehArea(q)) || s.pins[0]); if (p) { camSeg = true; salvarExtras(); abrir('mapa'); iniciarMapa(); if (mapa) { mapa.setView(xy2ll(p.x, p.y), 6); desenharSeg(); } } return; }
   if (e.target.closest('#bAcesa')) { telaAcesa(); return; }
+  const bx = e.target.closest('#baixo button, #maisSheet button.tab');
+  if (bx) { abrir(bx.dataset.t); return; }
+  if (e.target.closest('#folhaX') || e.target.closest('[data-fechar]')) { fecharFolhas(); return; }
+  if (e.target.closest('#fabBusca')) { document.body.classList.add('ctlAberto'); document.getElementById('buscaLugar').focus(); return; }
+  if (e.target.closest('#fabCam')) { document.body.classList.add('ctlAberto'); document.getElementById('camadasBox').open = true; if (OP) camadasUI(); if (!celular()) document.getElementById('camadasBox').scrollIntoView({block: 'center'}); return; }
+  if (e.target.closest('#ctlFechar')) { document.body.classList.remove('ctlAberto'); return; }
+  if (e.target.closest('#fabCalor')) { calorLigado = !calorLigado; e.target.closest('#fabCalor').setAttribute('aria-pressed', calorLigado); carregarPontos().then(desenharCalor).catch(desenharCalor); return; }
+  if (e.target.closest('#fabMarcar')) { marcando = !marcando; syncMarcar(); document.getElementById('fabMarcar').setAttribute('aria-pressed', marcando); return; }
+  const ab = e.target.closest('[data-aba]');
+  if (ab) { abrir(ab.dataset.aba); return; }
+  if (e.target.closest('[data-ir-hist]')) { abrir('missoes'); const s = document.getElementById('selHist'); s.scrollIntoView({block: 'center'}); s.focus(); return; }
+  if (e.target.closest('[data-ir-gate]')) { abrir('missoes'); const d = document.querySelector('#gateBox details'); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } return; }
   if (e.target.closest('#bLink')) { copiar(location.href, e.target.closest('#bLink')); return; }
   if (e.target.closest('#bExport')) { exportar(); return; }
   if (e.target.closest('#bBaixar')) { baixarBackup(); return; }
@@ -1282,7 +1422,13 @@ document.addEventListener('click', e => {
 });
 function abrir(t) {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
-  for (const s of ['missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
+  if (t === 'mais') { abrirMais(); return; }
+  fecharFolhas();
+  for (const s of ['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
+  document.body.classList.toggle('modoMapa', t === 'mapa'); document.body.classList.remove('ctlAberto');
+  const grupoMais = ['trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(t);
+  document.querySelectorAll('#baixo button').forEach(b => b.setAttribute('aria-current', b.dataset.t === t || (grupoMais && b.dataset.t === 'mais')));
+  if (t !== 'mapa') window.scrollTo(0, 0);
   if (location.hash !== '#' + t && !(t === 'mapa' && location.hash.startsWith('#mapa/'))) history.replaceState(null, '', '#' + t);
   if (t === 'mapa') iniciarMapa(); else if (mapa) mapa.closePopup();
   if (t === 'armas' || t === 'carros') carregarPontos().then(completas).catch(() => {});
@@ -1358,7 +1504,9 @@ montarHist(); tudo(); videos(); iniciarFotos();
 const h0 = location.hash.slice(1);
 if (h0.startsWith('restaurar=')) restaurar(h0.slice(10));
 else if (h0.startsWith('mapa/')) abrir('mapa');
-else if (['mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
+else if (['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
+else abrir(celular() ? 'inicio' : 'missoes');
+if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>
 </body>
