@@ -132,6 +132,28 @@ footer a{color:var(--orange)}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 #buscaRes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 #buscaRes button{font:500 13px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);padding:5px 11px;cursor:pointer}
+.hist{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px}
+.hist select{font:600 14px Inter,sans-serif;min-height:40px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+.hist .small{color:var(--soft)}
+.chip.passou{opacity:.45;text-decoration:line-through}
+.chip.urgente{border-color:var(--orange);background:#4a2a10;color:#ffd9a0;font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:8px}
+.catb{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);cursor:pointer;font:500 14px Inter,sans-serif}
+.catb[aria-pressed=true]{border-color:var(--pink);background:var(--card2)}
+.catb .ico{font-size:20px;grid-row:span 2}
+.catb small{color:var(--soft);font-size:13px}
+.catb .meter{grid-column:2/4;background:var(--card2);height:5px;margin-top:4px}
+.catb .meter i{background:var(--teal)}
+.tog.mini{min-height:30px;font-size:12px;padding:0 10px}
+.camadas{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.camadas summary{cursor:pointer;font-weight:600}
+.camadas h3{font:600 13px Inter,sans-serif;color:var(--soft);margin:10px 0 4px}
+.camadas .chips button{font-size:13px;padding:4px 10px}
+.camadas .chips button[aria-pressed=true]{background:var(--card2);border-color:var(--teal)}
+.camadas .chips button[aria-pressed=false]{opacity:.5}
+.pino span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #120a26;font-size:14px;line-height:1;box-shadow:0 1px 5px #000a}
+.pino.ok span{opacity:.35;filter:grayscale(1)}
+.pdesc{font-size:13px;margin:4px 0 6px;color:var(--ink)}
 @media(max-width:600px){.sky{grid-template-columns:repeat(3,minmax(0,1fr))}.big,.big small{text-align:left}}
 </style>
 </head>
@@ -162,6 +184,7 @@ footer a{color:var(--orange)}
 
 <section id="p-missoes">
   <div class="warn band"><div class="wrap">
+    <div class="hist"><label for="selHist"><b>Onde estou na história:</b></label> <select id="selHist"></select> <span id="histInfo" class="small"></span></div>
     <h2>NÃO PERCA (somem ou têm prazo)</h2>
     <div class="chips" id="perdiveis"></div>
   </div></div>
@@ -187,19 +210,20 @@ footer a{color:var(--orange)}
       <button type="button" data-k="m" aria-pressed="false">Missões</button>
       <button type="button" data-k="a" aria-pressed="false">Armas</button>
       <button type="button" data-k="c" aria-pressed="false">Carros</button>
-      <button type="button" data-k="k" aria-pressed="false">Colecionáveis</button>
+      <button type="button" data-k="x" aria-pressed="false">Nenhuma</button>
     </div>
     <button type="button" class="tog" id="bMarcar" aria-pressed="false">＋ Marcar meu ponto</button>
     <span class="small" id="nMeus" style="color:var(--soft)"></span>
   </div>
   <div class="row1" style="margin-top:8px"><input type="search" id="buscaLugar" placeholder="Buscar lugar no mapa (ex.: Rusty Anchor, Ocean Beach)"></div>
   <div id="buscaRes"></div>
-  <div class="leg"><span><i style="background:#ff3d8b"></i>Missões</span><span><i style="background:#ffb84d"></i>Armas</span><span><i style="background:#2fe0c2"></i>Carros</span><span><i style="background:#b18cff"></i>Colecionáveis (cor da categoria)</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
+  <details class="camadas" id="camadasBox"><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). Aproxime o mapa para ver os ícones.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
+  <div class="leg"><span><i style="background:#ff3d8b"></i>Missões</span><span><i style="background:#ffb84d"></i>Armas</span><span><i style="background:#2fe0c2"></i>Carros</span><span>● pontinhos = colecionáveis e atividades (cor da categoria)</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
   <div id="mapaLeaf"></div>
 </div></main></section>
 
 <section id="p-colec" hidden><main class="band"><div class="wrap">
-  <p class="intro">Os colecionáveis com lugar já descrito pelos guias (a lista cresce aos poucos). As posições são aproximadas: a descrição diz o ponto exato. Achou um que não está aqui? Use "＋ Marcar meu ponto" no mapa.</p>
+  <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. As descrições estão em inglês, como no original.</p>
   <div id="lst-colec"></div>
 </div></main></section>
 
@@ -207,6 +231,9 @@ footer a{color:var(--orange)}
   <p class="intro">Os 55 troféus do PS5, com o que cada um pede. Os marcados "pode ser perdível" ainda não foram confirmados: na dúvida, faça antes de avançar a história.</p>
   <div class="row1"><button type="button" class="tog" id="togTro" aria-pressed="false">Esconder conquistados</button></div>
   <div class="line" id="lst-trofeus"></div>
+  <h2 class="chtitle">PARA OS 100%</h2>
+  <p class="intro">Os guias de lançamento falam em 35 requisitos; aqui estão os 23 que já foram conferidos em duas fontes (os outros entram quando forem confirmados). Quem manda na porcentagem é o menu de estatísticas do jogo.</p>
+  <div class="line" id="lst-100"></div>
 </div></main></section>
 <input type="file" id="arqFoto" accept="image/*" hidden>
 
@@ -243,12 +270,12 @@ footer a{color:var(--orange)}
   Carros: <a href="https://gtascoop.com/guides/gta-6-rare-car-locations/">GTA Scoop</a>, <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/">AllThings</a> e <a href="https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list">Leonida Players</a>.
   Velocidade: <a href="https://timesaver.gg/tools/gta-6/cars/fastest">Timesaver</a> e <a href="https://www.dexerto.com/wikis/gta-6/fastest-cars/">Dexerto</a>.</p>
   <p class="small">Os guias ainda estão sendo completados e discordam em alguns pontos; quando discordam, a nota avisa. "Troféu E&D" = conta para o troféu Estranhos e doidos (nome oficial em português; muitos guias chamam de Estranhos e Malucos). Sem spoiler: onde há escolha, só avisa que existe.
-  Os nomes em português são do República DG ou meus; o jogo pode usar outros. Mapa, fotos dos lugares e nomes de lugares: <a href="https://map.gtadb.org">gtadb.org</a> e colaboradores do GTA VI Mapping Project (CC BY 4.0; fotos recortadas). Colecionáveis: <a href="https://github.com/leonida-labs/leonida-tracker">Leonida Collectibles Map Tracker</a> (MIT), traduzidos e reposicionados. Troféus: <a href="https://github.com/Keso1234/makefun-gta6-trophy-guide-01">make.fun GTA VI trophy guide</a> (MIT), traduzidos. As posições das missões são do bairro ou lugar citado pelos guias. O botão "Pôr meu print" guarda a sua foto só neste aparelho.</p>
+  Os nomes em português são do República DG ou meus; o jogo pode usar outros. Mapa, fotos dos lugares e nomes de lugares: <a href="https://map.gtadb.org">gtadb.org</a> e colaboradores do GTA VI Mapping Project (CC BY 4.0; fotos recortadas). Colecionáveis, atividades e crimes: "Map data from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> (fbritoferreira), CC BY 4.0", com as categorias traduzidas e as posições convertidas para o mapa do gtadb. Missões da história e requisitos dos 100%: <a href="https://github.com/shipmindlabs/gta6-companion">GTA 6 Companion</a> (MIT). Troféus: <a href="https://github.com/Keso1234/makefun-gta6-trophy-guide-01">make.fun GTA VI trophy guide</a> (MIT), traduzidos. As posições das missões são do bairro ou lugar citado pelos guias. O botão "Pôr meu print" guarda a sua foto só neste aparelho.</p>
   <p class="small"><button type="button" class="tog" id="zerar">Desmarcar tudo</button></p>
 </div></footer>
 
 <link rel="stylesheet" href="vendor/leaflet.css">
-<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.js" defer></script>
 <script>
 {
 const D = [
@@ -558,10 +585,11 @@ const VIDEOS2 = [
  ['N9lKYTUa9rg', 'Todos os carros da lista do Randy', 'IGN', 'Carros']
 ];
 
-// Gerado por geo.py. Colecionáveis: leonida-tracker (MIT), traduzidos; posições refeitas com o gtadb.org (CC BY 4.0), aproximadas.
-// [id, categoria, nome, descrição, x, y, raio, foto, fonte]
-const COL_CATS = [["card","Cartas colecionáveis","#ff2bd6",480,"PowerPyx (480 cartas, 18 coleções; precisa de 15 coleções)"],["flamingo","Flamingos de Cocaína","#ff7ac8",125,"PowerPyx"],["wainK","Scans do WAiNK","#21e6ff",112,"PowerPyx (31 pontos turísticos, 35 curiosidades, 23 esculturas, 23 pichações No Flusher; precisa de 100)"],["meteorite","Pedaços de Meteorito","#b18cff",null,"Total ainda não confirmado"],["magazine","Revistas e Estilos","#ffd23f",27,"PowerPyx (27 revistas, livros e gibis)"],["hoop","Cestas de Basquete","#ff9f1c",100,"PowerPyx"],["wyman","Carros do Wyman","#7cff6b",5,"PowerPyx (Ultimate Edition)"],["stunt","Saltos Acrobáticos","#ffffff",397,"PowerPyx (397 saltos)"]];
-const COLEC = [["card-001","card","Liberty City Swingers – Juan Carlos Garcia","Numa caixa dentro de uma garagem no meio de Key Lento.",-2438,-5864,500,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-002","magazine","Trigger Happy nº 99","Arrombe uma casa no centro-norte de Key Lento.",-2438,-5500,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-003","card","Liberty City Wrath – Dartanyon Pearson","Mesma casa da Trigger Happy nº 99, em cima da lareira.",-2438,-5500,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-004","magazine","Estilo de maquiagem Sunset Blush","Casa na costa norte de Key Lento: escaneie a revista no quarto com o WAiNK.",-2400,-5300,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-005","card","Delight Dancers – Thelma","Sala de controle um andar abaixo do topo da torre no meio de Key Lento.",-2438,-5864,300,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-006","magazine","Peche nº 69","Dentro da casa de festa no canto sudeste de Key Lento.",-2000,-6200,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-007","card","Los Santos Pounders – Lionel Taber","Casa de festa no canto sudeste de Key Lento (senha da garagem 092319).",-2000,-6200,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-008","card","Los Santos Panic – Marquise Bernard (Standard)","Num barril atrás da loja do Kenton, em Key Lento.",-2438,-5864,500,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["hoop-009","hoop","Cesta – jardim a nordeste","Num jardim no nordeste de Key Lento.",-2050,-5400,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wyman-010","wyman","Sucata clássica do Wyman – Raita","Centro-norte de Key Lento.",-2438,-5500,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["stunt-011","stunt","Salto – ponte Abismo/Key Lento","Na ponte de baixo entre Abismo Key e Key Lento.",-3300,-6600,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-012","wainK","Escultura: placa Fatal Incursion","Perto do mar, na ponta sudoeste de Key Lento.",-2900,-6300,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["flamingo-013","flamingo","Flamingo – casa excêntrica","No jardim da casa excêntrica no meio de Key Lento.",-2438,-5864,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-014","wainK","Ponto turístico: Gellhorn Fun Fair","A roda-gigante grande de Port Gellhorn (Kelly County).",-6480,3786,600,"","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["card-015","card","Right Wing – Right Wing vs Left Wing (vermelha)","No carrinho de bate-bate do parque abandonado de Port Gellhorn.",-6480,3786,600,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-016","card","Backyard Wrestling – Shovel","Num trailer na ponta de Wild Hog Point.",-7563,3277,0,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-017","card","ED Comics Funny Bones (laranja)","No alto da caixa-d'água no norte de Port Gellhorn.",-6450,4400,400,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-018","card","Delight Dancers – Vicki","Banheiro da recepção do motel (o motel do capítulo 2).",-5366,3476,0,"L304","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-019","card","Vice City Manatees – Reggie Pierce (Standard)","Telhado do drive-in ao norte do Pay 'n' Spray de Port Gellhorn.",-6562,3977,0,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wyman-020","wyman","Carro do Wyman – garagem do esconderijo","Garagem aberta ao sul do esconderijo da Kolt & Associates.",-6480,3786,600,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-021","card","Brianna Blue (roxa)","Sala dos fundos do posto de gasolina no sul de Capri.",-6841,-150,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-022","wainK","Curiosidade: Casa de Halloween","No meio das seis ruas ao sul do Tortoise Lake; tem um flamingo no jardim.",-6508,50,300,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["flamingo-023","flamingo","Flamingo – Casa de Halloween","Jardim da Casa de Halloween, ao sul do Tortoise Lake.",-6508,50,300,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wyman-024","wyman","Kit car do Wyman – Reynolds","Garagem no \"dedo\" noroeste de Capri.",-7100,500,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-025","card","Nine1Nine Dancers – Clarissa (prata)","Garagem de uma casa no \"dedo\" noroeste de Capri.",-7100,500,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-026","wainK","Ponto turístico: Farol de Belpoint","Belpoint, Mariana County.",-7928,-499,0,"","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["flamingo-027","flamingo","Flamingo nº 1 – docas de Belpoint","Nas docas do sudeste da ilha de Belpoint.",-7850,-650,300,"","https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"],["flamingo-028","flamingo","Flamingo nº 2 – casas dos flamingos queimando","Na frente da casa branca grande onde estão queimando flamingos (sudeste de Belpoint).",-7850,-650,300,"","https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"],["flamingo-029","flamingo","Flamingo nº 4 – contêiner em chamas","Dentro do contêiner de flamingos pegando fogo, na praia.",-7900,-600,300,"","https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"],["flamingo-030","flamingo","Flamingo nº 7 – motel de Watson Bay","Borda leste de Watson Bay, canto sudoeste do motel, no meio do lixo.",-4700,-3288,300,"","https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"],["flamingo-031","flamingo","Flamingo – La Perle","A noroeste do apartamento do Tyrone, no centro do prédio em forma de C, no térreo.",-905,1471,276,"","https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"],["wainK-032","wainK","Ponto turístico: Kalaga Lookout","Mount Kalaga National Park (Lummox County).",-3234,6845,0,"L3817","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["wainK-033","wainK","Ruínas Espanholas Imperiais","No topo do pico sudoeste do Mount Kalaga National Park.",-3700,6100,500,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-034","magazine","Tatuagens: Graffiti Point","Revista no alto da torre de vigia de incêndio no Mount Kalaga.",-3430,6371,0,"L530","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-035","wainK","Ponto turístico: Lawton Co. Paper Mill","Moreau, Lummox County.",-3905,7915,130,"","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["card-036","card","America's Next Top Hooker – Drake (ouro)","Cabana queimada a leste da MacAlister Gold Mine, em Moreau.",-3905,7915,130,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-037","wainK","Ponto turístico: Grayson Assembly","Grayson, Lummox County.",-5660,6806,163,"","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["wainK-038","wainK","Ponto turístico: Pomar Farmer Scrumpy's","Manifest Canyon, Kelly County.",-5800,5291,0,"L3816","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["card-039","card","America's Next Top Hooker – Drake (bronze)","Cabine do banheiro masculino a nordeste de Manifest Canyon, perto da ponte na estrada para o leste.",-4990,5127,0,"L1341","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-040","wainK","Observatório Hoffman","No topo do pico na ponta oeste de North Kelly County.",-6300,5600,600,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-041","card","Nine1Nine Dancers – Braelynn (vermelho escuro)","Dentro do Observatório Hoffman: suba nos destroços e no andaime e entre pela janela aberta.",-6300,5600,600,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-042","wainK","Ponto turístico: Dock Ring","Vice City, Downtown.",24,128,0,"L438","https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"],["meteorite-043","meteorite","Meteorito – Sands of Time","Mesa do escritório de baixo do asilo Sands of Time, na faixa de Vinewood Beach.",24,3667,425,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-044","card","Los Santos Panic – Chibuike Bello (ouro)","Garagem no noroeste da faixa de Vinewood Beach.",24,3667,425,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-045","wainK","Domo experimental de Bobcat Key","Na água, na curva sul de Bobcat Key.",-6408,-2478,0,"L2890","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-046","wainK","Curiosidade: marcações de serviço","Tampa de bueiro na calçada em frente ao 2º prédio com heliponto, contando do norte.",1801,2158,531,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-047","card","Vice City Manatees – Makeek River (ouro)","Cofre numa garagem bloqueada por paletes na ponta sul de Vice Beach (precisa de explosivo).",1700,300,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-048","magazine","Penteados Spiky Bun e Framing (Lucia)","No telhado do arranha-céu grande no sul de Vice Beach.",1700,300,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["wainK-049","wainK","Placa (para Liberty City)","Placa escondida entre as árvores, na parte de areia ao norte da ilha grande do meio.",-5774,-6360,0,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["magazine-050","magazine","Livro Orca","Numa mesa do bar tiki no sul de Southwind.",-6323,-6393,56,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["meteorite-051","meteorite","Meteorito – ilha do farol","Embaixo do farol, na ilhota de Leonida Bay.",null,null,0,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["flamingo-052","flamingo","Flamingo – costa sudeste de Abismo Key","Costa sudeste de Abismo Key.",-4100,-7450,350,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-053","card","Vice City Manatees – Dominic Brizzolato (ouro)","Dentro da boca de tubarão embaixo do domo, no Vice City Oceanarium (nordeste de Catalan Key).",9,-1758,0,"L2026","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["hoop-054","hoop","Cesta – mansão de Starfish Island","Quadra no jardim da frente da mansão do centro-norte.",744,467,195,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-055","card","Nine1Nine Dancers – Jesina (ouro)","Andar de cima, no quarto com o cachorro, na mansão da borda sudoeste.",null,null,0,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"],["card-056","card","Vice City Club de Futbol – Ian Harris (ouro)","Garagem no oeste de Leaf Links.",450,2470,300,"","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"]];
+// Gerado por pontos.py. Missões da história: GTA 6 Companion (shipmindlabs, MIT), de G2A; 100%: só os 23 requisitos conferidos em 2 fontes.
+// HIST: [nome em inglês, nome em português se conhecido, capítulo]; LIMITE: missão secundária -> [missão da história em que some, nota]
+const HIST = [["Prologue","",1],["Gone Fishing","",1],["Gear Up","",1],["Just a Scratch","",1],["Lab Fees","",1],["Unwanted Attention","",1],["Pipework","",1],["Hey Arnold!","",1],["Island Dreams","",1],["Feng Shui","",1],["Coming Home","",1],["Buck Me","",1],["Clean Up After Donnie","",1],["Down to Earth","",1],["Clear Skies","",1],["Day Release","",1],["Swamped","",1],["Don Gone","",1],["Recalibration","",1],["Tourist Trap","",1],["Home Sweet Home","",1],["Discharge Time","",1],["What's in the Bag?","",2],["Ambulance Chaser","",2],["Just Moved In","",2],["Girls' Trip","",2],["Moses","",2],["Daily Driver","",2],["Slam Dunk","",2],["Breakfast Run","",2],["Coffee Break","",2],["Afternoon Delight","",2],["Checking Out","",2],["Welcome to Vice City","",3],["Dealer's Choice","",3],["Meet the Heders","",3],["Dubious Provenance","",3],["Mami Knows Best","",3],["South Leonida Real Estate","",3],["Tyrone","",3],["Here, Kitty Kitty","",3],["Car Service","",3],["Top Billing","",3],["Boobie Time","",3],["First Impressions","",3],["Caught Slipping","",3],["Crosstown Traffic","",3],["Credit Check","",3],["Steal the Zorrusso for Randy","",3],["Sinfrontera National Bank","",3],["Security Expert","",3],["Ride or Die","",3],["Company Property","",3],["The Missing Link","",3],["Safe Word","",3],["Cooties","",3],["Bricked Up","Tijolo por Tijolo",3],["Hidden Charges","Cobranças Ocultas",3],["The Cartel Heist","",3],["Ocean Beach","",4],["Another Life","",4],["Company Cars","",4],["Lawyer Up","",4],["Party Hard","",4],["Heavy Lifting","",4],["Photo/Shoot","",4],["Making Gainz","",4],["Watch It","",4],["Cash Injections","",4],["Amateur Hour","",4],["Dirty Work","",4],["Too Much Baggage","",4],["Adventures in Babysitting","",4],["Fresh Evidence","",4],["Power Play","",4],["Child's Play","",4],["Headliners","",4],["Close Surveillance","",4],["Delivery Method","",4],["Team Building","",4],["Fully Catered","",4],["VCIA Takedown","",4],["Sunset","",4],["Starting From Zero","",4],["Bird in the Hand","",5],["Taking Liberties","",5],["VC Baby","",5],["Doggie Bag","",5],["Operation Savage Glory","",5],["Protective Custody","",5],["The End of the Road","",5]];
+const LIMITE = {"Ache as Drogas Perdidas":["What's in the Bag?","um guia diz que some no fim do capítulo 1"],"Toque o Sino!":["Swamped","a oferta só aparece no começo de Swamped"],"Pegue o Rum da Shirley":["Tourist Trap","some quando começa Tourist Trap"],"Roube a Scooter":["Tourist Trap","some quando começa Tourist Trap"],"Conserte a Escada":["Day Release","some quando a Lucia sai da prisão"],"Conserte o Telhado":["Day Release","some quando a Lucia sai da prisão"],"Conserte o Corrimão":["Day Release","some quando a Lucia sai da prisão"],"Conserte a Parede":["Day Release","some quando a Lucia sai da prisão"],"Pegue as Roupas da Lucia":["Coming Home","faça antes de Coming Home"],"Bata o Ponto":["What's in the Bag?","no dia depois de Day Release; o prazo exato não é conhecido"]};
+const REQ100 = [["card-sets","Coleções de cartas","Colecionáveis","15 de 18"],["kenton-treasure-sets","Coleções de tesouro do Kenton","Colecionáveis","5 de 7"],["underwater-discoveries","Descobertas submarinas","Colecionáveis","33"],["waink-location-scans","Lugares escaneados no WAiNK","Colecionáveis","100"],["magazines-books-and-comics","Revistas, livros e gibis","Colecionáveis","30 de 34"],["meditation-spots","Pontos de meditação","Colecionáveis","15 de 18"],["cocaine-flamingos","Flamingos de cocaína","Colecionáveis","100 de 125"],["discovered-styles","Estilos descobertos","Coleções","70 de 79"],["unique-playlists","Playlists únicas","Coleções","2"],["base-model-vehicles-scanned","Veículos de modelo básico escaneados","Coleções","200 de 277"],["standard-issue-weapons-discovered","Armas comuns descobertas","Coleções","50 de 66"],["animals-studied","Animais estudados","Coleções","100 de 255"],["gang-operations","Operações de gangue","Crime","39"],["bank-jobs","Assaltos a banco","Crime","22"],["payday-loan-jobs","Trabalhos de agiota","Crime","7"],["vaults","Cofres-fortes","Crime","8"],["shooting-range-gold-medals","Ouros no estande de tiro","Atividades","42"],["drone-time-trials","Corridas de drone contra o tempo","Atividades","42"],["brets-target-decks","Alvos do Bret","Atividades","15"],["fenced-narcotics","Drogas vendidas ao receptador","Receptador","US$ 100.000"],["fenced-jewellery","Joias vendidas ao receptador","Receptador","US$ 100.000"],["fenced-marked-bills","Notas marcadas lavadas","Receptador","US$ 250.000"],["fenced-vehicles","Veículos vendidos ao receptador","Receptador","US$ 200.000"]];
 
 // Troféus do GTA VI (PS5): lista oficial de 55 (via leonida trophy guide de make.fun, MIT: Keso1234/makefun-gta6-trophy-guide-01), traduzida e resumida.
 // [id, nome original, grau (p/o/a/b), o que pede (PT), tipo (h história, a atividade, c coleção, ''), perdível? (1 = pode ser perdível, não confirmado), dica]
@@ -622,6 +650,9 @@ const TROFEUS = [
  [54,'Little Boxes','b','Compre todas as garagens.','c',0,'Deixe para depois dos assaltos grandes.'],
  [55,'On the Spot','b','Registre 10 veículos no app Scooter Bros.','c',0,''],
 ];
+
+// Gerado em 28/11 casando armas únicas e carros raros do guia com o Open GTA 6 Map (CC BY 4.0). id do guia -> [x, y, nome lá, id do ponto]
+const EXATO = {"a0":[-2685,-6056,"Donnie's H&L .38","o:unique-weapon-039"],"a1":[-1335,7145,"Marabunta Grande Type 9","o:unique-weapon-023"],"a2":[-1131,1320,"Backdoor Hobo","o:unique-weapon-058"],"a3":[-3680,1573,"Swamp Bait Akulus","o:weapon-spawn-055"],"a4":[-1394,206,"The Guardian ES18","o:unique-weapon-044"],"a6":[-3298,4241,"Jack Sheepe H&L .38","o:unique-weapon-045"],"a7":[-2318,717,"GRX 556","o:unique-weapon-032"],"a8":[-6459,3681,"Couch Potato Mustang .357","o:weapon-spawn-078"],"a10":[-1993,3942,"Ride Free H&L .38","o:unique-weapon-022"],"a12":[-6382,3226,"Gutterball Moreland 850","o:unique-weapon-002"],"a15":[882,-340,"Cargo H&L .38","o:weapon-spawn-071"],"a17":[-3463,-4487,"Kingfishers Akulus","o:weapon-spawn-073"],"a18":[-2140,-5537,"Mahi Nipper .38","o:unique-weapon-047"],"a19":[-3562,-4078,"Cruel Huntsman's SM-69","o:unique-weapon-036"],"a20":[-1771,-2475,"Honky Tonk Mustang .357","o:unique-weapon-062"],"a21":[-270,1846,"Iron & Oak WCR-1","o:unique-weapon-063"],"a23":[-782,4391,"Pete's KZ-59","o:unique-weapon-074"],"a25":[-4010,8295,"Lyle's H&L .38","o:unique-weapon-009"],"a27":[-7364,-704,"Turnt Nipper .38","o:weapon-spawn-076"],"c1":[826,429,"Truffade Andrew Node's Thrax","o:standout-vehicle-049"],"c3":[930,633,"Grotti Itali RSX","o:vehicle-spawn-111"],"c4":[509,1213,"Progen Royal Ruby Emerus","o:standout-vehicle-044"],"c5":[102,365,"Progen Purple Drank Emerus","o:standout-vehicle-051"],"c7":[560,1280,"Maibatsu Penumbra FF (Paul Walker tribute)","o:standout-vehicle-086"],"c8":[-758,1709,"Pegassi Charred Toros","o:standout-vehicle-041"],"c17":[-2310,678,"Canis Gunrunner Kamacho","o:standout-vehicle-048"],"c18":[-1386,160,"Dundreary Cherry Bomb Chino","o:standout-vehicle-054"],"c19":[-2022,3930,"LCC Monarch Avarus","o:standout-vehicle-030"],"c20":[1834,1482,"Pegassi Valiant Tempesta","o:standout-vehicle-042"],"c21":[1978,563,"Pegassi Gold Rush Tempesta","o:standout-vehicle-090"],"c22":[-359,-1212,"Pegassi Mojito Tempesta","o:standout-vehicle-271"],"c23":[-980,1376,"Pfister Growler (Vanessa's)","o:standout-vehicle-112"],"c24":[-6842,3971,"Vapid Firebug Dominator","o:standout-vehicle-029"],"c25":[-1264,1206,"Declasse Pink Gin Tulip","o:standout-vehicle-045"],"c26":[-4006,8298,"Declasse Martha's Vamos","o:standout-vehicle-001"],"c27":[-2739,4554,"Pegassi Gold Rope Infernus","o:standout-vehicle-022"],"c29":[-1395,3046,"Ocelot Bloodless Jugular","o:standout-vehicle-038"],"c30":[886,1283,"Pegassi Lustrous Toros","o:standout-vehicle-140"],"c31":[585,2850,"Buckingham Diamond Jubilee","o:standout-vehicle-201"],"c32":[455,1375,"Grotti Dolce Vita RSX","o:standout-vehicle-224"],"c33":[-1046,-2675,"Granforma Tsunami Zorrusso","o:standout-vehicle-068"],"c35":[606,371,"Pegassi Dante's Vitello","o:standout-vehicle-248"],"c36":[-7191,596,"Pegassi Splattered Vitello","o:standout-vehicle-115"],"c37":[-7432,603,"Progen Seaspray Emerus","o:standout-vehicle-130"],"c38":[-5533,2239,"Grotti Status RSX","o:standout-vehicle-290"],"c39":[-2573,4237,"Bravado Copperheads Gauntlet","o:standout-vehicle-026"],"c40":[-2771,4077,"Bravado Devil's Rope Gauntlet","o:standout-vehicle-027"]};
 
 const CAPS = [[1,'Capítulo 1'],[2,'Capítulo 2'],[3,'Capítulo 3'],[4,'Capítulo 4'],[0,'Qualquer']];
 const QUEM = {J:['Jason','j'],L:['Lucia','l'],JL:['Jason e Lucia','jl']};
@@ -720,11 +751,27 @@ const ITENS = [
   ...CARROS_TOP.map((c, i) => ({id: 'c' + i, tipo: 'c', nome: c[0], txt: c[3] + '. ' + c[4]})),
 ];
 for (const it of ITENS) it.pins = pinsDe(it.txt);
+for (const it of ITENS) {
+  const e = EXATO[it.id]; if (!e) continue;
+  const f = it.pins.find(q => q.foto);
+  const px = {id: 'ex:' + it.id, x: e[0], y: e[1], r: 0, tipo: 'p', rot: e[2], reg: 'ex', foto: f ? f.foto : ''};
+  LGid[px.id] = px; it.pins = [px];
+}
 const ITid = Object.fromEntries(ITENS.map(it => [it.id, it]));
 const PR = RAPIDOS.map(r => pinsDe(r[3]));
 let fCap = null, fProt = '', soPerde = false, escFeito = false, q = '';
 const ck = (id, nome) => `<button type="button" class="ck" data-id="${id}" aria-label="Marcar ${esc(nome)}" aria-pressed="${feito.has(id)}">${feito.has(id) ? '✓' : ''}</button>`;
 
+const KH = 'gta6-historia-v1';
+let hAtual = ''; try { hAtual = localStorage.getItem(KH) || ''; } catch (e) {}
+const HIDX = Object.fromEntries(HIST.map((x, i) => [x[0], i]));
+function montarHist() {
+  const s = document.getElementById('selHist');
+  let o = '<option value="">— escolha a missão da história em que você está —</option>';
+  for (let c = 1; c <= 5; c++) o += `<optgroup label="Capítulo ${c}">` + HIST.filter(x => x[2] === c).map(x => `<option value="${esc(x[0])}"${x[0] === hAtual ? ' selected' : ''}>${x[1] ? esc(x[1]) + ' · ' : ''}${esc(x[0])}</option>`).join('') + '</optgroup>';
+  s.innerHTML = o;
+  s.onchange = () => { hAtual = s.value; try { localStorage.setItem(KH, hAtual); } catch (e) {} topo(); };
+}
 function topo() {
   document.getElementById('nFeito').textContent = M.filter(m => feito.has(m.id)).length;
   document.getElementById('nTotal').textContent = M.length;
@@ -732,8 +779,21 @@ function topo() {
     const t = M.filter(m => m.cap === c), f = t.filter(m => feito.has(m.id)).length;
     return `<button type="button" class="cap" data-c="${c}" aria-pressed="${fCap === c}"><b>${f}/${t.length}</b>${n}<span class="meter"><i style="width:${t.length ? Math.round(100 * f / t.length) : 0}%"></i></span></button>`;
   }).join('');
-  document.getElementById('perdiveis').innerHTML = M.filter(m => m.av === 'perde' || m.av === 'prazo')
-    .map(m => `<button type="button" class="chip${feito.has(m.id) ? ' ok' : ''}" data-ir="${m.id}">${m.cap ? 'Cap. ' + m.cap + ' · ' : ''}${esc(m.pt)}</button>`).join('');
+  const iA = hAtual in HIDX ? HIDX[hAtual] : -1;
+  let nUrg = 0, nPas = 0;
+  document.getElementById('perdiveis').innerHTML = M.filter(m => m.av === 'perde' || m.av === 'prazo').map(m => {
+    let cls = '', tit = '';
+    const lim = LIMITE[m.pt];
+    if (lim) tit = 'Prazo: ' + lim[1];
+    if (lim && iA >= 0 && !feito.has(m.id)) {
+      const iL = HIDX[lim[0]];
+      if (iA >= iL) { cls = ' passou'; tit = 'Provavelmente já sumiu (' + lim[1] + ')'; nPas++; }
+      else if (iL - iA <= 4) { cls = ' urgente'; tit = 'Faça antes de ' + lim[0] + ': faltam ' + (iL - iA) + ' missões da história'; nUrg++; }
+    } else if (!lim && iA >= 0 && m.cap && HIST[iA][2] === m.cap && !feito.has(m.id)) { cls = ' urgente'; tit = 'É do seu capítulo e tem prazo depois do convite'; nUrg++; }
+    return `<button type="button" class="chip${feito.has(m.id) ? ' ok' : ''}${cls}" data-ir="${m.id}" title="${esc(tit)}">${m.cap ? 'Cap. ' + m.cap + ' · ' : ''}${esc(m.pt)}${cls === ' urgente' ? ' ⚠' : ''}</button>`;
+  }).join('');
+  document.getElementById('histInfo').textContent = iA < 0 ? 'Escolha para o guia avisar o que vai sumir.' :
+    `Capítulo ${HIST[iA][2]} · missão ${iA + 1} de ${HIST.length} da história` + (nUrg ? ` · ⚠ ${nUrg} para fazer logo` : '') + (nPas ? ` · ${nPas} provavelmente já sumiram` : '');
 }
 const sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function lista() {
@@ -778,25 +838,66 @@ function extras() {
     <div><div class="nm">${esc(r[0])}<span class="en">${esc(r[1])}</span></div><div class="speed"><i style="width:${parseFloat(r[2].replace(',', '.')) * 10}%"></i></div>
     <p class="info"><b>Raros:</b> ${esc(r[3])}</p>${PR[i].length ? mini(PR[i], COR.c) : ''}${links(r[0] + ' location', GUIA_C)}</div><div class="nota">${esc(r[2])}</div></div>`).join('');
 }
-// ---------- colecionáveis e troféus ----------
-const KC = Object.fromEntries(COL_CATS.map(c => [c[0], {nome: c[1], cor: c[2], total: c[3], fonte: c[4]}]));
-const KS = COLEC.map(c => ({id: 'k:' + c[0], cat: c[1], nome: c[2], txt: c[3], pins: c[4] == null ? [] : [{id: 'k:' + c[0], x: c[4], y: c[5], r: c[6], tipo: c[6] ? 'C' : 'p', rot: c[2], foto: c[7], reg: ''}], fonte: c[8]}));
-const KSid = Object.fromEntries(KS.map(k => [k.id, k]));
-function colecionaveis() {
-  document.getElementById('lst-colec').innerHTML = COL_CATS.map(([cat]) => {
-    const c = KC[cat], its = KS.filter(k => k.cat === cat), f = its.filter(k => feito.has(k.id)).length;
-    return `<h2 class="chtitle" style="color:${c.cor}">${esc(c.nome).toUpperCase()}</h2>
-      <p class="info">${c.total ? `O jogo tem <b>${c.total}</b>. ` : ''}Aqui estão os <b>${its.length}</b> com lugar já descrito pelos guias. <span class="small">(${esc(c.fonte)})</span></p>
-      <div class="line"><div class="lh"><b>${esc(c.nome)}</b><span>${f}/${its.length}</span></div>` +
-      its.map(k => `<div class="m${feito.has(k.id) ? ' feito' : ''}" id="${k.id}">${ck(k.id, k.nome)}<div><div class="nm">${esc(k.nome)}</div>
-        <p class="info">${esc(k.txt)}</p>${fotoLugar(k.pins)}${mini(k.pins, c.cor, k.id)}
-        <div class="links"><a class="yt" href="${yt(k.nome + ' location')}" target="_blank" rel="noopener">▶ Ver no YouTube</a>${k.fonte ? `<a href="${esc(k.fonte)}" target="_blank" rel="noopener">Ver no guia</a>` : ''}<button type="button" data-foto="${k.id}">📷 ${fotos.has(k.id) ? 'Trocar meu print' : 'Pôr meu print'}</button></div>${foto(k.id, k.nome)}</div></div>`).join('') + '</div>';
-  }).join('');
+// ---------- pontos do Open GTA 6 Map (CC BY 4.0), carregados só quando precisa ----------
+let OP = null, OPid = {}, OPkind = {}, opCarregando = null, colAberta = null, colSoFalta = false;
+const KSEL = 'gta6-camadas-v1';
+let camadas = new Set(['card', 'flamingo', 'waink', 'magazine', 'meteorite', 'hoop', 'stunt', 'treasure', 'package', 'underwater', 'kenton', 'streetart', 'mural', 'bottle', 'bookswap', 'playlist', 'meditation', 'bret']);
+try { const s = JSON.parse(localStorage.getItem(KSEL) || 'null'); if (s) camadas = new Set(s); } catch (e) {}
+const salvarCamadas = () => { try { localStorage.setItem(KSEL, JSON.stringify([...camadas])); } catch (e) {} };
+function carregarPontos() {
+  if (OP) return Promise.resolve(OP);
+  const buscar = (n) => fetch('pontos.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => n > 0 ? new Promise(ok => setTimeout(ok, 1500)).then(() => buscar(n - 1)) : Promise.reject(e));
+  if (!opCarregando) opCarregando = buscar(3).then(d => {
+    OPkind = Object.fromEntries(d.kinds.map(k => [k[0], {nome: k[1], cor: k[2], ico: k[3], grupo: k[4], marca: k[5]}]));
+    OP = d.pts.map(p => ({id: 'o:' + p[0], kind: p[1], nome: p[2] || (OPkind[p[1]] || {}).nome || p[1], tipoN: p[3], x: p[4], y: p[5], area: p[6], desc: p[7]}))
+      .sort((a, b) => (a.area || '~').localeCompare(b.area || '~') || a.nome.localeCompare(b.nome));
+    OP.forEach(p => { OPid[p.id] = p; });
+    return OP;
+  }).catch(e => { opCarregando = null; throw e; });
+  return opCarregando;
 }
+function colecionaveis() {
+  const box = document.getElementById('lst-colec');
+  if (!OP) { box.innerHTML = '<p class="vazio">Carregando os pontos…</p>'; return; }
+  let h = '';
+  for (const g of ['Colecionáveis', 'Atividades', 'Crime']) {
+    h += `<h2 class="chtitle">${g.toUpperCase()}</h2><div class="cats">`;
+    for (const [k, v] of Object.entries(OPkind)) {
+      if (v.grupo !== g || !v.marca) continue;
+      const its = OP.filter(p => p.kind === k); if (!its.length) continue;
+      const f = its.filter(p => feito.has(p.id)).length;
+      h += `<button type="button" class="catb" data-cat="${k}" aria-pressed="${colAberta === k}"><span class="ico">${v.ico}</span><b>${esc(v.nome)}</b><small>${f}/${its.length}</small><span class="meter"><i style="width:${Math.round(100 * f / its.length)}%"></i></span></button>`;
+    }
+    h += '</div>';
+    if (colAberta && (OPkind[colAberta] || {}).grupo === g) h += listaCat(colAberta);
+  }
+  box.innerHTML = h;
+}
+function listaCat(k) {
+  const v = OPkind[k], its = OP.filter(p => p.kind === k && (!colSoFalta || !feito.has(p.id)));
+  let h = `<div class="line" style="margin-top:12px"><div class="lh"><b>${v.ico} ${esc(v.nome)}</b><span><button type="button" class="tog mini" id="colFalta" aria-pressed="${colSoFalta}">Só o que falta</button></span></div>`, area = null;
+  for (const p of its) {
+    if (p.area !== area) { area = p.area; h += `<div class="lh" style="background:var(--bg)"><b style="font-size:14px;color:var(--orange)">${esc(area || 'Sem região')}</b></div>`; }
+    h += `<div class="m${feito.has(p.id) ? ' feito' : ''}" id="${p.id}">${ck(p.id, p.nome)}<div><div class="nm">${esc(p.nome)}${p.tipoN && p.tipoN !== p.nome ? `<span class="en">${esc(p.tipoN)}</span>` : ''}</div>${p.desc ? `<p class="info">${esc(p.desc)}</p>` : ''}
+      <div class="links"><button type="button" data-ponto="${p.id}">📍 Ver no mapa</button><a class="yt" href="${yt(p.nome)}" target="_blank" rel="noopener">▶ YouTube</a></div></div></div>`;
+  }
+  return h + (its.length ? '' : '<p class="vazio">Tudo feito aqui!</p>') + '</div>';
+}
+function camadasUI() {
+  const box = document.getElementById('camadasUI'); if (!OP) return;
+  let h = '<div class="row1" style="margin-top:6px"><button type="button" class="tog mini" data-cam="__col">Só colecionáveis</button><button type="button" class="tog mini" data-cam="__nada">Nenhum</button><button type="button" class="tog mini" data-cam="__falta" aria-pressed="' + soFaltaMapa + '">Esconder o que já peguei</button></div>';
+  for (const g of ['Colecionáveis', 'Atividades', 'Crime', 'Lugares', 'Outros']) {
+    const ks = Object.entries(OPkind).filter(([k, v]) => v.grupo === g && OP.some(p => p.kind === k)); if (!ks.length) continue;
+    h += `<h3>${g}</h3><div class="chips">` + ks.map(([k, v]) => `<button type="button" class="chip" data-cam="${k}" aria-pressed="${camadas.has(k)}" style="border-color:${v.cor}">${v.ico} ${esc(v.nome)} (${OP.filter(p => p.kind === k && feito.has(p.id)).length}/${OP.filter(p => p.kind === k).length})</button>`).join('') + '</div>';
+  }
+  box.innerHTML = h;
+}
+let soFaltaMapa = false;
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
 let tSoFalta = false;
 function trofeus() {
+  document.getElementById('lst-100').innerHTML = REQ100.map(r => `<div class="m${feito.has('r:' + r[0]) ? ' feito' : ''}">${ck('r:' + r[0], r[1])}<div><div class="nm">${esc(r[1])}<span class="en">${esc(r[2])} · precisa de ${esc(r[3])}</span></div></div></div>`).join('');
   const f = TROFEUS.filter(t => feito.has('t' + t[0])).length;
   document.getElementById('nTro').textContent = `${f}/${TROFEUS.length}`;
   document.getElementById('lst-trofeus').innerHTML = `<div class="lh"><b>Troféus</b><span>${f}/${TROFEUS.length}</span></div>` +
@@ -810,14 +911,13 @@ function trofeus() {
 // ---------- mapa grande (Leaflet) ----------
 const xy2ll = (x, y) => L.latLng((y - 16384) / 128, (x + 16384) / 128);
 const ll2xy = ll => ({x: Math.round(ll.lng * 128 - 16384), y: Math.round(ll.lat * 128 + 16384)});
+let camPontos = null, rendCanvas = null, popSel = null, marcadores = {}, modoIcones = false;
 let mapa = null, camItens = null, camMeus = null, fTipo = '', lugarSel = null, marcando = false, lugaresBusca = null;
 const KM = 'gta6-meus-pontos-v1';
 let meus = []; try { meus = JSON.parse(localStorage.getItem(KM) || '[]'); } catch (e) {}
 const salvarMeus = () => { try { localStorage.setItem(KM, JSON.stringify(meus)); } catch (e) {} };
-const TIPO_N = {m: 'Missão', a: 'Arma única', c: 'Carro raro', k: 'Colecionável'};
-function todosItens() {
-  return [...ITENS, ...KS.map(k => ({...k, tipo: 'k'}))];
-}
+const TIPO_N = {m: 'Missão', a: 'Arma única', c: 'Carro raro'};
+function todosItens() { return fTipo === 'x' ? [] : ITENS; }
 function grupos() {
   const g = new Map();
   for (const it of todosItens()) { if (fTipo && it.tipo !== fTipo) continue;
@@ -826,14 +926,17 @@ function grupos() {
 }
 function iniciarMapa() {
   if (mapa) { mapa.invalidateSize(); return; }
-  if (!window.L) { document.getElementById('mapaLeaf').innerHTML = '<p class="vazio">Não deu para carregar o mapa (sem internet?).</p>'; return; }
+  if (!window.L) { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => { if (!document.getElementById('p-mapa').hidden) iniciarMapa(); }, {once: true}); return; } document.getElementById('mapaLeaf').innerHTML = '<p class="vazio">Não deu para carregar o mapa (sem internet?).</p>'; return; }
   mapa = L.map('mapaLeaf', {crs: L.CRS.Simple, minZoom: 2, maxZoom: 9, zoomSnap: .5, zoomDelta: .5, maxBounds: L.latLngBounds(xy2ll(-13500, -11500), xy2ll(6500, 13500)), maxBoundsViscosity: .8});
   L.tileLayer('tiles/{z}/{z},{y},{x}.jpg', {zoomOffset: -2, minZoom: 2, maxZoom: 9, minNativeZoom: 2, maxNativeZoom: 8, noWrap: true,
     bounds: L.latLngBounds(xy2ll(-12032, -10240), xy2ll(5120, 12032)),
     attribution: 'Mapa e lugares: <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores (CC BY 4.0)'}).addTo(mapa);
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   mapa.setView(xy2ll(-2200, 300), 3.5);
+  rendCanvas = L.canvas({padding: .5}); camPontos = L.layerGroup().addTo(mapa);
   camItens = L.layerGroup().addTo(mapa); camMeus = L.layerGroup().addTo(mapa);
+  carregarPontos().then(() => { camadasUI(); desenharPontos(); }).catch(() => {});
+  mapa.on('zoomend moveend', () => { if (OP && (modoIcones || mapa.getZoom() >= 5.5)) desenharPontos(); });
   mapa.on('click', e => {
     if (!marcando) return;
     const nome = prompt('Nome do ponto (ex.: "flamingo atrás do bar"):'); marcando = false; syncMarcar();
@@ -852,7 +955,7 @@ function desenharItens() {
   camItens.clearLayers();
   for (const [id, g] of grupos()) {
     const n = g.its.length, tipos = new Set(g.its.map(i => i.tipo));
-    const cor = tipos.size === 1 ? (g.its[0].tipo === 'k' ? KC[g.its[0].cat].cor : COR[g.its[0].tipo]) : '#f6eefc';
+    const cor = tipos.size === 1 ? COR[g.its[0].tipo] : '#f6eefc';
     const ok = g.its.every(i => feito.has(i.id)), ll = xy2ll(g.l.x, g.l.y);
     if (ehArea(g.l)) L.circle(ll, {radius: g.l.r / 128, color: cor, weight: 2, dashArray: '6 6', fillOpacity: .08, interactive: false}).addTo(camItens);
     const tam = 26 + Math.min(14, Math.sqrt(n) * 3);
@@ -862,6 +965,40 @@ function desenharItens() {
     mk._lugar = id; mk.addTo(camItens);
   }
   if (lugarSel) camItens.eachLayer(m => { if (m._lugar === lugarSel) m.openPopup(); });
+}
+function popupPonto(id) {
+  const p = OPid[id], v = OPkind[p.kind];
+  return `<div class="pop"><b>${v.ico} ${esc(p.nome)}</b><small>${esc(v.nome)}${p.area ? ' · ' + esc(p.area) : ''}</small>${p.desc ? `<p class="pdesc">${esc(p.desc)}</p>` : ''}` +
+    (v.marca ? `<div class="pi${feito.has(id) ? ' feito' : ''}">${ck(id, p.nome)}<div><span>${feito.has(id) ? 'Já peguei / já fiz' : 'Marcar como feito'}</span><small><a href="#" data-goto="${id}">ver na lista</a></small></div></div>` : '') + '</div>';
+}
+function desenharPontos() {
+  if (!mapa || !OP) return;
+  camPontos.clearLayers(); marcadores = {};
+  const icones = mapa.getZoom() >= 5.5, area = mapa.getBounds().pad(.4);
+  modoIcones = icones;
+  for (const p of OP) {
+    if (!camadas.has(p.kind) && p.id !== popSel) continue;
+    const ok = feito.has(p.id); if (ok && soFaltaMapa && p.id !== popSel) continue;
+    const v = OPkind[p.kind], ll = xy2ll(p.x, p.y);
+    let mk;
+    if (icones) {
+      if (!area.contains(ll) && p.id !== popSel) continue;
+      mk = L.marker(ll, {icon: L.divIcon({className: 'pino' + (ok ? ' ok' : ''), iconSize: [26, 26], html: `<span style="background:${v.cor}">${v.ico}</span>`}), title: p.nome, keyboard: false});
+    } else mk = L.circleMarker(ll, {renderer: rendCanvas, radius: 6.5, color: '#120a26', weight: 1.5, fillColor: v.cor, fillOpacity: ok ? .3 : .95, opacity: ok ? .4 : 1});
+    mk.bindPopup(() => popupPonto(p.id), {maxWidth: 290});
+    mk.on('popupopen', () => { popSel = p.id; }); mk.on('popupclose', () => { if (popSel === p.id) popSel = null; });
+    marcadores[p.id] = mk; mk.addTo(camPontos);
+  }
+  if (popSel && marcadores[popSel]) marcadores[popSel].openPopup();
+}
+async function focarPonto(id) {
+  abrir('mapa');
+  try { await carregarPontos(); } catch (e) { return; }
+  const p = OPid[id]; if (!p) return;
+  if (!camadas.has(p.kind)) { camadas.add(p.kind); salvarCamadas(); camadasUI(); }
+  iniciarMapa(); if (!mapa) return; popSel = id; desenharPontos();
+  mapa.setView(xy2ll(p.x, p.y), 7);
+  document.getElementById('mapaLeaf').scrollIntoView({block: 'start'});
 }
 function desenharMeus() {
   if (!mapa) return;
@@ -877,14 +1014,13 @@ function syncMarcar() {
 }
 function mapas() {
   document.querySelectorAll('#segTipo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === fTipo));
-  desenharItens();
+  desenharItens(); desenharPontos(); if (OP && document.getElementById('camadasBox').open) camadasUI();
 }
 function focar(id) {
   abrir('mapa');
-  const p = id.startsWith('k:') ? KSid[id]?.pins[0] : LGid[id]; if (!p) return;
-  lugarSel = id.startsWith('k:') ? p.id : id;
-  fTipo = '';
-  iniciarMapa(); mapas();
+  const p = LGid[id]; if (!p) return;
+  lugarSel = id; fTipo = '';
+  iniciarMapa(); if (!mapa) return; mapas();
   mapa.setView(xy2ll(p.x, p.y), ehArea(p) ? 5 : 6.5);
   document.getElementById('mapaLeaf').scrollIntoView({block: 'start'});
 }
@@ -893,17 +1029,23 @@ async function buscarLugar(q) {
   if (qq.length < 2) { box.innerHTML = ''; return; }
   if (!lugaresBusca) { try { lugaresBusca = await (await fetch('lugares.json')).json(); } catch (e) { lugaresBusca = []; } }
   const meusR = meus.map(p => ['★ ' + p.n, p.x, p.y]);
-  const res = [...LG.filter(l => !ehArea(l)).map(l => [l.rot, l.x, l.y]), ...meusR, ...lugaresBusca].filter(l => semA(l[0]).includes(qq)).slice(0, 8);
+  const opR = OP ? OP.map(p => [p.nome + (p.area ? ' · ' + p.area : ''), p.x, p.y]) : [];
+  const res = [...LG.filter(l => !ehArea(l)).map(l => [l.rot, l.x, l.y]), ...meusR, ...opR, ...lugaresBusca].filter(l => semA(l[0]).includes(qq)).slice(0, 8);
   box.innerHTML = res.length ? res.map(l => `<button type="button" data-ir-xy="${l[1]},${l[2]}">${esc(l[0])}</button>`).join('') : '<p class="small">Nada com esse nome.</p>';
 }
 let marcaBusca = null;
 function irXY(x, y, nome) {
-  iniciarMapa(); mapa.setView(xy2ll(x, y), 7);
+  iniciarMapa(); if (!mapa) return; mapa.setView(xy2ll(x, y), 7);
   if (marcaBusca) marcaBusca.remove();
   marcaBusca = L.circleMarker(xy2ll(x, y), {radius: 12, color: '#fff', weight: 3, fillColor: '#ff3d8b', fillOpacity: .5}).addTo(mapa).bindTooltip(nome, {permanent: true, direction: 'top', offset: [0, -10]});
 }
 function irPara(id) {
-  const t = id[0] === 'm' ? 'missoes' : id[0] === 'a' ? 'armas' : id[0] === 'c' ? 'carros' : id[0] === 'k' ? 'colec' : 'trofeus';
+  if (id.startsWith('o:')) {
+    const p = OPid[id]; if (!p) return;
+    colAberta = p.kind; if (mapa) mapa.closePopup(); abrir('colec'); colecionaveis(); carregarMinis();
+    const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); return;
+  }
+  const t = id[0] === 'm' ? 'missoes' : id[0] === 'a' ? 'armas' : id[0] === 'c' ? 'carros' : 'trofeus';
   if (t === 'missoes') { fCap = null; fProt = ''; soPerde = false; escFeito = false; q = ''; document.getElementById('busca').value = ''; syncBotoes(); }
   lugarSel = null; if (mapa) mapa.closePopup(); abrir(t); tudo();
   const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -939,6 +1081,18 @@ document.addEventListener('click', e => {
   if (ixy) { const [x, y] = ixy.dataset.irXy.split(',').map(Number); irXY(x, y, ixy.textContent); return; }
   const ap = e.target.closest('[data-apagar]');
   if (ap) { meus.splice(+ap.dataset.apagar, 1); salvarMeus(); mapa.closePopup(); desenharMeus(); return; }
+  const pt = e.target.closest('[data-ponto]');
+  if (pt) { focarPonto(pt.dataset.ponto); return; }
+  const cb = e.target.closest('[data-cat]');
+  if (cb) { colAberta = colAberta === cb.dataset.cat ? null : cb.dataset.cat; colecionaveis(); if (colAberta) cb.scrollIntoView({block: 'start'}); return; }
+  if (e.target.closest('#colFalta')) { colSoFalta = !colSoFalta; colecionaveis(); return; }
+  const cm = e.target.closest('[data-cam]');
+  if (cm) { const k = cm.dataset.cam;
+    if (k === '__col') camadas = new Set(Object.keys(OPkind).filter(x => OPkind[x].grupo === 'Colecionáveis'));
+    else if (k === '__nada') camadas = new Set();
+    else if (k === '__falta') soFaltaMapa = !soFaltaMapa;
+    else camadas.has(k) ? camadas.delete(k) : camadas.add(k);
+    salvarCamadas(); camadasUI(); desenharPontos(); return; }
   if (e.target.closest('#bMarcar')) { marcando = !marcando; syncMarcar(); return; }
   if (e.target.closest('#togTro')) { tSoFalta = !tSoFalta; e.target.closest('#togTro').setAttribute('aria-pressed', tSoFalta); trofeus(); return; }
   const tk = e.target.closest('#segTipo button');
@@ -963,6 +1117,7 @@ function abrir(t) {
   for (const s of ['missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
   if (t === 'mapa') iniciarMapa(); else if (mapa) mapa.closePopup();
+  if (t === 'colec') carregarPontos().then(() => colecionaveis()).catch(err => { document.getElementById('lst-colec').innerHTML = '<p class="vazio">Não deu para carregar os pontos. Toque na aba de novo para tentar outra vez.<br><small>' + esc(String(err && err.stack || err)).slice(0, 400) + '</small></p>'; });
   carregarMinis();
 }
 function syncBotoes() {
@@ -979,7 +1134,7 @@ document.getElementById('zerar').onclick = () => {
   feito.clear(); salvar(); b.dataset.conf = ''; b.textContent = 'Desmarcar tudo'; tudo();
 };
 document.getElementById('buscaLugar').oninput = e => buscarLugar(e.target.value);
-tudo(); videos(); iniciarFotos();
+montarHist(); tudo(); videos(); iniciarFotos();
 const h0 = location.hash.slice(1); if (['mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
 }
 </script>
