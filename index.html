@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GTA VI · Guia de Leonida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, um checklist de jogo
+   IDEA o pôr do sol de Leonida: faixa rosa-laranja no topo, conteúdo escuro como a noite de Vice City
+   PICTURE os 4 capítulos como faixas de horizonte que enchem conforme você marca
+   COLOUR noite #140a24, rosa #ff3d8b, laranja #ffb84d, verde-água #2fe0c2 para "feito"
+   TYPE Anton (cartaz) + Inter
+   LAYOUT título e número no topo, abas numa linha fixa, lista em uma coluna; no celular igual */
+:root{--bg:#140a24;--card:#1f1236;--card2:#2a1a47;--ink:#f6eefc;--soft:#b9a8d4;--pink:#ff3d8b;--orange:#ffb84d;--teal:#2fe0c2;--line:#3a2860;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+header{background:linear-gradient(180deg,#ff3d8b 0%,#ff7a59 45%,#ffb84d 100%);color:#1a0b2e;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:20px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:400 clamp(34px,7vw,58px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+.sub{margin:6px 0 0;font-weight:600;max-width:62ch}
+.big{font:400 clamp(38px,8vw,60px)/1 Anton,Impact,sans-serif;white-space:nowrap;text-align:right}
+.big small{display:block;font:600 14px/1.3 Inter,sans-serif;text-align:right}
+.sky{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}
+.cap{background:rgba(26,11,46,.18);border-radius:10px;padding:8px 10px;cursor:pointer;border:2px solid transparent;color:#1a0b2e;font:600 13px/1.2 Inter,sans-serif;text-align:left}
+.cap[aria-pressed=true]{border-color:#1a0b2e;background:rgba(26,11,46,.3)}
+.cap b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif}
+.meter{display:block;height:6px;border-radius:3px;background:rgba(26,11,46,.25);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:#1a0b2e;border-radius:3px}
+.tabs{position:sticky;top:0;z-index:6;background:#1a0b2e;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{font:600 15px Inter,sans-serif;white-space:nowrap;padding:14px 14px 12px;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.warn{background:var(--card);border-bottom:1px solid var(--line);padding-block:14px}
+.warn h2,.sec h2{font:400 22px/1.1 Anton,Impact,sans-serif;color:var(--orange);margin:0 0 8px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip.ok{border-color:var(--teal);color:var(--teal);text-decoration:line-through}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tog{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+input[type=search]{flex:1 1 180px;font:16px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{padding-block:6px 60px}
+.chtitle{font:400 28px/1.1 Anton,Impact,sans-serif;margin:24px 0 6px;color:var(--orange);letter-spacing:.02em}
+.intro{color:var(--soft);margin:16px 0 4px;max-width:70ch}
+.line{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.lh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px 14px;background:var(--card2)}
+.lh b{font-size:17px}
+.lh span{font-size:14px;color:var(--soft);white-space:nowrap}
+.m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+.lh + .m{border-top:0}
+.ck{width:30px;height:30px;border-radius:8px;border:2px solid var(--soft);background:transparent;cursor:pointer;margin-top:2px;display:grid;place-items:center;color:var(--bg);font-weight:700}
+.m.feito .ck{background:var(--teal);border-color:var(--teal)}
+.m.feito .nm{text-decoration:line-through;color:var(--soft)}
+.nm{font-weight:600;font-size:16px;line-height:1.3}
+.en{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.tg{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--card2);color:var(--ink);white-space:nowrap}
+.tg.j{background:#2b4bd6}.tg.l{background:#c2297a}.tg.jl{background:#6b3fd4}
+.tg.perde{background:var(--orange);color:#1a0b2e}.tg.prazo{background:#ff6a3d;color:#1a0b2e}.tg.noite{background:#223a6b}.tg.tro{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+.info{font-size:14px;color:var(--soft);margin:2px 0 0}
+.info b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--card2)}
+.links a:hover{border-color:var(--pink)}
+.links a.yt{border-color:#ff3d3d55}
+.vazio{padding:30px;text-align:center;color:var(--soft)}
+.rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.rank .pos{font:400 30px/1 Anton,Impact,sans-serif;color:var(--orange);width:36px;text-align:center}
+.rank .nota{font:400 26px/1 Anton,Impact,sans-serif;color:var(--teal);white-space:nowrap}
+.speed{height:8px;border-radius:4px;background:var(--card2);margin-top:6px;overflow:hidden}
+.speed i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--orange))}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vid .tela{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;display:block;width:100%;border:0;padding:0}
+.vid .tela img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.vid .tela span{position:absolute;inset:0;display:grid;place-items:center;font:400 22px Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 8px #000}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vid p{margin:0;padding:10px 12px;font-size:14px}
+.vid p b{display:block;font-size:15px}
+.dica{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.dica b{display:block;color:var(--orange)}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
+footer a{color:var(--orange)}
+.small{font-size:13px}
+@media(max-width:600px){.sky{grid-template-columns:repeat(3,minmax(0,1fr))}.big,.big small{text-align:left}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>GTA VI · GUIA DE LEONIDA</h1>
+        <p class="sub">Missões secundárias, armas únicas e carros raros. Marque o que já fez: fica salvo neste aparelho.</p>
+      </div>
+      <div class="big"><span id="nFeito">0</span>/<span id="nTotal">0</span><small>missões feitas</small></div>
+    </div>
+    <div class="sky" id="sky"></div>
+  </div>
+</header>
+
+<nav class="tabs band" aria-label="Seções"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-t="missoes" aria-selected="true">Missões</button>
+  <button class="tab" role="tab" data-t="armas" aria-selected="false">Armas únicas</button>
+  <button class="tab" role="tab" data-t="carros" aria-selected="false">Carros raros</button>
+  <button class="tab" role="tab" data-t="rapidos" aria-selected="false">10 mais rápidos</button>
+  <button class="tab" role="tab" data-t="videos" aria-selected="false">Vídeos e dicas</button>
+</div></nav>
+
+<section id="p-missoes">
+  <div class="warn band"><div class="wrap">
+    <h2>NÃO PERCA (somem ou têm prazo)</h2>
+    <div class="chips" id="perdiveis"></div>
+  </div></div>
+  <div class="bar band"><div class="wrap row1">
+    <div class="seg" id="segProt" role="group" aria-label="Personagem">
+      <button type="button" data-p="" aria-pressed="true">Todos</button>
+      <button type="button" data-p="J" aria-pressed="false">Jason</button>
+      <button type="button" data-p="L" aria-pressed="false">Lucia</button>
+      <button type="button" data-p="JL" aria-pressed="false">Os dois</button>
+    </div>
+    <button type="button" class="tog" id="togPerde" aria-pressed="false">Só perdíveis / prazo</button>
+    <button type="button" class="tog" id="togFeito" aria-pressed="false">Esconder feitas</button>
+    <input type="search" id="busca" placeholder="Buscar missão, personagem ou lugar">
+  </div></div>
+  <main class="band"><div class="wrap" id="lista"></div></main>
+</section>
+
+<section id="p-armas" hidden><main class="band"><div class="wrap">
+  <p class="intro">As armas únicas são versões especiais (pintura e nome próprios). No mapa aparecem com ícone de pistola dourada. Os guias contam uns 130; estas são as que já têm local confirmado. Para ver o lugar, use "Ver no YouTube".</p>
+  <div class="line" id="lst-armas"></div>
+</div></main></section>
+
+<section id="p-carros" hidden><main class="band"><div class="wrap">
+  <p class="intro">Os "Standout" (carros únicos com pintura própria). São uns 225 no mapa; aqui estão os mais procurados. A lista completa por região está no <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/" style="color:var(--orange)">AllThings</a>. Lembre: para guardar, registre com o Moses (capítulo 2) ou no Pay 'n' Spray.</p>
+  <div class="line" id="lst-carros"></div>
+  <h2 class="chtitle">GANHOS EM ATIVIDADES</h2>
+  <div class="line" id="lst-ganhos"></div>
+</div></main></section>
+
+<section id="p-rapidos" hidden><main class="band"><div class="wrap">
+  <p class="intro">Ainda ninguém mediu a velocidade máxima de verdade. Este ranking usa o atributo <b>Velocidade</b> do próprio jogo (nota de 0 a 10), na ordem do Timesaver, que confere com o Dexerto. Ao lado, onde achar a versão rara de cada um.</p>
+  <div class="line" id="lst-rapidos"></div>
+</div></main></section>
+
+<section id="p-videos" hidden><main class="band"><div class="wrap">
+  <h2 class="chtitle">VÍDEOS</h2>
+  <p class="intro">Toque no vídeo para assistir aqui mesmo. Cada missão, arma e carro também tem um botão "Ver no YouTube".</p>
+  <div class="vids" id="lst-videos"></div>
+  <h2 class="chtitle">DICAS</h2>
+  <div id="lst-dicas"></div>
+</div></main></section>
+
+<footer class="band"><div class="wrap">
+  <p>Juntado em 28/11/2026, nove dias depois do lançamento. Missões: <a href="https://game-checklists.com/gta6/side-missions-checklist/">Game-Checklists</a> (a base),
+  <a href="https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/">PowerPyx</a>, <a href="https://gta6vibe.app/guides/gta-6-strangers-and-freaks/">GTA6Vibe</a>,
+  <a href="https://republicadg.com.br/gta-6-todas-as-missoes-secundarias-de-estranhos-e-malucos/">República DG</a> (nomes em português) e <a href="https://battlehub.com.br/gta-6-missoes-secundarias/">BattleHub</a>.
+  Armas: <a href="https://screenrant.com/gta-6-unique-weapons-locations/">Screen Rant</a>, <a href="https://thegamehaus.com/gta-6/all-gta-6-unique-weapons-locations-how-to-find-them/2026/11/23/">The Game Haus</a> e <a href="https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/">Space4Games</a>.
+  Carros: <a href="https://gtascoop.com/guides/gta-6-rare-car-locations/">GTA Scoop</a>, <a href="https://allthings.how/gta-6-rare-cars-standout-vehicles-locations/">AllThings</a> e <a href="https://leonidaplayers.com/guides/gta-6-standout-vehicles-rare-car-locations-list">Leonida Players</a>.
+  Velocidade: <a href="https://timesaver.gg/tools/gta-6/cars/fastest">Timesaver</a> e <a href="https://www.dexerto.com/wikis/gta-6/fastest-cars/">Dexerto</a>.</p>
+  <p class="small">Os guias ainda estão sendo completados e discordam em alguns pontos; quando discordam, a nota avisa. "Troféu E&M" = conta para o troféu dos Estranhos e Malucos. Sem spoiler: onde há escolha, só avisa que existe.
+  Os nomes em português são do República DG ou meus; o jogo pode usar outros. Imagens e mapas ficam nos sites dos guias (botão "Ver no guia").</p>
+  <p class="small"><button type="button" class="tog" id="zerar">Desmarcar tudo</button></p>
+</div></footer>
+
+<script>
+{
+const D = [
+ [1,'Kirk (Macaco-Gambá)','Macaco-Gambalogia 101','Skunk Apeology 101','','noite','Leonida Keys: cartaz no Skeeter\'s (Hamlet) ou no Rusty Anchor; o encontro é no pântano de Mariana County, à noite','US$ 1.000','Se for de dia, durma para pular para a noite',1],
+ [1,'Kirk (Macaco-Gambá)','Procure as Efígies de Árvore','Search for Tree Effigies','','','Grassrivers: Pelican Valley (Mariana County), 3 efígies','—','O Kirk manda mensagem depois da primeira',1],
+ [1,'Kirk (Macaco-Gambá)','Macaco-Gambanomia Avançada (Mr. Mangrove)','Advanced Skunk Apeonomics','L','noite','Grassrivers: Cottonmouth Lake','Até US$ 10.000 e o rifle Mister Mangrove Laird 350','Tem uma escolha no fim. Alguns guias dizem que só abre no capítulo 2',1],
+ [1,'Cal','Pegue um Peixe Maior','Catch a Bigger Fish','J','','Leonida Keys: docas do Rusty Anchor, Key Lento','Mais Foco + troféu Baited My Tackle','Mensagem depois de Feng Shui',0],
+ [1,'Cal','Ache as Drogas Perdidas','Find the Lost Drugs','','perde','Grassrivers: pântanos de Mariana County','4 pacotes (cerca de US$ 900 cada) para vender','Depois de Down to Earth. Um guia diz que some no fim do capítulo 1. Carregue até 2 bolsas por vez',0],
+ [1,'Cal','Toque o Sino!','Ring the Bell!','','perde','Leonida Keys: bar Rusty Anchor, Key Lento','Camiseta e boné do Rusty Anchor','A oferta só aparece no começo da missão Swamped',0],
+ [1,'Shirley','Pegue o Rum da Shirley','Get Shirley\'s Rum','','perde','Leonida Keys: Key Lento, loja Three Sheets Liquor (rum Salty Squid)','Foco e bônus de Criminoso Profissional','Some quando começa a missão Tourist Trap. Não conta para o troféu',0],
+ [1,'Shirley','Roube a Scooter','Steal the Scooter','','perde','Leonida Keys: entrada da casa da Peggy, Key Lento','—','Some quando começa a missão Tourist Trap',0],
+ [1,'Kenton','Tesouros do Kenton (pontos de mergulho)','Kenton\'s Treasures / Search the Dive Sites','J','','Leonida Keys: Key Lento','Dinheiro dos naufrágios','Abre depois de Island Dreams',0],
+ [1,'Kenton','Passe na Loja do Kenton','Check in with Kenton','J','','Leonida Keys: loja de mergulho do Kenton, Key Lento','—','',0],
+ [3,'Kenton','Disputa Marítima','Maritime Dispute','','','Leonida Keys: Key Lento, navio do cartel','Troféu This Was No Boat Accident; a loja passa a comprar tesouros','',0],
+ [1,'Casa do Jason','Conserte a Escada','Fix Steps','J','perde','Casa do Jason, Key Lento','—','Some quando a Lucia sai da prisão',0],
+ [1,'Casa do Jason','Conserte o Telhado','Fix Leaky Roof','J','perde','Casa do Jason, Key Lento','Melhora a relação Jason e Lucia','Some quando a Lucia sai da prisão',0],
+ [1,'Casa do Jason','Conserte o Corrimão','Fix Railing','J','perde','Casa do Jason, Key Lento','—','Some quando a Lucia sai da prisão',0],
+ [1,'Casa do Jason','Conserte a Parede','Fix Wall','J','perde','Quarto do Jason, Key Lento','Libera "Pintar a Parede" (3 cores)','Some quando a Lucia sai da prisão',0],
+ [1,'Pedidos da Lucia','Compre Mantimentos','Pick Up Groceries','J','','Mercado de Key Lento','Afeto da Lucia','Depois de Feng Shui',0],
+ [1,'Pedidos da Lucia','Compre Flores','Buy Flowers','J','','Barraca de flores no sul de Key Lento','Afeto da Lucia','Depois de Feng Shui',0],
+ [1,'Pedidos da Lucia','Compre um Colar para a Lucia','Buy Lucia a Necklace','J','','The Siren\'s Chest, sul de Key Lento','Afeto da Lucia; o colar serve de garantia no capítulo 2','Depois de Feng Shui',0],
+ [1,'Pedidos da Lucia','Corte o Cabelo','Get The Chop','J','','Barnacle Beauties, Key Lento','Afeto da Lucia','Depois de Feng Shui',0],
+ [1,'Pedidos da Lucia','Pegue as Roupas da Lucia','Get Lucia\'s Clothes','J','prazo','Bar Manatee\'s Rest, norte de Key Lento','Afeto da Lucia','Tem ampulheta: faça antes de Coming Home',0],
+ [1,'Pedidos da Lucia','Bata o Ponto','Clock Out','J','perde','Centro Comunitário de Key Lento','—','No dia depois de Day Release; pode exigir relação alta',0],
+ [1,'Pedidos da Lucia','Medite com a Lucia','Meditate with Lucia','J','','Varanda da casa do Jason, Key Lento','—','Na manhã depois de Down to Earth',0],
+ [1,'Outras','Roube os Barracos de Pesca','Fishing Shacks','','','Noroeste de Key Lento','Cerca de US$ 2.000 e um rifle dourado','Só um guia (BattleHub) cita',0],
+ [2,'Pedidos da Lucia','Compre uma Arma','Pick Up a Gun','J','','Gellhorn Outfitters, Port Gellhorn','—','Depois de Girl\'s Trip; opcional para os 100%',0],
+ [2,'Kyle','Visite a Fazenda McKittrick','Check Out McKittrick Farm','','','Port Gellhorn: panfleto no Starlet Motel (Kelly County)','US$ 400','',1],
+ [2,'Kyle','Colete Produtos Químicos para o Kyle','Collect Chemicals for Kyle','','','Leonard County','US$ 1.000','Tem uma escolha no meio',1],
+ [3,'Kyle','Parceiro? (Veja como o Kyle está)','Buddy?','','','Port Gellhorn: Fazenda McKittrick','Até US$ 5.000 (depende da escolha)','Um guia põe no capítulo 2',1],
+ [2,'Alvan','Os Turistas Sumidos de Gellhorn','Gellhorn\'s Missing Tourists','','','Port Gellhorn: recepção do Starlet Motel','Óculos do Alvan West e armas do esconderijo','',1],
+ [2,'Alvan','Pessoa Desaparecida','Missing Person','','','Port Gellhorn: prédio abandonado','—','Na mina, troque para o outro personagem',1],
+ [2,'Moses','Roube Veículos para o Moses','Steal Vehicles for Moses','','','Port Gellhorn, Ambrosia e Mount Kalaga','Emperor Sultan (registrar custa US$ 1.600)','',0],
+ [2,'Moses','Pegue o Presente do Moses','Collect Moses\' Gift','','','—','—','',0],
+ [2,'Bret Vogel','Veterano Caçado (Conheça o Bret)','Veteran Hunted','J','','Mount Kalaga National Park (vá sozinho a Lummox County)','US$ 500 e o rifle Killtelligence SM-69','Mensagem depois de Coffee Break',0],
+ [2,'Bret Vogel','Baralhos de Caça do Bret','Bret\'s Hunting Decks','J','','Mount Kalaga: pontos de caça (15 baralhos)','Troféu Fair Game','',0],
+ [2,'Billy','Caipiras da Adrenalina (Clube da Lama)','Thrillbillies','','','Port Gellhorn: Thrillbilly Mud Club (Kelly County)','Até US$ 2.500','Depois de Coffee Break; precisa chegar em 13º ou melhor',0],
+ [2,'Billy','Acelera, Quebra e Pega','Twist Wrist, Smash, Grab','','','Port Gellhorn: banco no marcador','US$ 2.000','',0],
+ [3,'Billy','Ratos de Shopping','Mall Rats','','','Vice City: Ocean Beach','US$ 12.000','Alguns guias põem no capítulo 2',0],
+ [3,'Billy','O Empalador (Roube o Empalador)','The Impaler','','','Ambrosia: pátio de apreensão da polícia','—','',0],
+ [3,'Billy','Heróis da Cidade Natal','Hometown Heroes','JL','','Port Gellhorn: Thrillbilly Mud Club','US$ 10.000 + troféu The Lone Rider','Precisa do Jason e da Lucia',0],
+ [2,'Outras','Assalte o Kingpin Bowling','Hit Kingpin Bowling','','','Port Gellhorn: boliche Kolt & Associates','Relógio de luxo e Gutterball Moreland 850','Depois de Coffee Break; não se perde',0],
+ [2,'Outras','Assalte a Avery Pawn','Hit Avery Pawn','','','Port Gellhorn: loja de penhores (Kelly County)','Depende do saque','Depois de Coffee Break',0],
+ [2,'Outras','Veículo Apreendido','Impounded Vehicle','','','Port Gellhorn: pátio ao lado da delegacia','Recupera o carro','',0],
+ [2,'Outras','Sonhos Alienígenas','Alien Dreams','','noite','Port Gellhorn: carro abandonado a leste da cidade','Vida, Vigor e Foco permanentes para os dois','',0],
+ [2,'Avulsas','Viagem de Cogumelo','Mushroom Trip','','','Mount Kalaga: acampamento de obras do Lago Tallaloko (sem marcador)','Vigor permanente + tatuagem Mind Maze','',0],
+ [2,'Avulsas','Caçada Humana','Manhunt','','','Mount Kalaga: Hyde Island','Island Poacher FF-50 e uma bolsa de dinheiro','',0],
+ [3,'Yago','Participe de uma Corrida de Rua','Join a Street Race','J','','Vice City: Salton','US$ 3.000 pelo 1º lugar (o carro alugado custa US$ 600 a 900)','Depois de Dealer\'s Choice',1],
+ [3,'Yago','Para-choque com Para-choque (Seja mentor do Yago)','Bumper to Bumper','J','','Vice City: oficina do Yago, Little Cuba','US$ 500','',1],
+ [3,'Yago','Corra Contra o Yago','Race Against Yago','J','prazo','Vice City: Salton','US$ 3.800','Ícone de ampulheta: faça assim que o convite chegar',1],
+ [3,'Yago','De Irmão para Irmão (Dê cobertura ao Yago)','Brother to Brother','J','','Vice City: porta dos fundos do El Rincón Notorio, Little Cuba','—','',1],
+ [3,'Andy (Cellerica)','Subindo na Cellericadeia (partes 1 a 3)','Climbing the Cellerichain','L','','Leonard County: casa do Andy, Belville','Pure Manifestick e boné Cellerica','O Andy liga para a Lucia no capítulo 3',0],
+ [3,'Andy (Cellerica)','Pague a Taxa da Cellerica','Pay the Cellerica Fee','L','','App BuckMe','Você paga US$ 5.000','',0],
+ [3,'Andy (Cellerica)','Pêssego! (Iniciação da Cellerica)','Peach!','L','','Belville: banco no marcador','—','',0],
+ [3,'Andy (Cellerica)','Leia o Rótulo (Recupere a van)','Read the Label','L','','Norte de Vice City, entrega em Belville','US$ 1.800','',0],
+ [3,'Andy (Cellerica)','Dá Duas e Passa (Encontro no armazém)','Puff Puff Pass','L','','Leonard County: mansão da Cecilia','US$ 10.000 + troféu Road to Rehabilitation','',0],
+ [3,'Yasmani','Trabalhos de Joalheria','Yasmani\'s Jewelry Jobs','','','Vice City: Ocean Beach','Snap Gun + o que vender','Depois de Boobie Time',0],
+ [3,'Yasmani','Trabalhos de Caixas Eletrônicos','Yasmani\'s ATM Jobs','','prazo','Vice City: loja do Yasmani, Little Cuba','Cerca de US$ 30.000 a 40.000','Os caixas ficam cheios por um dia do jogo',0],
+ [3,'Yasmani','Trabalhos nas Lojas de Empréstimo','Yasmani\'s Payday Loans Jobs','','','Vice City: loja do Yasmani, Little Cuba','US$ 15.000 a 25.000 (Little Cuba paga mais)','',0],
+ [3,'Yasmani','Roube o Blammer Dourado','Steal the Gold Blammer','','','Vice City: Vice City Gun & Pawn, Rockridge','US$ 15.000','',0],
+ [4,'Yasmani','Siga o Carro-Forte','Tail the Security Van','','','Vice City: loja do Yasmani, Little Cuba','Cerca de US$ 100.000 com o cofre cheio','',0],
+ [4,'Yasmani','Trabalhos em Bancos','Yasmani\'s Bank Jobs','','','Vice City: banco marcado','Cerca de US$ 20.000 por cofre','',0],
+ [4,'Yasmani','É Lá que Está o Dinheiro... (Espere no café)','That\'s Where the Money Is...','','','Vice City: Café Orquídea, Ocean Beach','Cerca de US$ 80.000','Depois de VCIA Takedown',0],
+ [3,'Randy','Lista de Desejos do Randy','Randy\'s Wish List','','','Oeste de Vice City','Leva ao troféu Supply & Demand','Depois de Clonin\' Keys, Makin\' GS',0],
+ [3,'Randy','¡Dale Mamba! (Roube o Declasse Mamba GT)','¡Dale Mamba!','','','Vice City: Leaf Links, Vice Beach','Mamba GT (para a lista do Randy)','',0],
+ [3,'Randy','Mansão Thrax (Roube o Truffade Thrax)','Mansion Thrax','','','Vice City: Dalton Island Club','Cerca de US$ 31.510','',0],
+ [3,'Randy','Dia de Entrega','Delivery Day','JL','','Vice City: Leonida Auto World, extremo noroeste','US$ 25.000 + troféu Supply & Demand','Precisa do Jason e da Lucia',0],
+ [3,'Randy','Pegue o Tempesta','Collect the Tempesta','','','Vice City: garagem marcada em Balsero','Garagem Domestic Timbers (1 vaga)','',0],
+ [3,'Tyrone','Acabe com a Areia de Gato (laboratórios)','Take Out Kitty Litter','','','Vice City: laboratórios marcados em roxo','—','',0],
+ [3,'Tyrone','Gire Nessa (Feche os laboratórios)','Spin On This','J','','Lanchonete perto de Grayson, Lummox County','US$ 10.000 + troféu Spin On This!','',0],
+ [3,'Dunk','Dicas de Roubo do Dunk','Dunk\'s Robbery Tips','','','Port Gellhorn: trailers de Scattered Pines','Cerca de US$ 2.160 vendendo no trailer do Dunk','',0],
+ [3,'Papa Audacity','O Dublê Desconhecido','The Unknown Stuntman','','','Vice City: cartaz no saguão do Bayside; sul de Ocean Beach','—','',1],
+ [3,'Papa Audacity','Prova de Pneu','Trial by Tire','','prazo','Vice City: estacionamento em La Perle','—','Abre alguns dias depois da anterior; use o mesmo personagem; multiplicador x50 no tempo',1],
+ [3,'Papa Audacity','Largue o Emprego, Venda a Casa','Quit Your Job, Sell Your House','','','Vice City: Peacock Bay Condominiums','Fica com a caminhonete AudaCity Sandking','',1],
+ [3,'Papa Audacity','Acrobacias AudaCity','AudaCity Stunts','','','Vice City: moto do Papa Audacity','—','',1],
+ [3,'Papa Audacity','Pescando uma Baleia','Catching a Whale','','','Leonard County: Sundown Airfield, Waning Sands','—','',1],
+ [3,'Papa Audacity','A Audácia (Festa de lançamento)','The Audacity','','','Vice City: prédio marcado em Tequesta','Venda o DacityCoin no pico (cerca de US$ 25.000)','',1],
+ [3,'Outras','Pegue suas Rodas','Get Your Wheels','','','Vice City: apartamento do Bayside (sem marcador)','Recupera o carro (custa US$ 550 a 900)','Depois de Mami Knows Best',0],
+ [3,'Avulsas','Sem Cláusula de Patas','No Paws Clause','','prazo','Vice City: Mirimar Drive, Crosstown','Furry DW-9 ou US$ 12.500','Só das 21h às 4h',0],
+ [3,'Avulsas','Bunkers do Presidente Russo','President Russo\'s Bunkers','','','Vice City: José Bermúdez, leste do Downtown','Russo\'s 1922, Cold War 556 e o tanque Hauners Ridgway','',0],
+ [3,'Avulsas','Projeto Rumba','Project Rumba','','','Leonida Keys: IAA Black Site, escotilha de Big Pine','Foco, tatuagem Brainwash e Brainwasher 1922','Depois dos Bunkers do Presidente Russo',0],
+ [4,'Pilot Pete','A Última Milha: Passando a Tocha','The Last Mile: Passing the Torch','J','','Leonard County: Sundown Private Airfield','US$ 12.000 + fuzil KZ-59','O Pete liga depois de Pool Day',1],
+ [4,'Pilot Pete','A Última Milha: Piloto de Banco de Trás','The Last Mile: Backseat Pilot','J','prazo','Kelly County: Wild Hog Airfield','US$ 20.000','2 horas para o pagamento',1],
+ [4,'Pilot Pete','Entregas do Pete: Aeródromo de Southpoint','Pete\'s Deliveries: Southpoint Airfield','J','prazo','Mariana County','US$ 20.000 no prazo','Entregue antes das 20h',1],
+ [4,'Pilot Pete','Entregas do Pete: Avery Allen & Co.','Pete\'s Deliveries: Avery Allen & Co.','J','prazo','Kelly County','US$ 20.000 no prazo','Entregue antes das 14h',1],
+ [4,'Pilot Pete','Entregue Pacotes','Deliver Packages','J','prazo','Leonard County','US$ 20.000 no prazo','Entregue antes das 8h',1],
+ [4,'Eddie Acosta','Vá à Festa do Eddie Acosta','Attend Eddie Acosta\'s Party','','','Vice City','—','Depois de Pool Day',0],
+ [4,'Shayna','Esta é uma Ligação Grátis de...','This is a Free Call From...','L','perde','Vice City: presídio em Hamlet, depois a casa do Raph em Southside','Cerca de US$ 5.000','Tempo limitado',0],
+ [4,'Outras','Motorista Ruim!','Bad Driver!','','perde','Bar em Millport, Lummox County','Até US$ 20.000 (depende da escolha)','Depois de Party Hard; some quando você termina Power Play',0],
+ [4,'Outras','Pegue o Presente do Felipe','Collect Felipe\'s Gift','','','Vice City','Um veículo','Só existe dependendo da escolha em "Motorista Ruim!"',0],
+ [4,'Outras','Presente do Dre\'Quan','Dre\'Quan\'s Gift','','','Vice City: beco atrás do Pay \'n\' Spray, La Perle','Nagasaki SFB 1000','Depois de Photo/Shoot',0],
+ [4,'Outras','É um Encontro!','It\'s A Date!','JL','','Vice City: Courtyard Bar, Stockyard','—','Depois de Heavy Lifting',0],
+ [3,'Dodos Rising (protesto)','Tirem o Chimpanzé','Bring Out the Chimp','','','Vice City: protesto na estrada ao sul do VCIA','—','',0],
+ [0,'Dodos Rising (protesto)','Irmãs do Mar (Liberte a orca)','Sisters of the Sea','','','Vice City: marcador "?" roxo; caminhão do Oceanarium','—','',0],
+ [0,'Dodos Rising (protesto)','Chamas Gêmeas (Feche o fracking)','Twin Flames','','','Vice City: Oceanarium em Catalan Key; laboratório ao sul do VCIA','—','',0],
+ [0,'Dodos Rising (protesto)','Dodo, Erga-se!','Dodo, Rise!','','','Vice City','US$ 5.000','Depois de Chamas Gêmeas',0],
+ [0,'Dr. Merle','A Descarga Final','The Final Flush','','','QR code em Corsair Key; Frank\'s Waffles, Tequesta','Vigor permanente','',1],
+ [0,'Freddie','Teste de Novo as Defesas do Freddie','Retest Freddie\'s Defenses','','','Leonard County: complexo do Freddie, norte do Lago Leonida','US$ 10.000 + libera o clima de furacão','',1],
+ [0,'Scarlet','Sol Escarlate','Scarlet Sun','','','Mount Kalaga: estrada principal de Grayson','Pote de gorjetas (US$ 30)','',0],
+ [0,'Avulsas','Derrote Satanás','Defeat Satan','','noite','Port Gellhorn: casa Circles of Hell, norte da cidade','Hellspawn Comshot 12','Só de madrugada',0],
+ [0,'Avulsas','Só com Convite','By Invitation Only','','','Leonida Keys: praça central de Capri, Mariana County','Equipamento de volta do porta-malas da polícia + CPD Moreland 850','',0]
+];
+
+// Armas únicas: [nome, área, onde, como pegar, capítulo ('' se não informado)]
+const ARMAS = [
+ ['Donnie\'s H&L .38','Missão Don Gone','Porta-malas do Dinka Blista vermelho \'85 do Donnie','Saqueie o porta-malas antes de destruir o carro',''],
+ ['Hobo "Marabunta Grande" (escopeta)','Hamlet','Atrás da Hamlet Pawn Shop, num depósito sem marcador, caixa de armas aberta','Siga os gritos',''],
+ ['Backdoor Hobo (escopeta)','La Perle','Zenon\'s Pawn Shop','Compre por US$ 2.502',''],
+ ['Swamp Bait Akulus','Pelican Valley (Mariana County)','Cabana do Caçador, no meio da bagunça, perto do corpo','Pegue do chão. Um guia diz que fica numa cabana à beira d\'água a sudoeste de Hamlet',''],
+ ['The Guardian ES18 (pistola)','Little Cuba','Saber Shipping Yard, cofre do escritório dos fundos','Código do cofre: 8046',''],
+ ['Gil\'s Kalinga','Missão Safe Word','Durante a missão Safe Word','Abra o cofre na missão (tem dinheiro junto)',''],
+ ['Jack Sheep H&L .38','Ambrosia','Biff\'s Gun Supply','Compre por US$ 2.260',''],
+ ['GRX 556','Balsero','Armazém da Leonida Carrier','Durante a Operação Ilegal do armazém',''],
+ ['Couch Potato Mustang .357','Port Gellhorn','Tanglewood Lane, área dos trailers: sofá pendurado numa árvore','Derrube o sofá a tiros e sente nele',''],
+ ['Kingfishers W-22 (rifle de caça)','Pelican Valley','Wetman Bay, barraco principal','Durante a Operação Ilegal dos Barracos de Pesca, numa maleta',''],
+ ['Ride Free H&L .38','Ambrosia','Esconderijo dos Motoqueiros, a leste de Ambrosia','Durante a Operação Ilegal, maleta aberta no escritório',''],
+ ['Bae-Luxe\'s Bat','Vice City','Crosstown','Prêmio da missão Cooties','3'],
+ ['Gutterball Moreland 850','Port Gellhorn','Kingpin Bowling, mesa de sinuca do fundo','Durante "Assalte o Kingpin Bowling"','2'],
+ ['Scrapper VF5C','Port Gellhorn','La Cascara Motel, último andar','Durante um roubo da Kolt & Associates no motel',''],
+ ['Buntosaurus Bat','Frogswater','Dino Golf, dentro de uma gaiola de rebatidas','Pegue na gaiola',''],
+ ['Cargo H&L .38','Port Vice City','Contêiner amarelo-alaranjado na ponta norte do porto (suba pelos outros)','Corte o cadeado (tem dinheiro junto)',''],
+ ['Crabshack VF5 (SMG)','Pelican Valley, Gullet Marsh','Crabshack no Outpost: centro de pesquisa abandonado','Cofre 0072 e porta 0212',''],
+ ['Kingfishers Akulus','Cottonwood Lake','Sunrise RV Park, trailer no centro','Durante a Operação Ilegal do RV Park, maleta aberta',''],
+ ['Nipper .38 "Mahi"','Key Lento','Chuck\'s Tackle & Shot','Compre por US$ 1.160, depois da emboscada de Gear Up','1'],
+ ['Cruel Huntsman\'s SM-69','Pelican Valley (Mariana County)','Cabana do Caçador, na passarela de madeira','Pegue do chão',''],
+ ['Honky Tonk Mustang .357','South Vice-Dale County','Phil\'s Ammu-Nation, na vitrine','Compre por US$ 3.780',''],
+ ['Iron & Oak WCR 1','Vice City','Loja Iron & Oak','Compre por US$ 1.260',''],
+ ['Francisco\'s LMG 6','Aeroporto (VCIA)','Aeroporto Internacional de Vice City','Pegue do chão no golpe VCIA Takedown','4'],
+ ['Pete\'s KZ-59','Sundown Private Airfield','Mesa da sala de porta vermelha','Numa missão do Pilot Pete (só Jason)','4'],
+ ['Killtelligence SM-69 (rifle)','Mount Kalaga','Missão de caça do Bret Vogel','Termine a caçada de cervos do Bret','2'],
+ ['Lyle\'s H&L .38','Bonanza','Carro abandonado num celeiro no centro de Bonanza (porta lateral)','Está no porta-malas',''],
+ ['Assassin Nipper .38','Permit Keys','Barco espião naufragado','Resolva o quebra-cabeça do barco e abra o alçapão do chão',''],
+ ['Turnt Nipper .38','Bobcat Bight','Paratrike caído pendurado numa árvore','Ache o paratrike',''],
+ ['Duval Signature ES9','Qualquer armário de armas','Missão Pick Up Another Gun','Só na Ultimate Edition',''],
+ ['Bae-Luxe\'s W-10','?','Local ainda não descoberto pelos guias','—','']
+];
+// Carros raros: [nome, modelo, categoria, região, onde/dica]
+const CARROS_TOP = [
+ ['Truffade Thrax','hipercarro estilo Bugatti','Ultra-Luxe','Boone Speedway / Dalton Island','Num reboque no Boone Speedway (tem rastreador). Outro guia: no trabalho do Randy em Dalton Island'],
+ ['Thrax do Andrew Node','Truffade Thrax','Ultra-Luxe','Starfish Island','Mansão do Andrew Node; um guia diz que não tem rastreador'],
+ ['Vitello Dourado','Pegassi Vitello (estilo Aventador)','Ultra-Luxe','Washington Island','Embaixo de uma sacada do Crimsonpalms Condominiums'],
+ ['Grotti Itali RSX','Grotti Itali RSX','Ultra-Luxe','Rialto Islands / Vespucci Island','Garagem equipada; precisa de chave clonada'],
+ ['Royal Ruby Emerus','Progen Emerus','Ultra-Luxe','Vespucci Island (ou Rialto)','Garagem coberta atrás de uma cerca viva; guardas no portão, entre pelo lado'],
+ ['Purple Drank Emerus','Progen Emerus','Ultra-Luxe','Waxman Island','Local de crime Chatfield Storage and Logistics; limpe o local antes'],
+ ['Drifter Elegy','Annis Elegy \'90 (drift)','Street Racer','Gellhorn','Garagem do autódromo de Gellhorn (porta lateral e escritórios); registro ~US$ 14.000'],
+ ['Penumbra do Paul Walker','Maibatsu Penumbra FF \'97','Homenagem Velozes e Furiosos','Vespucci Island','Garagem de uma vila; sem rastreador, porta destrancada'],
+ ['Charred Toros','Pegassi Toros (rodas grandes)','Donks','Casandova Island / La Perle','Garagem da casa de baixo, no meio do condomínio; guardado pela San4San'],
+ ['Supercarro de oncinha','não informado','—','Starfish Island','Na frente da casa de cima à direita; a garagem ao lado costuma ter 2 Pegassi'],
+ ['Gauntlet Hellfire envelopado','Bravado Gauntlet Hellfire','Ripped & Shredded','Ambrosia','Prédio com a placa "Hog Stars"; tem guardas: entre pelo telhado (tem escopeta lá)'],
+ ['Muscle car do Need for Speed','não informado','Homenagem','Vice Dale County','Garagem em Peacock Estates (porta lateral); precisa de chave clonada'],
+ ['Benefactor laranja','Benefactor custom','—','Little Cuba','Atrás do local de crime Casa Guardia'],
+ ['Lowrider rosa','não informado','Lowriders','La Perle','Janjak\'s Garage, esconderijo da San4San (cofre 4444); espere briga'],
+ ['Toros preto e amarelo','Pegassi Toros','—','La Perle','Entrada de uma casa; registro ~US$ 14.000'],
+ ['Imponte Phoenix preto e vermelho','Imponte Phoenix','—','Sul de Vice City','Garagem do roubo da Slater Towing'],
+ ['Elegy de anime','Annis Elegy','Street Racer','Starfish Island (oeste)','Garagem de casa; pintura que não existe em outro lugar'],
+ ['Gunrunner Kamacho','Canis Kamacho','All-Terrain','Balsero (oeste de Vice City)','Garagem dos fundos do armazém Leonida Carrier; registro no Pay \'n\' Spray ~US$ 9.000'],
+ ['Cherry Bomb Chino','Vapid Chino','Ripped & Shredded','Little Cuba','Dentro do pátio da Saber Shipping (limpe antes)'],
+ ['Monarch Avarus','LCC Avarus (chopper roxo)','Chopper','Leste de Ambrosia / Lago Leonida','Atrás do esconderijo dos motoqueiros Final Chapter'],
+ ['Valiant Tempesta (polícia)','Pegassi Tempesta','Law & Order','Ocean Beach / Vice Beach','Recrutamento da polícia na Atlantic Avenue. Precisa do Key Cloner; dá procurado na hora e NÃO pode ser registrado'],
+ ['Gold Rush Tempesta','Pegassi Tempesta','Blinged Up','Ocean Beach','Na frente do restaurante Cirque de Cuisine'],
+ ['Mojito Tempesta','Pegassi Tempesta','Street Racer','Tequesta','Na frente de um hotel do Tequesta Retreat'],
+ ['Vanessa\'s Growler (Porsche rosa)','Growler','Girlypop','La Perle','Garagem ao lado do Auntie\'s Place, código 92665'],
+ ['Dominator Firebug','Vapid Dominator','—','Port Gellhorn','La Cascara Motel'],
+ ['Pink Gin Tulip','Declasse Tulip \'72','Donks','La Perle','Garagem da San4San'],
+ ['Declasse Vamos (código 2727)','Declasse Vamos','—','Grayson / Bonanza','Trabalho do Moses em Grayson; o Vamos da Martha fica num galpão em Bonanza'],
+ ['Gold Rope Infernus','Pegassi Infernus \'96','Blinged Up','Ambrosia','Na frente de uma casa. Outro Infernus fica na garagem da polícia de Crosstown'],
+ ['Bravado Banshee','Bravado Banshee','—','Southside','Sunrise Premium Autos'],
+ ['Bloodless Jugular','Ocelot Jugular','Street Racer','Belville','Casa rica'],
+ ['Lustrous Toros','Pegassi Toros','Blinged Up','Rialto Islands','Residência'],
+ ['Diamond Jubilee','Buckingham Jubilee','Ultra-Luxe','Leaf Links','Ao lado de uma megamansão'],
+ ['Dolce Vita RSX','Grotti Itali RSX','Ultra-Luxe','Rialto Islands','Vila de luxo'],
+ ['Tsunami Zorrusso','Granforma Zorrusso','Street Racer','Peacock Estates','Residência de luxo'],
+ ['Big Cat Furia','Piccia Furia','Leonida Man','Starfish Island','Residência de luxo'],
+ ['Dante\'s Vitello','Pegassi Vitello','Ultra-Luxe','Starfish Island','Mansão do Dante Fresh'],
+ ['Splattered Vitello','Pegassi Vitello','Fine Art','Capri','Na frente de uma casa decorada igual'],
+ ['Seaspray Emerus','Progen Emerus (de corrida)','Stock Car','Capri','Garagem'],
+ ['Status RSX','Grotti Itali RSX','Stock Car','Gellhorn','Autódromo Internacional de Gellhorn'],
+ ['Copperheads Gauntlet','Gauntlet Hellfire','Clout Chaser','Ambrosia','Garagem de um superfã'],
+ ['Devil\'s Rope Gauntlet','Gauntlet Hellfire','Ripped & Shredded','Ambrosia','Garagem guardada pelo Final Chapter']
+];
+// Carros ganhos: [nome, como]
+const CARROS_GANHOS = [
+ ['1010 Cheetah','Prêmio dos quebra-cabeças de arte do Snapmatic'],['Ahol Blista','Arte de rua'],['Black Dragon Mallard','Acrobacias de voo de faca (knife flight)'],
+ ['Black Dragon Maverick','Acrobacias embaixo das pontes'],['Berserker Sanchez','Saltos acrobáticos'],['Sultan do Moses','Missões do Moses'],['Chino do Sal','Dado pelo Sal']
+];
+// 10 mais rápidos pelo atributo Velocidade do jogo (0 a 10): [nome, classe, nota, onde achar um raro]
+const RAPIDOS = [
+ ['Progen Emerus','Supercarro','8,3','Royal Ruby Emerus (Vespucci/Rialto), Purple Drank Emerus (Waxman Island), Seaspray Emerus (Capri)'],
+ ['Pegassi Vitello','Supercarro','8,2','Vitello Dourado (Washington Island), Dante\'s Vitello (Starfish Island), Splattered Vitello (Capri)'],
+ ['Piccia Furia','Supercarro','7,8','Big Cat Furia (Starfish Island)'],
+ ['Bravado Gauntlet Hellfire','Muscle','7,8','Gauntlet envelopado (Hog Stars, Ambrosia) e mais 2 em Ambrosia'],
+ ['Pfister Comet S2','Esportivo','7,7','Nenhum raro listado'],
+ ['Pegassi Tempesta','Supercarro','7,6','Gold Rush (Ocean Beach), Mojito (Tequesta); o da polícia não dá para registrar'],
+ ['Grotti Itali RSX','Supercarro','7,5','Rialto Islands (chave clonada), Status RSX (Gellhorn), Dolce Vita RSX (Rialto)'],
+ ['Granforma Zorrusso','Supercarro','7,5','Tsunami Zorrusso (Peacock Estates)'],
+ ['Pfister Neon','Esportivo','7,1','Nenhum raro listado'],
+ ['Pegassi Infernus \'96','Supercarro','7,1','Gold Rope Infernus (Ambrosia); outro na garagem da polícia de Crosstown']
+];
+// Vídeos (conferidos: existem e podem ser vistos dentro da página)
+const VIDEOS = [
+ ['6rxqbzhUcnM','Todas as missões dos Estranhos e Malucos','How to Everything'],
+ ['to4yUIJ4lh0','Troféu Estranhos e Malucos: onde começam as 8 linhas que contam','Jojo Gaming Guides'],
+ ['Z0ThvdByxr4','Como ganhar o troféu Estranhos e Malucos','GuidingLight'],
+ ['TVFbA8vbFSw','Linha do Kyle completa','Jun Guides'],
+ ['g6OoMQ7dPT0','Linha do Kyle (os dois finais: tem spoiler)','Games from Mars']
+];
+const DICAS = [
+ ['Registrar carro roubado','A partir do capítulo 2, leve ao Moses (Port Gellhorn) ou a um Pay \'n\' Spray. Carro com rastreador avançado só a partir do capítulo 3, quando abre a remoção do rastreador.'],
+ ['Garagem trancada','Muitos carros raros estão em garagens trancadas: precisa do Key Cloner, que vem da missão "Clonin\' Keys, Makin\' GS" (capítulo 3).'],
+ ['Arma única no mapa','As armas únicas aparecem com um ícone de pistola dourada/amarela.'],
+ ['Pode deixar para depois','As linhas dos Estranhos e Malucos podem ser feitas depois do fim da história, no modo livre. As exceções são as marcadas como Perdível.'],
+ ['Perdíveis não contam','As missões perdíveis (Shirley, por exemplo) não contam para troféus nem para os 100%.'],
+ ['Próxima etapa demora','Depois de uma etapa, a próxima pode levar alguns dias do jogo (ou um capítulo) para aparecer. Não é bug.'],
+ ['Eventos aleatórios','Alguns são anunciados por gritos ou barulho alto. Use o Foco (aperte os dois analógicos) para achar a origem.'],
+ ['Troféu Estranhos e Malucos','Precisa terminar 8 linhas. As que contam: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Pilot Pete e Papa Audacity (marcadas com "Troféu E&M").'],
+ ['Corridas do Yago','O carro alugado custa US$ 600 a 900; o 1º lugar paga US$ 3.000.'],
+ ['Velocidade dos carros','Ainda ninguém mediu a velocidade máxima de verdade. O ranking usa o atributo "Velocidade" do próprio jogo (0 a 10). Um guia põe o Truffade Thrax no topo (8,7), mas os outros nem o listam.']
+];
+
+const CAPS = [[1,'Capítulo 1'],[2,'Capítulo 2'],[3,'Capítulo 3'],[4,'Capítulo 4'],[0,'Qualquer']];
+const QUEM = {J:['Jason','j'],L:['Lucia','l'],JL:['Jason e Lucia','jl']};
+const AV = {perde:'Perdível',prazo:'Tempo limitado',noite:'Só à noite'};
+const GUIA_M = 'https://game-checklists.com/gta6/side-missions-checklist/';
+const GUIA_A = 'https://screenrant.com/gta-6-unique-weapons-locations/';
+const GUIA_C = 'https://gtascoop.com/guides/gta-6-rare-car-locations/';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent('GTA 6 ' + q);
+const links = (q, guia) => `<div class="links"><a class="yt" href="${yt(q)}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="${guia}" target="_blank" rel="noopener">Ver no guia</a></div>`;
+const K = 'gta6-missoes-v1';
+let feito = new Set();
+try { feito = new Set(JSON.parse(localStorage.getItem(K) || '[]')); } catch (e) {}
+const salvar = () => { try { localStorage.setItem(K, JSON.stringify([...feito])); } catch (e) {} };
+const M = D.map((r, i) => ({id: 'm' + i, cap: r[0], linha: r[1], pt: r[2], en: r[3], quem: r[4], av: r[5], onde: r[6], premio: r[7], nota: r[8], tro: r[9]}));
+let fCap = null, fProt = '', soPerde = false, escFeito = false, q = '';
+const ck = (id, nome) => `<button type="button" class="ck" data-id="${id}" aria-label="Marcar ${esc(nome)}" aria-pressed="${feito.has(id)}">${feito.has(id) ? '✓' : ''}</button>`;
+
+function topo() {
+  document.getElementById('nFeito').textContent = M.filter(m => feito.has(m.id)).length;
+  document.getElementById('nTotal').textContent = M.length;
+  document.getElementById('sky').innerHTML = CAPS.map(([c, n]) => {
+    const t = M.filter(m => m.cap === c), f = t.filter(m => feito.has(m.id)).length;
+    return `<button type="button" class="cap" data-c="${c}" aria-pressed="${fCap === c}"><b>${f}/${t.length}</b>${n}<span class="meter"><i style="width:${t.length ? Math.round(100 * f / t.length) : 0}%"></i></span></button>`;
+  }).join('');
+  document.getElementById('perdiveis').innerHTML = M.filter(m => m.av === 'perde' || m.av === 'prazo')
+    .map(m => `<button type="button" class="chip${feito.has(m.id) ? ' ok' : ''}" data-ir="${m.id}">${m.cap ? 'Cap. ' + m.cap + ' · ' : ''}${esc(m.pt)}</button>`).join('');
+}
+const sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function lista() {
+  const qq = sem(q.trim());
+  const vis = M.filter(m => (fCap === null || m.cap === fCap) && (!fProt || m.quem === fProt) &&
+    (!soPerde || m.av === 'perde' || m.av === 'prazo') && (!escFeito || !feito.has(m.id)) &&
+    (!qq || sem([m.pt, m.en, m.linha, m.onde, m.nota].join(' ')).includes(qq)));
+  let h = '';
+  for (const [c, n] of CAPS) {
+    const doCap = vis.filter(m => m.cap === c); if (!doCap.length) continue;
+    h += `<h2 class="chtitle">${n.toUpperCase()}</h2>`;
+    for (const l of [...new Set(doCap.map(m => m.linha))]) {
+      const ms = doCap.filter(m => m.linha === l), todas = M.filter(m => m.cap === c && m.linha === l);
+      h += `<div class="line"><div class="lh"><b>${esc(l)}</b><span>${todas.filter(m => feito.has(m.id)).length}/${todas.length}</span></div>`;
+      for (const m of ms) {
+        const tg = [];
+        if (QUEM[m.quem]) tg.push(`<span class="tg ${QUEM[m.quem][1]}">${QUEM[m.quem][0]}${m.quem === 'JL' ? '' : ' só'}</span>`);
+        if (AV[m.av]) tg.push(`<span class="tg ${m.av}">${AV[m.av]}</span>`);
+        if (m.tro) tg.push('<span class="tg tro">Troféu E&amp;M</span>');
+        h += `<div class="m${feito.has(m.id) ? ' feito' : ''}" id="${m.id}">${ck(m.id, m.pt)}
+          <div><div class="nm">${esc(m.pt)}<span class="en">${esc(m.en)}</span></div>${tg.length ? `<div class="tags">${tg.join('')}</div>` : ''}
+          <p class="info"><b>Onde:</b> ${esc(m.onde)}</p><p class="info"><b>Prêmio:</b> ${esc(m.premio)}</p>${m.nota ? `<p class="info">${esc(m.nota)}</p>` : ''}
+          ${links(m.en.split(' / ')[0] + ' mission', GUIA_M)}</div></div>`;
+      }
+      h += '</div>';
+    }
+  }
+  document.getElementById('lista').innerHTML = h || '<p class="vazio">Nada com esses filtros.</p>';
+}
+function extras() {
+  const fa = ARMAS.filter((a, i) => true);
+  document.getElementById('lst-armas').innerHTML = `<div class="lh"><b>Armas únicas</b><span>${ARMAS.filter((a, i) => feito.has('a' + i)).length}/${ARMAS.length}</span></div>` +
+    ARMAS.map((a, i) => `<div class="m${feito.has('a' + i) ? ' feito' : ''}">${ck('a' + i, a[0])}<div><div class="nm">${esc(a[0])}</div>
+      <div class="tags"><span class="tg">${esc(a[1])}</span>${a[4] ? `<span class="tg">Cap. ${a[4]}</span>` : ''}</div>
+      <p class="info"><b>Onde:</b> ${esc(a[2])}</p><p class="info"><b>Como:</b> ${esc(a[3])}</p>${links(a[0].replace(/\(.*\)/, '') + ' unique weapon location', GUIA_A)}</div></div>`).join('');
+  document.getElementById('lst-carros').innerHTML = `<div class="lh"><b>Carros raros</b><span>${CARROS_TOP.filter((c, i) => feito.has('c' + i)).length}/${CARROS_TOP.length}</span></div>` +
+    CARROS_TOP.map((c, i) => `<div class="m${feito.has('c' + i) ? ' feito' : ''}">${ck('c' + i, c[0])}<div><div class="nm">${esc(c[0])}<span class="en">${esc(c[1])}</span></div>
+      <div class="tags"><span class="tg">${esc(c[3])}</span>${c[2] !== '—' ? `<span class="tg">${esc(c[2])}</span>` : ''}</div>
+      <p class="info">${esc(c[4])}</p>${links(c[0] + ' location', GUIA_C)}</div></div>`).join('');
+  document.getElementById('lst-ganhos').innerHTML = CARROS_GANHOS.map((c, i) => `<div class="m${feito.has('g' + i) ? ' feito' : ''}">${ck('g' + i, c[0])}<div><div class="nm">${esc(c[0])}</div><p class="info">${esc(c[1])}</p></div></div>`).join('');
+  document.getElementById('lst-rapidos').innerHTML = RAPIDOS.map((r, i) => `<div class="rank"><div class="pos">${i + 1}</div>
+    <div><div class="nm">${esc(r[0])}<span class="en">${esc(r[1])}</span></div><div class="speed"><i style="width:${parseFloat(r[2].replace(',', '.')) * 10}%"></i></div>
+    <p class="info"><b>Raros:</b> ${esc(r[3])}</p>${links(r[0] + ' location', GUIA_C)}</div><div class="nota">${esc(r[2])}</div></div>`).join('');
+}
+function videos() {
+  document.getElementById('lst-videos').innerHTML = VIDEOS.map(v => `<div class="vid"><button type="button" class="tela" data-v="${esc(v[0])}" aria-label="Assistir ${esc(v[1])}">
+    <img src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ASSISTIR</span></button><p><b>${esc(v[1])}</b>${esc(v[2])}</p></div>`).join('');
+  document.getElementById('lst-dicas').innerHTML = DICAS.map(d => `<div class="dica"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join('');
+}
+function tudo() { topo(); lista(); extras(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ck');
+  if (b) { const id = b.dataset.id; feito.has(id) ? feito.delete(id) : feito.add(id); salvar(); tudo(); return; }
+  const tela = e.target.closest('.tela');
+  if (tela) { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(tela.dataset.v) + '?autoplay=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = 'Vídeo'; tela.replaceWith(f); return; }
+  const t = e.target.closest('.tab');
+  if (t) { abrir(t.dataset.t); return; }
+  const cap = e.target.closest('.cap');
+  if (cap) { abrir('missoes'); const c = +cap.dataset.c; fCap = fCap === c ? null : c; tudo(); return; }
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { fCap = null; fProt = ''; soPerde = false; escFeito = false; q = ''; document.getElementById('busca').value = '';
+    syncBotoes(); tudo(); const el = document.getElementById(ir.dataset.ir); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+  const p = e.target.closest('#segProt button');
+  if (p) { fProt = p.dataset.p; syncBotoes(); lista(); return; }
+});
+function abrir(t) {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  for (const s of ['missoes', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+}
+function syncBotoes() {
+  document.querySelectorAll('#segProt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === fProt));
+  document.getElementById('togPerde').setAttribute('aria-pressed', soPerde);
+  document.getElementById('togFeito').setAttribute('aria-pressed', escFeito);
+}
+document.getElementById('togPerde').onclick = () => { soPerde = !soPerde; syncBotoes(); lista(); };
+document.getElementById('togFeito').onclick = () => { escFeito = !escFeito; syncBotoes(); lista(); };
+document.getElementById('busca').oninput = e => { q = e.target.value; lista(); };
+document.getElementById('zerar').onclick = () => {
+  const b = document.getElementById('zerar');
+  if (b.dataset.conf !== '1') { b.dataset.conf = '1'; b.textContent = 'Clique de novo para confirmar'; setTimeout(() => { b.dataset.conf = ''; b.textContent = 'Desmarcar tudo'; }, 4000); return; }
+  feito.clear(); salvar(); b.dataset.conf = ''; b.textContent = 'Desmarcar tudo'; tudo();
+};
+tudo(); videos();
+const h0 = location.hash.slice(1); if (['armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
+}
+</script>
+</body>
+</html>
