@@ -156,15 +156,16 @@ footer a{color:var(--orange)}
 .emo{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}
 .pino span img{width:16px;height:16px}
 .catb .ico .emo{width:24px;height:24px}
-.marker-cluster{background:rgba(255,61,139,.35)!important}
-.marker-cluster div{background:#ff3d8b!important;color:#fff;font:700 13px Inter,sans-serif}
+.leaflet-marker-icon.marker-cluster{background:rgba(255,61,139,.35);border-radius:50%;width:40px;height:40px}
+.marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;text-align:center;background:#ff3d8b!important;color:#fff;font:700 13px Inter,sans-serif}
+.leaflet-control-zoom-fullscreen{background-color:#f6eefc!important}
 .marker-cluster span{line-height:30px}
-.rot-lugar{background:none;border:0;box-shadow:none;color:#fff;font:700 12px Inter,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;padding:0;white-space:nowrap}
-.rot-lugar.r0,.rot-lugar.r1{font:400 17px Anton,Impact,sans-serif;letter-spacing:.04em;color:#ffd9a0}
-.rot-lugar.r2,.rot-lugar.r3{font-size:13px}
-.rot-lugar::before{display:none}
-.rot-via{background:#1d4fd6;border:1px solid #fff;border-radius:4px;color:#fff;font:700 10px Inter,sans-serif;padding:0 3px;box-shadow:none}
-.rot-via::before{display:none}
+.leaflet-tooltip.rot-lugar{background:none;border:0;box-shadow:none;color:#fff;font:700 12px Inter,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;padding:0;white-space:nowrap}
+.leaflet-tooltip.rot-lugar.r0,.leaflet-tooltip.rot-lugar.r1{font:400 17px Anton,Impact,sans-serif;letter-spacing:.04em;color:#ffd9a0}
+.leaflet-tooltip.rot-lugar.r2,.leaflet-tooltip.rot-lugar.r3{font-size:13px}
+.leaflet-tooltip.rot-lugar::before{display:none}
+.leaflet-tooltip.rot-via{background:#1d4fd6;border:1px solid #fff;border-radius:4px;color:#fff;font:700 10px Inter,sans-serif;padding:0 3px;box-shadow:none}
+.leaflet-tooltip.rot-via::before{display:none}
 .gate{background:var(--card);border:1px solid var(--orange);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
 .gate summary{cursor:pointer;font-weight:700;color:var(--orange)}
 .gate ul{margin:6px 0;padding-left:20px;color:var(--soft);font-size:14px}
@@ -1044,11 +1045,15 @@ function desenharVias() {
   camVia.clearLayers(); camRot.clearLayers();
   if (!camVias) { camVia.remove(); camRot.remove(); return; }
   camVia.addTo(mapa); camRot.addTo(mapa);
-  const z = mapa.getZoom();
+  const z = mapa.getZoom(), postos = [];
   if (z >= 4) for (const [ref, cls, pts] of CAMADAS.ruas) {
     const ll = pts.map(p => xy2ll(p[0], p[1]));
     L.polyline(ll, {color: cls === 'motorway' ? '#ffb84d' : '#ffe08a', weight: z >= 6 ? 3 : 2, opacity: .55, interactive: false}).addTo(camVia);
-    if (ref && z >= 5.5 && pts.length > 2) L.tooltip({permanent: true, direction: 'center', className: 'rot-via', interactive: false}).setLatLng(ll[Math.floor(ll.length / 2)]).setContent(esc(ref)).addTo(camRot);
+    if (ref && z >= 5 && pts.length > 3) {
+      const meio = pts[Math.floor(pts.length / 2)], dmin = 5000 / Math.pow(2, z - 5);
+      if (!postos.some(q => q[0] === ref && Math.hypot(q[1] - meio[0], q[2] - meio[1]) < dmin)) { postos.push([ref, meio[0], meio[1]]);
+        L.tooltip({permanent: true, direction: 'center', className: 'rot-via', interactive: false}).setLatLng(ll[Math.floor(ll.length / 2)]).setContent(esc(ref)).addTo(camRot); }
+    }
   }
   const lim = z < 3.5 ? 1 : z < 4.5 ? 2 : z < 5.5 ? 3 : z < 6.5 ? 4 : 5;
   for (const [nome, kind, r, x, y] of CAMADAS.lugares) if (r <= lim && r > 0)
