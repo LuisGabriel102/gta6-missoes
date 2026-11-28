@@ -83,6 +83,14 @@ main{padding-block:6px 60px}
 .vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 .vid p{margin:0;padding:10px 12px;font-size:14px}
 .vid p b{display:block;font-size:15px}
+.vmini{margin-top:8px}
+.vbtn{display:flex;gap:10px;align-items:center;width:100%;max-width:460px;text-align:left;background:var(--card2);border:1px solid #ff3d3d55;border-radius:10px;padding:6px;color:var(--ink);cursor:pointer;font:14px Inter,sans-serif}
+.vbtn img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.vbtn span{display:flex;flex-direction:column;min-width:0}
+.vbtn b{color:#ff6b6b}
+.vbtn small{color:var(--soft);font-size:12px}
+.vmini iframe{width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:10px;display:block}
+.vgrupo{font:400 20px/1.1 Anton,Impact,sans-serif;color:var(--pink);letter-spacing:.02em;margin:18px 0 0}
 .dica{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
 .dica b{display:block;color:var(--orange)}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--soft)}
@@ -194,7 +202,7 @@ footer a{color:var(--orange)}
 <section id="p-videos" hidden><main class="band"><div class="wrap">
   <h2 class="chtitle">VÍDEOS</h2>
   <p class="intro">Toque no vídeo para assistir aqui mesmo. Cada missão, arma e carro também tem um botão "Ver no YouTube".</p>
-  <div class="vids" id="lst-videos"></div>
+  <div id="lst-videos"></div>
   <h2 class="chtitle">DICAS</h2>
   <div id="lst-dicas"></div>
 </div></main></section>
@@ -503,6 +511,92 @@ const LUGARES = [
  ['catalan','catalan key|oceanarium','V',792,872,'Catalan Key','vc','p','c',792,800],
 ];
 
+// Vídeos do YouTube por missão (28/11/2026). Chave = nome em inglês da missão (coluna 4 de D) ou da arma/carro.
+// Todos conferidos pelo oEmbed do YouTube (existem e podem ser vistos dentro da página). [id, título curto, canal]
+const VID_MISSAO = {
+ 'Skunk Apeology 101': ['9HccTBD_HOo', 'Linha do Kirk completa', 'PowerPyx'],
+ 'Search for Tree Effigies': ['PFIApSHmFZE', 'As 3 efígies de árvore', 'NoobBlox'],
+ 'Advanced Skunk Apeonomics': ['9HccTBD_HOo', 'Linha do Kirk completa (tem os finais)', 'PowerPyx'],
+ 'Find the Lost Drugs': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Ring the Bell!': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Get Shirley\'s Rum': ['54MFbvcZxmY', 'Todas as missões da Shirley (perdíveis)', 'GearOS Play\'s'],
+ 'Steal the Scooter': ['54MFbvcZxmY', 'Todas as missões da Shirley (perdíveis)', 'GearOS Play\'s'],
+ 'Kenton\'s Treasures / Search the Dive Sites': ['2oser-JhB0o', 'Os 3 pontos de mergulho do Kenton', 'guia'],
+ 'Fix Steps': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Fix Leaky Roof': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Fix Railing': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Fix Wall': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Clock Out': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Get Lucia\'s Clothes': ['VitS3_-HmBQ', 'Capítulo 1: todas as opcionais perdíveis', 'GTA Series Videos'],
+ 'Check Out McKittrick Farm': ['TVFbA8vbFSw', 'Linha do Kyle completa', 'Jun Guides'],
+ 'Collect Chemicals for Kyle': ['TVFbA8vbFSw', 'Linha do Kyle completa', 'Jun Guides'],
+ 'Buddy?': ['a2fXgWPPaBw', 'Parceiro? (os dois finais)', 'Jun Guides'],
+ 'Gellhorn\'s Missing Tourists': ['d2jzljsgL4g', 'Turistas sumidos: todos os locais', 'GuidingLight'],
+ 'Veteran Hunted': ['cWie-vmiDUk', 'Veterano Caçado completo', 'Trophy Tom'],
+ 'Bret\'s Hunting Decks': ['fLnYD-Lxhfo', 'Todos os baralhos e animais do Bret', 'PowerPyx'],
+ 'Thrillbillies': ['aG0BSCEg6Fc', 'Caipiras da Adrenalina completo', 'WoW Quests'],
+ 'Join a Street Race': ['a9C7lPFasBY', 'Linha do Yago completa', 'ZaFrostPet'],
+ 'Bumper to Bumper': ['deAU19tjAEY', 'Para-choque com Para-choque', 'Trophy Tom'],
+ 'Race Against Yago': ['OsG4v-zj4ko', 'Corra Contra o Yago (as 4 partes)', 'Game Time Live'],
+ 'Brother to Brother': ['a9C7lPFasBY', 'Linha do Yago completa', 'ZaFrostPet'],
+ 'Climbing the Cellerichain': ['aUgyxP0-Ex0', 'Linha do Andy (Cellerica) completa', 'PowerPyx'],
+ 'Pay the Cellerica Fee': ['aUgyxP0-Ex0', 'Linha do Andy (Cellerica) completa', 'PowerPyx'],
+ 'Peach!': ['aUgyxP0-Ex0', 'Linha do Andy (Cellerica) completa', 'PowerPyx'],
+ 'Read the Label': ['aUgyxP0-Ex0', 'Linha do Andy (Cellerica) completa', 'PowerPyx'],
+ 'Puff Puff Pass': ['aUgyxP0-Ex0', 'Linha do Andy (Cellerica) completa', 'PowerPyx'],
+ 'Yasmani\'s Jewelry Jobs': ['Lz4OhE44fM8', 'Joalheria Richardson (trabalho do Yasmani)', 'GosuNoob'],
+ 'Randy\'s Wish List': ['N9lKYTUa9rg', 'Todos os carros da lista do Randy', 'IGN'],
+ 'Take Out Kitty Litter': ['rifTmVuuff8', 'Laboratórios do Tyrone', 'FP Good Game'],
+ 'Spin On This': ['6ILipDmaYhc', 'Missão final do Tyrone', 'HarryNinetyFour'],
+ 'The Unknown Stuntman': ['PN_GlYeNJ4M', 'Papa Audacity: todas as missões', 'guia'],
+ 'Trial by Tire': ['PN_GlYeNJ4M', 'Papa Audacity: todas as missões', 'guia'],
+ 'Quit Your Job, Sell Your House': ['PN_GlYeNJ4M', 'Papa Audacity: todas as missões', 'guia'],
+ 'AudaCity Stunts': ['Tu90fQw6ZXw', 'Papa Audacity: cripto e acrobacias secretas', 'guia'],
+ 'Catching a Whale': ['PN_GlYeNJ4M', 'Papa Audacity: todas as missões', 'guia'],
+ 'The Audacity': ['Tu90fQw6ZXw', 'Papa Audacity: cripto e acrobacias secretas', 'guia'],
+ 'The Last Mile: Passing the Torch': ['8ULTqrHWKpQ', 'Linha do Pilot Pete completa', 'ZaFrostPet'],
+ 'The Last Mile: Backseat Pilot': ['8ULTqrHWKpQ', 'Linha do Pilot Pete completa', 'ZaFrostPet'],
+ 'Pete\'s Deliveries: Southpoint Airfield': ['8ULTqrHWKpQ', 'Linha do Pilot Pete completa', 'ZaFrostPet'],
+ 'Pete\'s Deliveries: Avery Allen & Co.': ['8ULTqrHWKpQ', 'Linha do Pilot Pete completa', 'ZaFrostPet'],
+ 'Deliver Packages': ['8ULTqrHWKpQ', 'Linha do Pilot Pete completa', 'ZaFrostPet'],
+ 'Attend Eddie Acosta\'s Party': ['6IZPNe_6Eog', 'Motorista Ruim! + Festa do Eddie Acosta', 'guia'],
+ 'Bad Driver!': ['Ah321862Efs', 'Motorista Ruim! completo', 'guia'],
+ 'Sisters of the Sea': ['jf-IUwPELks', 'Libertando a orca', 'Dan Allen Gaming'],
+ 'Dodo, Rise!': ['wsijKPEFYoc', 'Dodo, Erga-se! completo', 'GuidingLight'],
+ 'The Final Flush': ['f_vi2-X8iig', 'A Descarga Final 100%', 'AMHarbinger'],
+ 'Retest Freddie\'s Defenses': ['f2ivjQg8GEg', 'Linha do Freddie completa', 'HarryNinetyFour'],
+ 'Alien Dreams': ['eCpkRDsqKzE', 'OVNI: código alienígena e todos os enigmas', 'GosuNoob'],
+ 'President Russo\'s Bunkers': ['ZpJGPRfKeh8', 'Bunkers do Presidente Russo completo', 'Perfect Score'],
+ 'Project Rumba': ['ZpJGPRfKeh8', 'Bunkers do Presidente Russo (inclui o Projeto Rumba)', 'Perfect Score'],
+ 'Defeat Satan': ['z7BAbUlQXgE', 'Luta secreta contra Satanás', 'Perfect Score'],
+ 'Mushroom Trip': ['rhwfYZfsmFc', 'Viagem de Cogumelo: local exato', 'Postmode'],
+ 'Manhunt': ['fdqHAdwqJcI', 'Caçada Humana em Hyde Island', 'SpookyFairy'],
+ 'No Paws Clause': ['guVPHMtxqhk', 'Sem Cláusula de Patas: local e as duas recompensas', 'EKW the gamer'],
+ 'By Invitation Only': ['9ukh1WaU0QI', 'Só com Convite (missão escondida)', 'Nobrakes Vik']
+};
+// Vídeos gerais da aba Vídeos: [id, título, canal, grupo]
+const VIDEOS2 = [
+ ['_v9iA8xUNs0', '24 coisas perdíveis: bônus permanentes, missões, carros (cap. 1 a 4)', 'RageGamingVideos', 'Não perca'],
+ ['XnE5QzxPlkQ', '11 itens, armas, missões e carros perdíveis (cap. 1 a 3)', 'Arekkz Gaming', 'Não perca'],
+ ['VitS3_-HmBQ', 'Capítulo 1: todas as missões opcionais perdíveis', 'GTA Series Videos', 'Não perca'],
+ ['7ntQkk94so8', 'Capítulo 2: todas as missões opcionais perdíveis', 'GTA Series Videos', 'Não perca'],
+ ['dMrwVO1mO14', '5 missões secretas com recompensas absurdas', 'Legacy Gaming', 'Secretas'],
+ ['NTg8Wf3KWiM', '7 missões secretas e easter eggs', 'Diggy', 'Secretas'],
+ ['eCpkRDsqKzE', 'OVNI (Sonhos Alienígenas): código e enigmas', 'GosuNoob', 'Secretas'],
+ ['ZpJGPRfKeh8', 'Bunkers do Presidente Russo', 'Perfect Score', 'Secretas'],
+ ['z7BAbUlQXgE', 'Luta secreta contra Satanás', 'Perfect Score', 'Secretas'],
+ ['rhwfYZfsmFc', 'Viagem de Cogumelo', 'Postmode', 'Secretas'],
+ ['fdqHAdwqJcI', 'Caçada Humana em Hyde Island', 'SpookyFairy', 'Secretas'],
+ ['guVPHMtxqhk', 'Sem Cláusula de Patas', 'EKW the gamer', 'Secretas'],
+ ['6rxqbzhUcnM', 'Todas as missões dos Estranhos e Malucos', 'How to Everything', 'Estranhos e Malucos'],
+ ['to4yUIJ4lh0', 'Troféu: onde começam as 8 linhas que contam', 'Jojo Gaming Guides', 'Estranhos e Malucos'],
+ ['9HccTBD_HOo', 'Kirk e o Macaco-Gambá', 'PowerPyx', 'Estranhos e Malucos'],
+ ['aUgyxP0-Ex0', 'Andy e a Cellerica', 'PowerPyx', 'Estranhos e Malucos'],
+ ['a9C7lPFasBY', 'Yago completo', 'ZaFrostPet', 'Estranhos e Malucos'],
+ ['8ULTqrHWKpQ', 'Pilot Pete completo', 'ZaFrostPet', 'Estranhos e Malucos'],
+ ['N9lKYTUa9rg', 'Todos os carros da lista do Randy', 'IGN', 'Carros']
+];
+
 const CAPS = [[1,'Capítulo 1'],[2,'Capítulo 2'],[3,'Capítulo 3'],[4,'Capítulo 4'],[0,'Qualquer']];
 const QUEM = {J:['Jason','j'],L:['Lucia','l'],JL:['Jason e Lucia','jl']};
 const AV = {perde:'Perdível',prazo:'Tempo limitado',noite:'Só à noite'};
@@ -512,6 +606,7 @@ const GUIA_C = 'https://gtascoop.com/guides/gta-6-rare-car-locations/';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent('GTA 6 ' + q);
 const links = (q, guia, id) => `<div class="links"><a class="yt" href="${yt(q)}" target="_blank" rel="noopener">▶ Ver no YouTube</a><a href="${guia}" target="_blank" rel="noopener">Ver no guia</a>${id ? `<button type="button" data-foto="${id}">📷 ${fotos.has(id) ? 'Trocar meu print' : 'Pôr meu print'}</button>` : ''}</div>`;
+const vbtn = v => v ? `<div class="vmini"><button type="button" class="tela vbtn" data-v="${esc(v[0])}" aria-label="Assistir ${esc(v[1])}"><img src="https://i.ytimg.com/vi/${esc(v[0])}/mqdefault.jpg" alt="" loading="lazy"><span><b>▶ Assistir</b>${esc(v[1])}<small>${esc(v[2])} · YouTube</small></span></button></div>` : '';
 // ---------- mapa desenhado (aproximado) ----------
 const LG = LUGARES.map(l => ({id: l[0], re: new RegExp(l[1]), mapa: l[2], x: l[3], y: l[4], rot: l[5], reg: l[6], tipo: l[7], anc: l[8], lx: l[9], ly: l[10]}));
 const LGid = Object.fromEntries(LG.map(l => [l.id, l]));
@@ -674,7 +769,7 @@ function lista() {
         h += `<div class="m${feito.has(m.id) ? ' feito' : ''}" id="${m.id}">${ck(m.id, m.pt)}
           <div><div class="nm">${esc(m.pt)}<span class="en">${esc(m.en)}</span></div>${tg.length ? `<div class="tags">${tg.join('')}</div>` : ''}
           <p class="info"><b>Onde:</b> ${esc(m.onde)}</p><p class="info"><b>Prêmio:</b> ${esc(m.premio)}</p>${m.nota ? `<p class="info">${esc(m.nota)}</p>` : ''}
-          ${foto(m.id, m.pt)}${mini(ITid[m.id].pins, COR.m)}${links(m.en.split(' / ')[0] + ' mission', GUIA_M, m.id)}</div></div>`;
+          ${vbtn(VID_MISSAO[m.en])}${foto(m.id, m.pt)}${mini(ITid[m.id].pins, COR.m)}${links(m.en.split(' / ')[0] + ' mission', GUIA_M, m.id)}</div></div>`;
       }
       h += '</div>';
     }
@@ -747,8 +842,12 @@ function irPara(id) {
   const el = document.getElementById(id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 function videos() {
-  document.getElementById('lst-videos').innerHTML = VIDEOS.map(v => `<div class="vid"><button type="button" class="tela" data-v="${esc(v[0])}" aria-label="Assistir ${esc(v[1])}">
-    <img src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ASSISTIR</span></button><p><b>${esc(v[1])}</b>${esc(v[2])}</p></div>`).join('');
+  const ja = new Set(VIDEOS2.map(v => v[0]));
+  const todos = VIDEOS2.concat(VIDEOS.filter(v => !ja.has(v[0])).map(v => [v[0], v[1], v[2], 'Estranhos e Malucos']));
+  const card = v => `<div class="vid"><button type="button" class="tela" data-v="${esc(v[0])}" aria-label="Assistir ${esc(v[1])}">
+    <img src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg" alt="" loading="lazy"><span>▶ ASSISTIR</span></button><p><b>${esc(v[1])}</b>${esc(v[2])}</p></div>`;
+  document.getElementById('lst-videos').innerHTML = [...new Set(todos.map(v => v[3]))].map(g =>
+    `<h3 class="vgrupo">${esc(g)}</h3><div class="vids">${todos.filter(v => v[3] === g).map(card).join('')}</div>`).join('');
   document.getElementById('lst-dicas').innerHTML = DICAS.map(d => `<div class="dica"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join('');
 }
 function tudo() { topo(); lista(); extras(); mapas(); }
