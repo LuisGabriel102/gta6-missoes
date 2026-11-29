@@ -336,6 +336,21 @@ body:not([data-aba=inicio]) #rtTemp{display:none}
 /* 7: seções escondidas pelo usuário */
 html.oc-colec [data-sec~=colec],html.oc-segredos [data-sec~=segredos],html.oc-trofeus [data-sec~=trofeus],html.oc-armas [data-sec~=armas],html.oc-carros [data-sec~=carros],html.oc-rapidos [data-sec~=rapidos],html.oc-videos [data-sec~=videos]{display:none!important}
 .acess .seg button[data-acess=sec][aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 4px}
+.duas figure{margin:0}
+.duas img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--line);display:block;margin:0}
+.duas figcaption{font:600 14px Inter,sans-serif;margin-top:4px;text-align:center}
+.cartaG{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.carta{position:relative;background:var(--card);border:2px solid var(--line);border-top:8px solid var(--rc,#9aa);border-radius:12px;padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.carta.feito{opacity:.5;border-color:var(--teal)}
+.carta b{font-size:15px;line-height:1.25}
+.carta small{color:var(--soft);font-size:13px}
+.carta .ck{position:absolute;right:8px;top:8px;width:34px;height:34px}
+.carta.feito .ck{background:var(--teal);border-color:var(--teal);color:#062a24}
+.carta button[data-ponto]{min-height:40px;margin-top:auto;font:600 13px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer}
+.raro{display:inline-block;width:fit-content;font:700 12px Inter,sans-serif;border-radius:6px;padding:2px 7px;background:var(--rc);color:#120a26}
+#lst-cartas .cats{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+#lst-cartas .catb b{font-size:14px;line-height:1.2}
 /* 24: temas */
 html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
 html.tema-calmo header{background:#211d2a;color:var(--ink)}
@@ -566,6 +581,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 
 <section id="p-colec" hidden><main class="band"><div class="wrap">
   <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. As descrições estão em inglês, como no original.</p>
+  <div id="lst-cartas"></div>
   <div id="lst-colec"></div>
   <div data-sec="segredos"><h2 class="chtitle">SEGREDOS E EASTER EGGS</h2>
   <p class="intro">Do <a href="https://github.com/obileonardo/thevicefiles" style="color:var(--orange)">The Vice Files</a> (CC BY-NC 4.0). Os que contam a história ficam borrados: toque para ver. A posição é a da região citada; textos traduzidos por máquina.</p>
@@ -611,6 +627,10 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   <div id="lst-videos"></div>
   <h2 class="chtitle">DICAS</h2>
   <div id="lst-dicas"></div>
+  <h2 class="chtitle">TRAPAÇAS</h2>
+  <div class="cartao"><p class="info">O jogo tem 61 trapaças. Elas só aparecem depois da <b>última missão da história</b> (menu de pausa → Progresso). As sequências são feitas no direcional e são iguais no PS5 e no Xbox.</p>
+  <p class="info">Já se sabe que existem: <b>$250.000</b>, <b>Foco ilimitado</b>, <b>Força de ataque</b> e <b>Mudar o clima</b>. A sequência de botões ainda não foi confirmada por duas fontes, então ainda não está aqui; entra assim que confirmar.</p>
+  <p class="small">Fonte: <a href="https://github.com/shipmindlabs/gta6-companion">GTA 6 Companion</a> (MIT), que só publica a sequência quando duas fontes concordam.</p></div>
 </div></main></section>
 
 <section id="p-sobre" hidden><main class="band"><div class="wrap" id="sobreBox"></div></main></section>
@@ -1359,6 +1379,7 @@ function colecionaveis() {
     if (colAberta && (OPkind[colAberta] || {}).grupo === g) h += listaCat(colAberta);
   }
   box.innerHTML = h;
+  if (typeof cartasUI === 'function') cartasUI();
 }
 function listaCat(k) {
   const v = OPkind[k], its = OP.filter(p => p.kind === k && (!colSoFalta || !feito.has(p.id)));
@@ -1927,7 +1948,7 @@ async function lugaresCarregados() {
 function fichaHTML(l) {
   const k = chaveXY(l[1], l[2]), fav = !!favs[k], link = location.origin + location.pathname + `#mapa/7/${l[1]}/${l[2]}`;
   const fl = l[7] || '';
-  return `<div class="pop ficha"><b style="font-size:20px">${esc(l[0])}</b>${l[8] ? `<img class="fotoG" src="fotos_lugares/${l[8]}.webp" alt="Foto de ${esc(l[0])} no jogo" loading="lazy"><small>Foto do jogo: gtadb.org (CC BY 4.0)</small>` : ''}
+  return `<div class="pop ficha"><b style="font-size:20px">${esc(l[0])}</b>${l[8] || l[9] ? `<div class="duas">${l[8] ? `<figure><img src="fotos_lugares/${l[8]}.webp" alt="${esc(l[0])} no jogo" loading="lazy"><figcaption>🎮 No jogo</figcaption></figure>` : ''}${l[9] ? `<figure><img src="fotos_reais/${l[9]}.webp" alt="${esc(l[4] || 'Lugar')} na vida real" loading="lazy"><figcaption>🌎 Na vida real</figcaption></figure>` : ''}</div><small>Fotos: gtadb.org (CC BY 4.0)</small>` : ''}
     ${l[3] ? `<p class="pdesc">${esc(l[3])}</p>` : ''}
     <p class="small" style="margin:4px 0">${fl.includes('e') ? 'Dá para entrar · ' : ''}${fl.includes('u') ? 'Nome ou posição ainda sem confirmação · ' : ''}Posição aproximada (mapa da comunidade) · coordenadas ${l[1]}, ${l[2]}</p>
     ${l[4] ? `<p class="info" style="margin-top:10px"><b>Na vida real:</b> ${esc(l[4])}</p>` + (l[5] != null ? `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${l[5]},${l[6]}" target="_blank" rel="noopener">🌎 Ver na vida real (Google Maps)</a></div>` : '') : ''}
@@ -1990,6 +2011,48 @@ document.addEventListener('click', e => {
 { const ft = document.querySelector('body > footer'), sb = document.getElementById('sobreBox');
   if (ft && sb) { sb.innerHTML = '<h2 class="chtitle">BACKUP DO PROGRESSO E CRÉDITOS</h2>'; sb.appendChild(ft); ft.style.borderTop = '0'; } }
 legendaMapa();
+/* ===== 29/11 noite: coleções de cartas por conjunto (dados: Open GTA 6 Map, CC BY 4.0) ===== */
+const RARO = {Standard: ['Comum', '#a9a3b8'], Silver: ['Prata', '#c9cfd8'], Gold: ['Ouro', '#ffd23f'], Bronze: ['Bronze', '#d08a52'], Purple: ['Roxa', '#a46bff'],
+  'Deep Red': ['Vermelho-escuro', '#c8344a'], Blue: ['Azul', '#5b8cff'], Pink: ['Rosa', '#ff6fb5'], 'Navy Blue': ['Azul-marinho', '#3a5bb8'], 'Dusty Pink': ['Rosa-antigo', '#d39aa8'],
+  Red: ['Vermelha', '#ff4d4d'], Orange: ['Laranja', '#ff8a3d'], Maroon: ['Bordô', '#a33a4a'], Teal: ['Verde-água', '#2fb3a0'], Yellow: ['Amarela', '#ffe14d'], White: ['Branca', '#f1f1f1'],
+  'Light Blue': ['Azul-claro', '#7fc8ff'], 'Bright Orange': ['Laranja viva', '#ff6a00'], Green: ['Verde', '#3cc45a'], Rookie: ['Novato', '#8ce99a']};
+const CONJ_ALIAS = {'The Legends of Ratface': 'Legends of Ratface', 'Americas Next Top Hooker': "America's Next Top Hooker"};
+let cartaSet = null;
+function conjuntoDe(p) {
+  const m = /^(.+?) card\b/i.exec(p.nome || '');
+  let c = m ? m[1] : '';
+  c = CONJ_ALIAS[c] || c;
+  return c;
+}
+function cartasUI() {
+  const box = document.getElementById('lst-cartas'); if (!box || !OP) return;
+  const todas = OP.filter(p => p.kind === 'card'); if (!todas.length) { box.innerHTML = ''; return; }
+  const por = new Map();
+  for (const p of todas) { let c = conjuntoDe(p); if (!por.has(c)) por.set(c, []); por.get(c).push(p); }
+  const outras = [];
+  for (const [c, ps] of [...por]) if (!c || ps.length < 10) { outras.push(...ps); por.delete(c); }
+  const sets = [...por].sort((a, b) => a[0].localeCompare(b[0])); if (outras.length) sets.push(['Outras cartas', outras]);
+  let h = `<div class="iniT"><img class="emo" src="vendor/emoji/1f0cf.svg" alt="" onerror="this.remove()"><h2 style="font:inherit;margin:0">COLEÇÕES DE CARTAS</h2><details><summary aria-label="O que é isto?">?</summary><p>As ${todas.length} cartas separadas por coleção (${sets.length - (outras.length ? 1 : 0)} coleções). Marcar aqui marca também na lista e no mapa. A faixa de cor em cima de cada carta é a raridade.</p></details></div><div class="cats">`;
+  for (const [c, ps] of sets) {
+    const f = ps.filter(p => feito.has(p.id)).length;
+    h += `<button type="button" class="catb" data-cset="${esc(c)}" aria-pressed="${cartaSet === c}" style="border-left:6px solid var(--c-col)"><span class="ico">${emo('🃏')}</span><b>${esc(c)}</b><small>${f}/${ps.length}</small><span class="meter"><i style="width:${Math.round(100 * f / ps.length)}%"></i></span></button>`;
+  }
+  h += '</div>';
+  const aberto = sets.find(([c]) => c === cartaSet);
+  if (aberto) {
+    h += `<div class="line" style="margin-top:12px;padding:0 10px 12px"><div class="lh" style="margin:0 -10px"><b>🃏 ${esc(aberto[0])}</b><span>${aberto[1].filter(p => feito.has(p.id)).length}/${aberto[1].length}</span></div><div class="cartaG">`;
+    h += aberto[1].map(p => {
+      const nm = (p.nome.split(': ')[1] || p.nome).replace(/\s*\([^)]*\)\s*$/, '');
+      const rr = (/\(([^)]+)\)\s*$/.exec(p.nome) || [])[1], R = RARO[rr];
+      return `<div class="carta${feito.has(p.id) ? ' feito' : ''}" id="${p.id}" style="--rc:${R ? R[1] : '#6b6280'}">${ck(p.id, nm)}<b style="padding-right:38px">${esc(nm)}</b>${R ? `<span class="raro">${R[0]}</span>` : ''}${p.area ? `<small>${esc(p.area)}</small>` : ''}<button type="button" data-ponto="${p.id}">📍 Ver no mapa</button></div>`;
+    }).join('') + '</div></div>';
+  }
+  box.innerHTML = h;
+}
+document.addEventListener('click', e => {
+  const cs = e.target.closest('[data-cset]');
+  if (cs) { cartaSet = cartaSet === cs.dataset.cset ? null : cs.dataset.cset; cartasUI(); if (cartaSet) { const b = document.querySelector(`[data-cset="${CSS.escape(cartaSet)}"]`); if (b) b.scrollIntoView({block: 'start'}); } }
+});
 regioesUI();
 aplicarAcess();
 montarHist(); tudo(); videos(); iniciarFotos();
