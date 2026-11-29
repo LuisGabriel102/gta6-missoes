@@ -332,7 +332,7 @@ footer a{color:var(--orange)}
 
 <section id="p-trofeus" hidden><main class="band"><div class="wrap">
   <p class="intro">Os 55 troféus do PS5, com o que cada um pede. Os marcados "pode ser perdível" ainda não foram confirmados: na dúvida, faça antes de avançar a história.</p>
-  <div class="row1"><button type="button" class="tog" id="togTro" aria-pressed="false">Esconder conquistados</button></div>
+  <div class="row1"><button type="button" class="tog" id="togOrdem" aria-pressed="true">Em ordem para fazer</button> <button type="button" class="tog" id="togTro" aria-pressed="false">Esconder conquistados</button></div>
   <div class="line" id="lst-trofeus"></div>
   <h2 class="chtitle">PARA OS 100%</h2>
   <p class="intro">Os guias de lançamento falam em 35 requisitos; aqui estão os 23 que já foram conferidos em duas fontes (os outros entram quando forem confirmados). Quem manda na porcentagem é o menu de estatísticas do jogo.</p>
@@ -773,7 +773,7 @@ const TROFEUS = [
  [38,'Challenging Tank','b','"Kinda hot in these Rhinos" (algo com tanque Rhino).','a',1,'Leve armas pesadas ou explosivos.'],
  [39,'Sneakthief','b','Roube uma joalheria sem ser detectado.','a',1,'Estude a loja antes: câmeras e seguranças estragam tudo.'],
  [40,'Maximum Withdrawal','a','Roube 5 cofres de banco e fuja.','a',0,''],
- [41,'A Classic Blitz Play','b','Roube um carro-forte e fuja.','a',0,'Bloqueie o caminho do carro-forte em vez de persegui-lo.'],
+ [41,'A Classic Blitz Play','b','Roube um carro-forte e fuja.','a',0,'Não basta levar o caminhão: exploda as portas de trás (bomba adesiva), pegue o dinheiro e fuja até as 4 estrelas sumirem. Carros-fortes só em Vice City; fica mais fácil depois da missão do Yasmani (fim do capítulo 4). Bloqueie o caminho em vez de perseguir.'],
  [42,'O Estado da Curtição · The Goodtime State','b','Explore Leonida inteira.','c',0,'Passe pelas bordas do mapa primeiro.'],
  [43,'Fazendo a limpa · Pest Control','b','Roube uma Operação Ilegal de cada gangue.','a',0,'Veja de qual gangue é cada operação: repetir gangue não conta.'],
  [44,'In The Beginning…','b','Tome um drinque com vista em Ocean Beach.','a',1,'Procure o aviso perto dos bares da praia.'],
@@ -782,12 +782,42 @@ const TROFEUS = [
  [47,'Personal Best','b','"A partnership with mass appeal" (descrição vaga).','a',0,'Ainda não se sabe direito; deve sair com a história.'],
  [48,'Actions Speak Louder','b','"Choices made" (escolhas feitas, para o bem ou para o mal).','h',1,'Não pule as escolhas dos diálogos.'],
  [49,'Bad Luck, I Guess','b','"Second time\'s the charm" (na segunda dá certo).','a',1,'Se uma missão oferecer segunda tentativa, aceite.'],
- [50,'The Truth Is Out There','b','"What the hell just happened?" (um evento estranho).','a',1,'Segredo: explore lugares isolados à noite.'],
+ [50,'The Truth Is Out There','b','"What the hell just happened?" (um evento estranho).','a',1,'Os guias ligam ao sequestro por OVNI: estrada de terra a leste de Port Gellhorn, depois das 2h da manhã, carro abandonado com luzes piscando (veja Segredos).'],
  [51,'Ten Pin','b','Derrube alguém com um golpe corpo a corpo passando de veículo.','a',1,'Vá devagar na hora do golpe.'],
  [52,'Dime on the Dollar','b','Lave US$ 250.000 em notas marcadas com seus contatos.','a',0,'Cofres e operações de gangue dão mais notas marcadas.'],
  [53,'Treat Yo Self','b','Gaste US$ 100.000 nas lojas.','a',0,''],
  [54,'Little Boxes','b','Compre todas as garagens.','c',0,'Deixe para depois dos assaltos grandes.'],
  [55,'On the Spot','b','Registre 10 veículos no app Scooter Bros.','c',0,''],
+];
+
+// Ordem sugerida para a platina (29/11/2026). Montada a partir dos roteiros da PowerPyx, KeenGamer, timesaver.gg,
+// Raiddex e Boosting Factory: história primeiro, o que é "talvez perdível" cedo, coleções e 100% no fim.
+// [titulo da fase, explicação, [números dos troféus na ordem]]
+const ROTEIRO_TRO = [
+ ['1. Capítulo 1: não deixe passar',
+  'Faça já no começo. A meditação da Lucia na varanda, no capítulo 1, é o único ponto que alguns guias dizem que some: medite lá antes de o capítulo acabar e depois em cada ponto de meditação que encontrar.',
+  [28, 20, 2, 21, 3]],
+ ['2. Pela história: saem sozinhos',
+  'Só jogando a história. Faça um save manual no começo de cada capítulo (não dá para repetir missão) e não pule as escolhas dos diálogos.',
+  [8, 4, 5, 9, 10, 11, 12, 6, 13, 7, 48, 47, 49]],
+ ['3. Missões dos personagens',
+  'Faça quando aparecerem, durante a história. Quase todas continuam abertas depois do fim, mas o animal do Bret pode não voltar: salve antes dessa caçada.',
+  [29, 22, 23, 24, 26, 27, 25]],
+ ['4. Crimes e assaltos (fim do capítulo 4 em diante)',
+  'Os bancos e carros-fortes ficam mais fáceis depois da missão do Yasmani "That\'s Where the Money Is..." (depois do VCIA Takedown). Leve bombas adesivas. As notas marcadas dos cofres contam para o Dime on the Dollar.',
+  [41, 40, 33, 34, 39, 43, 52, 45]],
+ ['5. Troféus rápidos de lugar ou de momento',
+  'Cada um leva poucos minutos quando você sabe onde fazer. Bons para quando cansar da história.',
+  [44, 46, 51, 36, 37, 38, 50, 53]],
+ ['6. Atividades longas',
+  'Vá fazendo aos poucos, misturado com o resto. Muitos desafios saem sozinhos.',
+  [16, 15, 17, 18, 19, 32]],
+ ['7. Coleções e exploração (deixe para o fim)',
+  'Depois da história o mapa fica todo aberto. Use a aba Colecionáveis e o mapa do guia, uma região por vez. Compre as garagens depois dos assaltos grandes.',
+  [31, 30, 35, 55, 42, 54]],
+ ['8. Final',
+  'O 100% é o mais demorado: confira o que falta no menu de estatísticas do jogo e na lista "Para os 100%" aqui embaixo. A platina sai sozinha com o último troféu.',
+  [14, 1]],
 ];
 
 // Gerado em 28/11 casando armas únicas e carros raros do guia com o Open GTA 6 Map (CC BY 4.0). id do guia -> [x, y, nome lá, id do ponto]
@@ -1081,18 +1111,30 @@ let soFaltaMapa = false;
 const emo = s => { const c = [...(s || '')].filter(x => x !== '️').map(x => x.codePointAt(0).toString(16)).join('-'); return c ? `<img class="emo" src="vendor/emoji/${c}.svg" alt="${esc(s)}" draggable="false">` : ''; };
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
-let tSoFalta = false;
+let tSoFalta = false, tOrdem = true;
 function trofeus() {
   document.getElementById('lst-100').innerHTML = REQ100.map(r => `<div class="m${feito.has('r:' + r[0]) ? ' feito' : ''}">${ck('r:' + r[0], r[1])}<div><div class="nm">${esc(r[1])}<span class="en">${esc(r[2])} · precisa de ${esc(r[3])}</span></div></div></div>`).join('');
   const f = TROFEUS.filter(t => feito.has('t' + t[0])).length;
   document.getElementById('nTro').textContent = `${f}/${TROFEUS.length}`;
-  document.getElementById('lst-trofeus').innerHTML = `<div class="lh"><b>Troféus</b><span>${f}/${TROFEUS.length}</span></div>` +
-    TROFEUS.filter(t => !tSoFalta || !feito.has('t' + t[0])).map(t => {
+  const cartaoT = t => {
       const id = 't' + t[0], g = GRAU[t[2]];
       return `<div class="m${feito.has(id) ? ' feito' : ''}" id="${id}">${ck(id, t[1])}<div><div class="nm">${esc(t[1])}<span class="en">${esc(t[3])}</span></div>
         <div class="tags"><span class="tg" style="background:${g[1]};color:#1a0b2e">${g[0]}</span>${TIPOT[t[4]] ? `<span class="tg">${TIPOT[t[4]]}</span>` : ''}${t[5] ? '<span class="tg perde">Pode ser perdível (não confirmado)</span>' : ''}</div>
         ${t[6] ? `<p class="info">${esc(t[6])}</p>` : ''}</div></div>`;
-    }).join('');
+  };
+  const mostra = t => !tSoFalta || !feito.has('t' + t[0]);
+  let h = `<div class="lh"><b>Troféus</b><span>${f}/${TROFEUS.length}</span></div>`;
+  if (tOrdem && typeof ROTEIRO_TRO !== 'undefined') {
+    const porN = Object.fromEntries(TROFEUS.map(t => [t[0], t]));
+    ROTEIRO_TRO.forEach(([titulo, expl, ids]) => {
+      const ts = ids.map(n => porN[n]).filter(Boolean);
+      const fe = ts.filter(t => feito.has('t' + t[0])).length;
+      h += `<div class="lh" style="background:var(--bg)"><b style="font-size:15px;color:var(--orange)">${esc(titulo)}</b><span>${fe}/${ts.length}</span></div>`
+        + `<p class="info" style="margin:0;padding:8px 14px 10px">${esc(expl)}</p>`
+        + ts.filter(mostra).map(cartaoT).join('');
+    });
+  } else h += TROFEUS.filter(mostra).map(cartaoT).join('');
+  document.getElementById('lst-trofeus').innerHTML = h;
 }
 // ---------- mapa grande (Leaflet) ----------
 const xy2ll = (x, y) => L.latLng((y - 16384) / 128, (x + 16384) / 128);
@@ -1410,6 +1452,7 @@ document.addEventListener('click', e => {
     else camadas.has(k) ? camadas.delete(k) : camadas.add(k);
     salvarCamadas(); camadasUI(); desenharPontos(); return; }
   if (e.target.closest('#bMarcar')) { marcando = !marcando; syncMarcar(); return; }
+  if (e.target.closest('#togOrdem')) { tOrdem = !tOrdem; const b = e.target.closest('#togOrdem'); b.setAttribute('aria-pressed', tOrdem); b.textContent = tOrdem ? 'Em ordem para fazer' : 'Por número'; trofeus(); return; }
   if (e.target.closest('#togTro')) { tSoFalta = !tSoFalta; e.target.closest('#togTro').setAttribute('aria-pressed', tSoFalta); trofeus(); return; }
   const tk = e.target.closest('#segTipo button');
   if (tk) { fTipo = tk.dataset.k; mapas(); return; }
