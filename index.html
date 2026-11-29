@@ -235,7 +235,7 @@ footer a{color:var(--orange)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .pular{position:absolute;left:8px;top:-60px;z-index:2000;background:var(--orange);color:#1a0b2e;font-weight:700;padding:10px 14px;border-radius:10px;text-decoration:none}
 .pular:focus{top:8px}
-body:not([data-aba=inicio]) #rtTemp{display:none}
+body:not([data-aba-atual=inicio]) #rtTemp{display:none}
 .perdDet>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:48px;padding:4px 0}
 .perdDet>summary::-webkit-details-marker{display:none}
 .perdDet>summary h2{margin:0}
@@ -351,6 +351,13 @@ html.oc-colec [data-sec~=colec],html.oc-segredos [data-sec~=segredos],html.oc-tr
 .raro{display:inline-block;width:fit-content;font:700 12px Inter,sans-serif;border-radius:6px;padding:2px 7px;background:var(--rc);color:#120a26}
 #lst-cartas .cats{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
 #lst-cartas .catb b{font-size:14px;line-height:1.2}
+.tg.pz-e{background:#1f7a4d;color:#fff}.tg.pz-g{background:#16707a;color:#fff}.tg.pz-b{background:#6b5a1a;color:#ffe9a6}.tg.pz-r{background:#4a4458;color:#e4dcf0}.tg.pz-u{background:#ffd23f;color:#1a0b2e}
+.marcaM{border-color:var(--orange)!important}
+#bandMarca{position:fixed;left:0;right:0;top:0;z-index:1300;background:var(--orange);color:#1a0b2e;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font:700 16px Inter,sans-serif;box-shadow:0 4px 16px #0008}
+#bandMarca button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #1a0b2e;background:#fff;color:#1a0b2e;font:700 15px Inter,sans-serif;cursor:pointer}
+#bandMarca.ok{background:var(--teal)}
+body:has(#bandMarca) #mapaFab{top:86px}
+body:has(#bandMarca) .leaflet-top{top:76px}
 /* 24: temas */
 html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
 html.tema-calmo header{background:#211d2a;color:var(--ink)}
@@ -663,7 +670,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   <p class="small">Os guias ainda estão sendo completados e discordam em alguns pontos; quando discordam, a nota avisa. "Troféu E&D" = conta para o troféu Estranhos e doidos (nome oficial em português; muitos guias chamam de Estranhos e Malucos). Sem spoiler: onde há escolha, só avisa que existe.
   Os nomes em português são do República DG ou meus; o jogo pode usar outros. Mapa, fotos dos lugares e nomes de lugares: <a href="https://map.gtadb.org">gtadb.org</a> e colaboradores do GTA VI Mapping Project (CC BY 4.0; fotos recortadas). Colecionáveis, atividades e crimes: "Map data from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> (fbritoferreira), CC BY 4.0", com as categorias traduzidas e as posições convertidas para o mapa do gtadb. Missões da história e requisitos dos 100%: <a href="https://github.com/shipmindlabs/gta6-companion">GTA 6 Companion</a> (MIT). Troféus: <a href="https://github.com/Keso1234/makefun-gta6-trophy-guide-01">make.fun GTA VI trophy guide</a> (MIT), traduzidos. As posições das missões são do bairro ou lugar citado pelos guias. O botão "Pôr meu print" guarda a sua foto só neste aparelho.</p>
   <h2 class="chtitle" style="font-size:22px">LEVAR MEU PROGRESSO PARA OUTRO APARELHO</h2>
-  <div class="ferr"><button type="button" class="tog" id="bExport">Gerar link / QR code</button><button type="button" class="tog" id="bBaixar">Baixar arquivo de backup</button><label class="tog" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar de arquivo<input type="file" id="arqBackup" accept=".json,application/json" hidden></label></div>
+  <div class="ferr"><button type="button" class="tog" id="bExport">Gerar link / QR code</button><button type="button" class="tog" id="bBaixar">Baixar arquivo de backup</button><button type="button" class="tog" id="bPontosEu">📋 Copiar meus pontos de missão (para mandar ao Claude)</button><label class="tog" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar de arquivo<input type="file" id="arqBackup" accept=".json,application/json" hidden></label></div>
   <div id="qrBox"></div>
   <p class="small">Pontos exatos de 39 missões, 9 segredos e mais 4 armas/carros (29/11): casados pelo nome do lugar citado no guia com o gtadb.org (CC BY 4.0) e o Open GTA 6 Map (CC BY 4.0); quando o texto não cita lugar, o ponto é onde fica quem dá a missão. O resto continua aproximado (círculo no bairro).</p>
   <p class="small">Busca e ficha dos lugares (5.367 lugares, com o equivalente na vida real): "GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a>", versão de 29/11/2026, completada com a versão usada pelo <a href="https://github.com/navanem/gta6-leonida-atlas">Leonida Atlas</a>, e <a href="https://gta6map.github.io">gta6map</a> (domínio público). Regiões, favoritos e anotações foram ideias do Leonida Atlas, feitas aqui do zero.</p>
@@ -1212,6 +1219,27 @@ for (const it of ITENS) {
   LGid[px.id] = px; it.pins = [px];
 }
 const ITid = Object.fromEntries(ITENS.map(it => [it.id, it]));
+// 29/11: ponto que o próprio jogador marcou ("Marcar onde esta missão começa") vale por cima do aproximado
+const KPM = 'gta6-pontos-missao-v1';
+let pontosEu = {}; try { pontosEu = JSON.parse(localStorage.getItem(KPM) || '{}'); } catch (e) {}
+const salvarPontosEu = () => { try { localStorage.setItem(KPM, JSON.stringify(pontosEu)); } catch (e) {} };
+function aplicarPontoEu(id) {
+  const it = ITid[id]; if (!it) return;
+  if (!it.pinsOrig) it.pinsOrig = it.pins;
+  const p = pontosEu[id];
+  if (p) { const px = {id: 'eu:' + id, x: p[0], y: p[1], r: 0, tipo: 'p', rot: 'Marcado por você', reg: 'eu', foto: ''}; LGid[px.id] = px; it.pins = [px]; }
+  else it.pins = it.pinsOrig;
+}
+for (const id of Object.keys(pontosEu)) aplicarPontoEu(id);
+function precisao(it) {
+  const p = it && it.pins[0];
+  if (!p) return ['⭕', 'Sem lugar no mapa', 'r'];
+  if (p.reg === 'eu') return ['⭐', 'Marcado por você', 'u'];
+  if (p.reg === 'ex') return /quem dá a missão/.test(p.rot) ? ['🧑', 'Onde fica quem dá a missão', 'g'] : ['📍', 'Ponto exato', 'e'];
+  if (ehArea(p)) return ['⭕', 'Só a região (aproximado)', 'r'];
+  if (p.tipo === 't') return ['🏘', 'Só o bairro', 'b'];
+  return ['📍', 'Lugar citado', 'e'];
+}
 const PR = RAPIDOS.map(r => pinsDe(r[3]));
 let fCap = null, fProt = '', soPerde = false, escFeito = false, q = '';
 const ck = (id, nome) => `<button type="button" class="ck" data-id="${id}" aria-label="Marcar ${esc(nome)}" aria-pressed="${feito.has(id)}">${feito.has(id) ? '✓' : ''}</button>`;
@@ -1316,7 +1344,8 @@ function lista() {
       const ms = doCap.filter(m => m.linha === l), todas = M.filter(m => m.cap === c && m.linha === l);
       h += `<div class="line"><div class="lh"><b>${esc(l)}</b><span>${todas.filter(m => feito.has(m.id)).length}/${todas.length}</span></div>`;
       for (const m of ms) {
-        const tg = [];
+        const tg = [], pz = precisao(ITid[m.id]);
+        tg.push(`<span class="tg pz-${pz[2]}">${pz[0]} ${pz[1]}</span>`);
         if (QUEM[m.quem]) tg.push(`<span class="tg ${QUEM[m.quem][1]}">${QUEM[m.quem][0]}${m.quem === 'JL' ? '' : ' só'}</span>`);
         if (AV[m.av]) tg.push(`<span class="tg ${m.av}">${AV[m.av]}</span>`);
         { const lim = PRAZO2[m.pt] ? [PRAZO2[m.pt][0]] : LIMITE[m.pt];
@@ -1327,7 +1356,7 @@ function lista() {
         h += `<div class="m${feito.has(m.id) ? ' feito' : ''}" id="${m.id}">${ck(m.id, m.pt)}
           <div><div class="nm">${esc(m.pt)}<span class="en">${esc(m.en)}</span></div>${tg.length ? `<div class="tags">${tg.join('')}</div>` : ''}
           <p class="info"><b>Onde:</b> ${esc(m.onde)}</p><p class="info"><b>Prêmio:</b> ${esc(m.premio)}</p>${m.nota ? `<p class="info">${esc(m.nota)}</p>` : ''}
-          ${vbtn(VID_MISSAO[m.en])}${foto(m.id, m.pt)}${fotoLugar(ITid[m.id].pins)}${mini(ITid[m.id].pins, COR.m)}${links(m.en.split(' / ')[0] + ' mission', GUIA_M, m.id)}</div></div>`;
+          ${vbtn(VID_MISSAO[m.en])}${foto(m.id, m.pt)}${fotoLugar(ITid[m.id].pins)}${mini(ITid[m.id].pins, COR.m)}${links(m.en.split(' / ')[0] + ' mission', GUIA_M, m.id)}<div class="links"><button type="button" class="marcaM" data-marca-m="${m.id}">📍 ${pontosEu[m.id] ? 'Mudar o meu ponto' : 'Marcar onde esta missão começa'}</button>${pontosEu[m.id] ? `<button type="button" data-tira-m="${m.id}">Tirar o meu ponto</button>` : ''}</div></div></div>`;
       }
       h += '</div>';
     }
@@ -1778,7 +1807,8 @@ document.addEventListener('click', e => {
   if (cap) { abrir('missoes'); const c = +cap.dataset.c; fCap = fCap === c ? null : c; tudo(); return; }
   const ir = e.target.closest('[data-ir]');
   if (ir) { abertosM.add(ir.dataset.ir); fCap = null; fProt = ''; soPerde = false; escFeito = false; q = ''; document.getElementById('busca').value = '';
-    syncBotoes(); tudo(); const el = document.getElementById(ir.dataset.ir); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+    syncBotoes(); if (document.getElementById('p-missoes').hidden) abrir('missoes'); tudo();
+    requestAnimationFrame(() => { const el = document.getElementById(ir.dataset.ir); if (el) { el.scrollIntoView({behavior: 'smooth', block: 'center'}); const nm = el.querySelector('.nm'); if (nm && nm.focus) nm.focus({preventScroll: true}); } }); return; }
   const p = e.target.closest('#segProt button');
   if (p) { fProt = p.dataset.p; syncBotoes(); lista(); return; }
 });
@@ -1786,7 +1816,7 @@ function abrir(t) {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
   if (t === 'mais') { abrirMais(); return; }
   fecharFolhas();
-  document.body.dataset.aba = t;
+  document.body.dataset.abaAtual = t;  // NÃO usar data-aba no body: o clique geral trata [data-aba] como 'abrir aba'
   for (const s of ['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre']) document.getElementById('p-' + s).hidden = s !== t;
   document.body.classList.toggle('modoMapa', t === 'mapa'); document.body.classList.remove('ctlAberto');
   const grupoMais = ['trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre'].includes(t);
@@ -1826,12 +1856,13 @@ function copiar(txt, botao) {
   if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({url: txt}).catch(() => {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => prompt('Copie o link:', txt)); else prompt('Copie o link:', txt);
 }
-const estado = () => ({v: 1, f: [...feito], m: meus, h: hAtual, c: [...camadas]});
+const estado = () => ({v: 1, f: [...feito], m: meus, h: hAtual, c: [...camadas], pe: pontosEu});
 function aplicar(s) {
   if (!s || s.v !== 1) throw new Error('arquivo inválido');
   feito = new Set(s.f || []); salvar(); meus = s.m || []; salvarMeus();
   hAtual = s.h || ''; try { localStorage.setItem(KH, hAtual); } catch (e) {}
   if (s.c) { camadas = new Set(s.c); salvarCamadas(); }
+  if (s.pe) { pontosEu = s.pe; salvarPontosEu(); for (const id of Object.keys(ITid)) aplicarPontoEu(id); }
   montarHist(); tudo(); desenharMeus();
 }
 function restaurar(cod) {
@@ -2066,6 +2097,44 @@ function cartasUI() {
 document.addEventListener('click', e => {
   const cs = e.target.closest('[data-cset]');
   if (cs) { cartaSet = cartaSet === cs.dataset.cset ? null : cs.dataset.cset; cartasUI(); if (cartaSet) { const b = document.querySelector(`[data-cset="${CSS.escape(cartaSet)}"]`); if (b) b.scrollIntoView({block: 'start'}); } }
+});
+/* ===== 29/11 noite: "Marcar onde esta missão começa" ===== */
+let marcandoM = null;
+function faixa(html, ok) {
+  let b = document.getElementById('bandMarca');
+  if (!html) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'bandMarca'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.className = ok ? 'ok' : ''; b.innerHTML = html;
+}
+function comecarMarcaM(id) {
+  const it = ITid[id]; if (!it) return;
+  marcandoM = id; fecharFolhas(); abrir('mapa'); iniciarMapa(); if (!mapa) return;
+  const p = it.pins[0]; if (p) mapa.setView(xy2ll(p.x, p.y), ehArea(p) ? 4 : 6);
+  document.getElementById('mapaLeaf').classList.add('marcando');
+  if (!mapa._marcaM) { mapa._marcaM = true; mapa.on('click', e => {
+    if (!marcandoM) return;
+    const q = ll2xy(e.latlng), id2 = marcandoM; marcandoM = null;
+    pontosEu[id2] = [q.x, q.y, Date.now()]; salvarPontosEu(); aplicarPontoEu(id2);
+    document.getElementById('mapaLeaf').classList.remove('marcando');
+    tudo(); desenharItens();
+    faixa(`⭐ Ponto salvo para "${esc(ITid[id2].nome)}"! <button type="button" data-ir="${id2}">Voltar à missão</button><button type="button" data-faixa-x="1">OK</button>`, true);
+  }); }
+  faixa(`👆 Toque no mapa onde "${esc(it.nome)}" começa <button type="button" data-faixa-x="1">Cancelar</button>`);
+}
+document.addEventListener('click', e => {
+  const mm = e.target.closest('[data-marca-m]');
+  if (mm) { comecarMarcaM(mm.dataset.marcaM); return; }
+  const tm = e.target.closest('[data-tira-m]');
+  if (tm) { delete pontosEu[tm.dataset.tiraM]; salvarPontosEu(); aplicarPontoEu(tm.dataset.tiraM); tudo(); if (mapa) desenharItens(); return; }
+  if (e.target.closest('[data-faixa-x]')) { marcandoM = null; faixa(''); const ml = document.getElementById('mapaLeaf'); if (ml) ml.classList.remove('marcando'); return; }
+  if (e.target.closest('#bandMarca [data-ir]')) faixa('');
+  const bp = e.target.closest('#bPontosEu');
+  if (bp) {
+    const ks = Object.keys(pontosEu);
+    if (!ks.length) { bp.textContent = 'Você ainda não marcou nenhum ponto de missão'; setTimeout(() => { bp.textContent = '📋 Copiar meus pontos de missão (para mandar ao Claude)'; }, 3000); return; }
+    const txt = 'Pontos de missão do Guia de Leonida (' + ks.length + '):\n' + JSON.stringify(Object.fromEntries(ks.map(k => [k, [pontosEu[k][0], pontosEu[k][1], ITid[k] ? ITid[k].nome : k]])));
+    copiar(txt, bp); return;
+  }
 });
 regioesUI();
 aplicarAcess();
