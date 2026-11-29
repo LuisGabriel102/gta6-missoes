@@ -1486,12 +1486,12 @@ async function buscarLugar(q) {
   const rotR = CAMADAS ? CAMADAS.lugares.map(l => [l[0], l[3], l[4]]) : [];
   const todos = [...LG.filter(l => !ehArea(l)).map(l => [l.rot, l.x, l.y]), ...meusR, ...rotR, ...opR, ...lugaresBusca];
   let res = todos.filter(l => semA(l[0]).includes(qq));
+  // 29/11: procura também pelo lugar da vida real (endereço na Flórida) da lista do gtadb
+  if (res.length < 8) for (const l of lugaresBusca) { if (res.length >= 8) break; if (l[4] && !res.includes(l) && semA(l[4]).includes(qq)) res.push(l); }
   if (res.length < 3 && window.Fuse) {
     if (!fuseL || fuseN !== todos.length) { fuseL = new Fuse(todos.map(l => ({t: semA(l[0]), l})), {keys: ['t'], threshold: .38, ignoreLocation: true}); fuseN = todos.length; }
     for (const r of fuseL.search(qq, {limit: 8})) if (!res.includes(r.item.l)) res.push(r.item.l);
   }
-  // 29/11: procura também pelo lugar da vida real (endereço na Flórida) da lista do gtadb
-  if (res.length < 8) for (const l of lugaresBusca) { if (res.length >= 8) break; if (l[4] && !res.includes(l) && semA(l[4]).includes(qq)) res.push(l); }
   res = res.slice(0, 8);
   box.innerHTML = res.length ? res.map(l => l.length >= 8
     ? `<button type="button" class="resL" data-ficha="${lugaresBusca.indexOf(l)}"><b>${esc(l[0])}</b>${l[3] || l[4] ? `<small>${esc([l[3], l[4] ? 'na vida real: ' + l[4] : ''].filter(Boolean).join(' · '))}</small>` : ''}</button>`
