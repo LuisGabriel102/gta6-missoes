@@ -33,6 +33,7 @@ h1{font:400 clamp(34px,7vw,58px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;
 .cap{background:rgba(26,11,46,.18);border-radius:10px;padding:8px 10px;cursor:pointer;border:2px solid transparent;color:#1a0b2e;font:600 13px/1.2 Inter,sans-serif;text-align:left}
 .cap[aria-pressed=true]{border-color:#1a0b2e;background:rgba(26,11,46,.3)}
 .cap b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif}
+.capC{display:none}
 .meter{display:block;height:6px;border-radius:3px;background:rgba(26,11,46,.25);margin-top:6px;overflow:hidden}
 .meter i{display:block;height:100%;background:#1a0b2e;border-radius:3px}
 .tabs{position:sticky;top:0;z-index:6;background:#1a0b2e;border-bottom:1px solid var(--line)}
@@ -249,6 +250,106 @@ body:not([data-aba=inicio]) #rtTemp{display:none}
 #buscaRes button.resL small{color:var(--soft);font-size:13px;line-height:1.3}
 .ficha .links a,.ficha .links button{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
 .ficha [data-favk][aria-pressed=true]{border-color:var(--orange);color:var(--orange)}
+/* ===== 29/11 noite: 16 melhorias visuais (cor fixa por tipo, ícones, mapa de calor, temas...) ===== */
+:root{--c-mis:#ffd23f;--c-arma:#ff8a3d;--c-carro:#2fe0c2;--c-col:#b07cff;--c-tro:#7fd1ff;--c-cem:#9be27a;--c-jason:#4d7dff;--c-lucia:#ff4f9a}
+/* 3 e 4: cor e ícone por tipo, iguais na lista, no mapa e nos botões */
+#lista .m,#iniGate .m,#gateBox .m{--tc:var(--c-mis);--ti:url(vendor/emoji/1f4dc.svg)}
+#lst-armas .m,#lst-armas2 .m{--tc:var(--c-arma);--ti:url(vendor/emoji/1f52b.svg)}
+#lst-carros .m,#lst-carros2 .m,#lst-ganhos .m{--tc:var(--c-carro);--ti:url(vendor/emoji/1f697.svg)}
+#lst-colec .m,#lst-seg .m{--tc:var(--c-col);--ti:url(vendor/emoji/1f48e.svg)}
+#lst-seg .m{--ti:url(vendor/emoji/1f441.svg)}
+#lst-trofeus .m{--tc:var(--c-tro);--ti:url(vendor/emoji/1f3c6.svg)}
+#lst-100 .m{--tc:var(--c-cem);--ti:url(vendor/emoji/2705.svg)}
+.m[style*="--ti"],#lista .m,#lst-armas .m,#lst-armas2 .m,#lst-carros .m,#lst-carros2 .m,#lst-ganhos .m,#lst-colec .m,#lst-seg .m,#lst-trofeus .m,#lst-100 .m,#gateBox .m{border-left:6px solid var(--tc)}
+#lista .nm,#lst-armas .nm,#lst-armas2 .nm,#lst-carros .nm,#lst-carros2 .nm,#lst-ganhos .nm,#lst-seg .nm,#lst-trofeus .nm,#lst-100 .nm,#gateBox .nm{padding-left:34px;position:relative}
+#lista .nm::before,#lst-armas .nm::before,#lst-armas2 .nm::before,#lst-carros .nm::before,#lst-carros2 .nm::before,#lst-ganhos .nm::before,#lst-seg .nm::before,#lst-trofeus .nm::before,#lst-100 .nm::before,#gateBox .nm::before{content:'';position:absolute;left:0;top:0;width:26px;height:26px;background:var(--ti) center/contain no-repeat}
+#lst-colec .nm .emo{width:26px;height:26px;vertical-align:-6px;margin-right:6px}
+.lh{border-left:6px solid var(--tc,transparent)}
+#lista .lh{--tc:var(--c-mis)}#lst-armas .lh,#lst-armas2 .lh{--tc:var(--c-arma)}#lst-carros .lh,#lst-carros2 .lh{--tc:var(--c-carro)}#lst-seg .lh,#lst-colec .lh{--tc:var(--c-col)}#lst-trofeus .lh{--tc:var(--c-tro)}#lst-100 .lh{--tc:var(--c-cem)}
+/* 5: feito bem diferente de falta */
+.m.feito{opacity:.5;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(47,224,194,.06) 10px 20px);border-left-color:var(--teal)!important}
+.m.feito .ck{width:40px;height:40px;font-size:24px;background:var(--teal);border-color:var(--teal);color:#062a24}
+.m.feito .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.ck{font-size:20px}
+/* 23: Jason azul, Lucia rosa, em tudo */
+.tg.j{background:var(--c-jason);color:#fff}.tg.l{background:var(--c-lucia);color:#fff}.tg.jl{background:linear-gradient(90deg,var(--c-jason),var(--c-lucia));color:#fff}
+#segProt button[data-p=J]{border-color:var(--c-jason)}#segProt button[data-p=L]{border-color:var(--c-lucia)}
+#segProt button[data-p=J][aria-pressed=true]{background:var(--c-jason);border-color:var(--c-jason)}
+#segProt button[data-p=L][aria-pressed=true]{background:var(--c-lucia);border-color:var(--c-lucia)}
+#segProt button[data-p=JL][aria-pressed=true]{background:linear-gradient(90deg,var(--c-jason),var(--c-lucia));border-color:transparent}
+/* 1: mapa de calor do progresso */
+.calor{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px;margin-top:8px}
+.calor button{aspect-ratio:1;border-radius:5px;border:2px solid transparent;background:#3a3150;cursor:pointer;padding:0;min-height:26px}
+.calor button.f{background:var(--teal)}
+.calor button.p{border-color:var(--orange)}
+.calor button.u{background:#ff6a3d}
+.calor button.s{background:#2a2438;opacity:.6}
+.calorCap{font:600 13px Inter,sans-serif;color:var(--soft);margin:10px 0 0}
+.legC{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:8px}
+.legC i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:2px solid transparent}
+/* 8: Início em cartões */
+.iniT{display:flex;align-items:center;gap:10px;font:400 24px/1.1 Anton,Impact,sans-serif;color:var(--orange);letter-spacing:.02em;margin:22px 0 8px}
+.iniT .emo{width:28px;height:28px}
+.iniT details{margin-left:auto;font:500 14px Inter,sans-serif;color:var(--soft)}
+.iniT summary{list-style:none;cursor:pointer;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);font-weight:700}
+.iniT summary::-webkit-details-marker{display:none}
+.iniT details[open]{flex-basis:100%;order:3}
+.iniT details p{margin:6px 0 0}
+.inib button{border-left:6px solid var(--tc,var(--line));display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}
+.inib button .emo{width:34px;height:34px;grid-row:span 3}
+.inib button b{grid-column:2}
+.inib .meter{grid-column:1/3}
+.inib .meter i{background:var(--tc,var(--teal))}
+/* 2: barra dos capítulos sempre no topo (celular) */
+@media(max-width:760px){
+  header{position:sticky;top:0;z-index:1050;padding-bottom:6px}
+  header .sky{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+  header .cap{padding:3px 5px;font-size:11px;border-width:1px}
+  header .cap b{font-size:15px;display:block}
+  header .capN{display:none}
+  header .capC{display:block;font:600 10px Inter,sans-serif;opacity:.8}
+  header .cap .meter{height:5px;margin-top:3px}
+  body.modoMapa header{display:none}
+  .tabs{display:none}
+}
+/* 22: selo laranja na aba Missões */
+.selo{position:absolute;top:4px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:10px;background:#ff6a3d;color:#1a0b2e;font:700 12px/20px Inter,sans-serif;padding:0 5px;text-align:center}
+#baixo button{position:relative}
+/* 10: painel do mapa em abas */
+.ctlAbas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 10px;overflow-x:auto}
+.ctlAbas button{flex:1 1 0;min-width:0;min-height:48px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:600 14px Inter,sans-serif;cursor:pointer;padding:0 2px;white-space:nowrap}
+.ctlAbas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.ctlPane[hidden]{display:none!important}
+/* 16: legenda fixa e clicável do mapa */
+#mapaLeg{position:absolute;left:8px;bottom:26px;z-index:600;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 70px)}
+#mapaLeg button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:999px;border:2px solid var(--tc);background:rgba(20,10,36,.92);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+#mapaLeg button .emo{width:20px;height:20px}
+#mapaLeg button[aria-pressed=false]{opacity:.45;border-style:dashed;text-decoration:line-through}
+/* 17: ícone do tipo dentro da bolinha do mapa */
+.bola span{position:relative}
+.bola span .emo{width:60%;height:60%}
+.bola span em{position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;border-radius:9px;background:#120a26;color:#fff;font:700 11px/18px Inter,sans-serif;font-style:normal;padding:0 4px}
+/* 18: foto grande na ficha */
+.ficha img.fotoG,.pop img{width:100%;border-radius:10px;margin:6px 0 8px;display:block}
+/* 11: "Voltar" sempre no mesmo lugar (em cima, à esquerda) em toda janela */
+.folha .fx,#mapaCtl .fx{float:none!important;position:sticky;top:0;display:inline-flex!important;align-items:center;gap:6px;min-height:44px;margin:0 0 8px;font:600 15px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);padding:0 16px;cursor:pointer;z-index:3}
+/* 7: seções escondidas pelo usuário */
+html.oc-colec [data-sec~=colec],html.oc-segredos [data-sec~=segredos],html.oc-trofeus [data-sec~=trofeus],html.oc-armas [data-sec~=armas],html.oc-carros [data-sec~=carros],html.oc-rapidos [data-sec~=rapidos],html.oc-videos [data-sec~=videos]{display:none!important}
+.acess .seg button[data-acess=sec][aria-pressed=false]{opacity:.55;text-decoration:line-through}
+/* 24: temas */
+html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
+html.tema-calmo header{background:#211d2a;color:var(--ink)}
+html.tema-calmo header .cap{color:var(--ink);background:rgba(255,255,255,.04)}
+html.tema-calmo header .meter{background:rgba(255,255,255,.12)}html.tema-calmo header .meter i{background:var(--teal)}
+html.tema-calmo #baixo,html.tema-calmo .tabs{background:#18151f}
+html.tema-claro{--bg:#f5f2f9;--card:#ffffff;--card2:#eee8f6;--ink:#1d1430;--soft:#554a68;--line:#d6cde6;--pink:#d0236b;--orange:#b86a00;--teal:#0e8f7a;--c-mis:#c99a00;--c-arma:#d4621c;--c-carro:#0e9c86;--c-col:#7b46d6;--c-tro:#2a8fc9;color-scheme:light}
+html.tema-claro #baixo,html.tema-claro .tabs{background:#ffffff}
+html.tema-claro #baixo button{color:#554a68}
+html.tema-claro .folha,html.tema-claro #mapaLeg button{background:#ffffff}
+html.tema-claro .calor button{background:#ddd5ea}html.tema-claro .calor button.s{background:#eee8f6}
+html.tema-claro .m.feito .ck{color:#fff}
+html.tema-claro .chip.urgente{background:#ffe2c4;color:#6a3300}
+html.tema-claro .leaflet-popup-content-wrapper,html.tema-claro .leaflet-popup-tip{background:#fff}
 #maisSheet button.tab2{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 4px;color:var(--ink);font:600 16px Inter,sans-serif;background:none;cursor:pointer;text-align:left}
 .acess h3{font:600 15px Inter,sans-serif;color:var(--soft);margin:16px 0 8px}
 .acess .seg button{min-height:48px;font-size:16px;padding:0 16px}
@@ -369,25 +470,26 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   <button class="tab" role="tab" data-t="inicio" aria-selected="false">Início</button>
   <button class="tab" role="tab" data-t="missoes" aria-selected="true">Missões</button>
   <button class="tab" role="tab" data-t="mapa" aria-selected="false">Mapa</button>
-  <button class="tab" role="tab" data-t="colec" aria-selected="false">Colecionáveis</button>
-  <button class="tab" role="tab" data-t="trofeus" aria-selected="false">Troféus <span id="nTro"></span></button>
-  <button class="tab" role="tab" data-t="armas" aria-selected="false">Armas únicas</button>
-  <button class="tab" role="tab" data-t="carros" aria-selected="false">Carros raros</button>
-  <button class="tab" role="tab" data-t="rapidos" aria-selected="false">10 mais rápidos</button>
-  <button class="tab" role="tab" data-t="videos" aria-selected="false">Vídeos e dicas</button>
+  <button class="tab" role="tab" data-t="colec" data-sec="colec" aria-selected="false">Colecionáveis</button>
+  <button class="tab" role="tab" data-t="trofeus" data-sec="trofeus" aria-selected="false">Troféus <span id="nTro"></span></button>
+  <button class="tab" role="tab" data-t="armas" data-sec="armas" aria-selected="false">Armas únicas</button>
+  <button class="tab" role="tab" data-t="carros" data-sec="carros" aria-selected="false">Carros raros</button>
+  <button class="tab" role="tab" data-t="rapidos" data-sec="rapidos" aria-selected="false">10 mais rápidos</button>
+  <button class="tab" role="tab" data-t="videos" data-sec="videos" aria-selected="false">Vídeos e dicas</button>
+  <button class="tab" role="tab" data-t="sobre" aria-selected="false">Backup e créditos</button>
 </div></nav>
 
 <section id="p-inicio" hidden><main class="band"><div class="wrap">
-  <h2 class="chtitle">ONDE VOCÊ ESTÁ</h2>
+  <div class="iniT"><img class="emo" src="vendor/emoji/1f5fa.svg" alt=""><h2 style="font:inherit;margin:0">ONDE VOCÊ ESTÁ</h2><details><summary aria-label="O que é isto?">?</summary><p>A missão da história em que você está. Com ela, o guia avisa o que vai sumir e o que é urgente.</p></details></div>
   <div class="cartao" id="iniHist"></div>
   <div id="iniGate"></div>
-  <h2 class="chtitle">FAÇA LOGO</h2>
+  <div class="iniT"><img class="emo" src="vendor/emoji/26a0.svg" alt="" onerror="this.remove()"><h2 style="font:inherit;margin:0">FAÇA LOGO</h2><details><summary aria-label="O que é isto?">?</summary><p>Missões que vão sumir em poucas missões da história. Toque numa para ir até ela.</p></details></div>
   <div class="chips" id="iniUrg"></div>
-  <h2 class="chtitle">SEU PROGRESSO</h2>
+  <div class="iniT"><img class="emo" src="vendor/emoji/2b50.svg" alt=""><h2 style="font:inherit;margin:0">SEU PROGRESSO</h2><details><summary aria-label="O que é isto?">?</summary><p>Quanto você já fez de cada coisa. Cada cor é um tipo e é a mesma cor na lista e no mapa. Toque num cartão para abrir a lista.</p></details></div>
   <div class="inib" id="iniProg"></div>
-  <h2 class="chtitle">CAPÍTULOS</h2>
-  <div class="sky" id="iniSky" style="margin-top:8px"></div>
-  <p class="small" style="margin-top:16px">Dica: no celular, toque em "Compartilhar" (iPhone) ou no menu ⋮ (Android) e escolha "Adicionar à tela inicial". O guia vira um app e abre até sem internet.</p>
+  <div class="iniT" data-sec="missoes"><img class="emo" src="vendor/emoji/1f4dc.svg" alt=""><h2 style="font:inherit;margin:0">MISSÕES DE RELANCE</h2><details><summary aria-label="O que é isto?">?</summary><p>Um quadrado por missão secundária, por capítulo. Toque num quadrado para ir até a missão.</p></details></div>
+  <div id="iniCalor"></div>
+  <details class="cartao" style="margin-top:22px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">📲 Usar como app no celular</summary><p class="small">No celular, toque em "Compartilhar" (iPhone) ou no menu ⋮ (Android) e escolha "Adicionar à tela inicial". O guia vira um app e abre até sem internet.</p></details>
 </div></main></section>
 
 <section id="p-missoes">
@@ -413,7 +515,14 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 
 <section id="p-mapa" hidden><main class="band"><div class="wrap">
   <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. Toque num número para ver e marcar o que tem ali. Círculo tracejado = só se sabe a região; o resto fica no ponto ou no bairro citado pelos guias.</p>
-  <div id="mapaCtl"><button type="button" class="fx" id="ctlFechar">Fechar</button>
+  <div id="mapaCtl"><button type="button" class="fx" id="ctlFechar">← Voltar ao mapa</button>
+  <div class="ctlAbas" role="tablist" aria-label="Painel do mapa">
+    <button type="button" role="tab" data-pane="buscar" aria-selected="true">🔍 Buscar</button>
+    <button type="button" role="tab" data-pane="regioes" aria-selected="false">🧭 Regiões</button>
+    <button type="button" role="tab" data-pane="camadas" aria-selected="false">🗂 Camadas</button>
+    <button type="button" role="tab" data-pane="meus" aria-selected="false">★ Meus</button>
+  </div>
+  <div class="ctlPane" data-pane="camadas" hidden>
   <div class="row1">
     <div class="seg" id="segTipo" role="group" aria-label="Mostrar">
       <button type="button" data-k="" aria-pressed="true">Tudo</button>
@@ -422,20 +531,30 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
       <button type="button" data-k="c" aria-pressed="false">Carros</button>
       <button type="button" data-k="x" aria-pressed="false">Nenhuma</button>
     </div>
+  </div>
+  <details class="camadas" id="camadasBox" open><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). Aproxime o mapa para ver os ícones.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
+  <div class="leg"><span><i style="background:var(--c-mis)"></i>Missões</span><span><i style="background:var(--c-arma)"></i>Armas</span><span><i style="background:var(--c-carro)"></i>Carros</span><span><i style="background:var(--c-col)"></i>Colecionáveis e segredos</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
+  </div>
+  <div class="ctlPane" data-pane="buscar">
+  <div class="row1" style="margin-top:8px"><label for="buscaLugar" class="sr">Buscar lugar</label><input type="search" id="buscaLugar" placeholder="Buscar lugar (no jogo ou na vida real: Starlet Motel, Ritz-Carlton…)"></div>
+  <div id="buscaRes" aria-live="polite"></div>
+  </div>
+  <div class="ctlPane" data-pane="regioes" hidden>
+  <h3 class="regT" id="regT">Ir para a região</h3>
+  <div class="chips" id="regBox" role="group" aria-labelledby="regT"></div>
+  </div>
+  <div class="ctlPane" data-pane="meus" hidden>
+  <div id="favBox"></div>
+  <h3 class="regT">Ferramentas</h3><div class="row1">
     <button type="button" class="tog" id="bMarcar" aria-pressed="false">＋ Marcar meu ponto</button>
     <button type="button" class="tog" id="bAcesa" aria-pressed="false">☀ Tela sempre acesa</button>
     <button type="button" class="tog" id="bLink">🔗 Copiar link deste ponto</button>
     <span class="small" id="nMeus" style="color:var(--soft)"></span>
   </div>
-  <div class="row1" style="margin-top:8px"><label for="buscaLugar" class="sr">Buscar lugar</label><input type="search" id="buscaLugar" placeholder="Buscar lugar (no jogo ou na vida real: Starlet Motel, Ritz-Carlton…)"></div>
-  <div id="buscaRes" aria-live="polite"></div>
-  <h3 class="regT" id="regT">Ir para a região</h3>
-  <div class="chips" id="regBox" role="group" aria-labelledby="regT"></div>
-  <div id="favBox"></div>
-  <details class="camadas" id="camadasBox"><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). Aproxime o mapa para ver os ícones.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
-  <div class="leg"><span><i style="background:#ff3d8b"></i>Missões</span><span><i style="background:#ffb84d"></i>Armas</span><span><i style="background:#2fe0c2"></i>Carros</span><span>● pontinhos = colecionáveis e atividades (cor da categoria)</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
+  </div>
   </div>
   <div id="mapaWrap"><div id="mapaLeaf"></div>
+    <div id="mapaLeg" role="group" aria-label="Mostrar no mapa (toque para ligar ou desligar)"></div>
     <div id="mapaFab">
       <button type="button" id="fabBusca" aria-label="Buscar lugar"><i class="gi" style="--i:url(vendor/gi/magnifying-glass.svg)"></i></button>
       <button type="button" id="fabCam" aria-label="Camadas e filtros"><i class="gi" style="--i:url(vendor/gi/stack.svg)"></i></button>
@@ -448,9 +567,9 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 <section id="p-colec" hidden><main class="band"><div class="wrap">
   <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. As descrições estão em inglês, como no original.</p>
   <div id="lst-colec"></div>
-  <h2 class="chtitle">SEGREDOS E EASTER EGGS</h2>
+  <div data-sec="segredos"><h2 class="chtitle">SEGREDOS E EASTER EGGS</h2>
   <p class="intro">Do <a href="https://github.com/obileonardo/thevicefiles" style="color:var(--orange)">The Vice Files</a> (CC BY-NC 4.0). Os que contam a história ficam borrados: toque para ver. A posição é a da região citada; textos traduzidos por máquina.</p>
-  <div class="line" id="lst-seg"></div>
+  <div class="line" id="lst-seg"></div></div>
 </div></main></section>
 
 <section id="p-trofeus" hidden><main class="band"><div class="wrap">
@@ -494,21 +613,24 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   <div id="lst-dicas"></div>
 </div></main></section>
 
+<section id="p-sobre" hidden><main class="band"><div class="wrap" id="sobreBox"></div></main></section>
+
 <nav id="baixo" aria-label="Navegação">
   <button type="button" data-t="inicio"><i class="gi" style="--i:url(vendor/gi/house.svg)"></i>Início</button>
   <button type="button" data-t="missoes"><i class="gi" style="--i:url(vendor/gi/scroll-unfurled.svg)"></i>Missões</button>
   <button type="button" data-t="mapa"><i class="gi" style="--i:url(vendor/gi/treasure-map.svg)"></i>Mapa</button>
-  <button type="button" data-t="colec"><i class="gi" style="--i:url(vendor/gi/gems.svg)"></i>Coleção</button>
+  <button type="button" data-t="colec" data-sec="colec"><i class="gi" style="--i:url(vendor/gi/gems.svg)"></i>Coleção</button>
   <button type="button" data-t="mais"><i class="gi" style="--i:url(vendor/gi/hamburger-menu.svg)"></i>Mais</button>
 </nav>
-<div class="folha" id="folha" hidden><div class="alca"></div><button type="button" class="fx" id="folhaX">Fechar</button><div id="folhaC"></div></div>
-<div class="folha" id="maisSheet" hidden><div class="alca"></div><button type="button" class="fx" data-fechar="maisSheet">Fechar</button>
-  <button type="button" class="tab" data-t="trofeus"><i class="gi" style="--i:url(vendor/gi/trophy.svg)"></i>Troféus e 100%</button>
-  <button type="button" class="tab" data-t="armas"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Armas únicas</button>
-  <button type="button" class="tab" data-t="carros"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Carros raros</button>
-  <button type="button" class="tab" data-t="rapidos"><i class="gi" style="--i:url(vendor/gi/backward-time.svg)"></i>10 mais rápidos</button>
-  <button type="button" class="tab" data-t="videos"><i class="gi" style="--i:url(vendor/gi/checklist.svg)"></i>Vídeos e dicas</button>
+<div class="folha" id="folha" hidden><div class="alca"></div><button type="button" class="fx" id="folhaX">← Voltar</button><div id="folhaC"></div></div>
+<div class="folha" id="maisSheet" hidden><div class="alca"></div><button type="button" class="fx" data-fechar="maisSheet">← Voltar</button>
+  <button type="button" class="tab" data-t="trofeus" data-sec="trofeus"><i class="gi" style="--i:url(vendor/gi/trophy.svg)"></i>Troféus e 100%</button>
+  <button type="button" class="tab" data-t="armas" data-sec="armas"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Armas únicas</button>
+  <button type="button" class="tab" data-t="carros" data-sec="carros"><i class="gi" style="--i:url(vendor/gi/position-marker.svg)"></i>Carros raros</button>
+  <button type="button" class="tab" data-t="rapidos" data-sec="rapidos"><i class="gi" style="--i:url(vendor/gi/backward-time.svg)"></i>10 mais rápidos</button>
+  <button type="button" class="tab" data-t="videos" data-sec="videos"><i class="gi" style="--i:url(vendor/gi/checklist.svg)"></i>Vídeos e dicas</button>
   <button type="button" class="tab2" id="bAcess"><span aria-hidden="true" style="font-size:22px;width:24px;text-align:center">Aa</span>Texto maior, contraste e leitura</button>
+  <button type="button" class="tab" data-t="sobre"><i class="gi" style="--i:url(vendor/gi/checklist.svg)"></i>Backup do progresso e créditos</button>
 </div>
 
 <footer class="band"><div class="wrap">
@@ -986,7 +1108,9 @@ function pinsDe(txt) {
   for (const l of ps) if (!fim.some(f => !ehArea(f) && !ehArea(l) && dist(f, l) < 150)) fim.push(l);
   return fim;
 }
-const COR = {m: '#ff3d8b', a: '#ffb84d', c: '#2fe0c2', k: '#b18cff'};
+const COR = {m: '#ffd23f', a: '#ff8a3d', c: '#2fe0c2', k: '#b07cff'};
+const ICO_T = {m: '📜', a: '🔫', c: '🚗'};
+const tiposOff = new Set();
 const TR = {0: [[0, 0], [2, 3]], 1: [[1, 1], [5, 6]], 2: [[2, 2], [10, 12]], 3: [[4, 4], [20, 25]], 4: [[8, 8], [41, 51]], 5: [[17, 17], [83, 103]], 6: [[34, 34], [167, 206]]};
 function mini(pins, cor, idLugar) {
   if (!pins.length) return '<p class="semmapa">📍 Sem ponto no mapa: veja o vídeo</p>';
@@ -1069,20 +1193,37 @@ let hAtual = ''; try { hAtual = localStorage.getItem(KH) || ''; } catch (e) {}
 const HIDX = Object.fromEntries(HIST.map((x, i) => [x[0], i]));
 function inicio() {
   const iA = hAtual in HIDX ? HIDX[hAtual] : -1;
-  document.getElementById('iniHist').innerHTML = iA < 0 ? '<p class="info">Você ainda não disse em que missão da história está. Escolha para o guia avisar o que vai sumir.</p><button type="button" class="tog" data-ir-hist="1">Escolher a missão</button>'
-    : `<p class="nm">${HIST[iA][1] ? esc(HIST[iA][1]) + ' · ' : ''}${esc(HIST[iA][0])}</p><p class="info">Capítulo ${HIST[iA][2]} · missão ${iA + 1} de ${HIST.length} da história</p><button type="button" class="tog" data-ir-hist="1">Mudar</button>`;
+  document.getElementById('iniHist').innerHTML = iA < 0 ? '<p class="info">Ainda não escolhida.</p><button type="button" class="tog" data-ir-hist="1">Escolher a missão</button>'
+    : `<p class="nm" style="font-size:18px">${HIST[iA][1] ? esc(HIST[iA][1]) + ' · ' : ''}${esc(HIST[iA][0])}</p><p class="info">Capítulo ${HIST[iA][2]} · missão ${iA + 1} de ${HIST.length}</p><button type="button" class="tog" data-ir-hist="1">Mudar</button>`;
   const g = GATES.map(x => [x, HIDX[x[0]]]).filter(([x, i]) => i != null && (iA < 0 || i >= iA)).sort((a, b) => a[1] - b[1])[0];
-  document.getElementById('iniGate').innerHTML = g ? `<div class="gate" style="margin-top:10px"><b style="color:var(--orange)">⛔ Próximo ponto sem volta: ${esc(g[0][0])}</b><p class="info">${iA < 0 ? '' : (g[1] - iA === 0 ? 'É a missão em que você está! ' : `Faltam ${g[1] - iA} missões da história. `)}${g[0][2].filter(it => feito.has('g:' + it[0])).length} de ${g[0][2].length} coisas feitas antes dele.</p><button type="button" class="tog" data-ir-gate="1">Ver a checklist</button></div>` : '';
+  document.getElementById('iniGate').innerHTML = g ? `<div class="gate" style="margin-top:10px"><b style="color:var(--orange)">⛔ Próximo ponto sem volta: ${esc(g[0][0])}</b><p class="info">${iA < 0 ? '' : (g[1] - iA === 0 ? 'É a missão em que você está! ' : `Faltam ${g[1] - iA} missões. `)}${g[0][2].filter(it => feito.has('g:' + it[0])).length} de ${g[0][2].length} feitas.</p><button type="button" class="tog" data-ir-gate="1">Ver a checklist</button></div>` : '';
   const urg = [...document.querySelectorAll('#perdiveis .chip.urgente:not(.ok)')].map(c => c.outerHTML).join('');
-  document.getElementById('iniUrg').innerHTML = urg || `<p class="info">${iA < 0 ? 'Escolha a missão em que você está para ver o que é urgente.' : 'Nada urgente agora. 🎉'}</p>`;
+  document.getElementById('iniUrg').innerHTML = urg || `<p class="info">${iA < 0 ? 'Escolha a missão da história acima para ver.' : 'Nada urgente agora. 🎉'}</p>`;
   const nK = OP ? OP.filter(p => (OPkind[p.kind] || {}).grupo === 'Colecionáveis') : null;
-  const card = (t, f, n, aba) => `<button type="button" data-aba="${aba}"><b>${n ? Math.round(100 * f / n) : 0}%</b>${t}<br><span class="small">${f} de ${n}</span><span class="meter"><i style="width:${n ? Math.round(100 * f / n) : 0}%"></i></span></button>`;
-  document.getElementById('iniProg').innerHTML = card('Missões secundárias', M.filter(m => feito.has(m.id)).length, M.length, 'missoes')
-    + (nK ? card('Colecionáveis', nK.filter(p => feito.has(p.id)).length, nK.length, 'colec') : '')
-    + card('Troféus', TROFEUS.filter(t => feito.has('t' + t[0])).length, TROFEUS.length, 'trofeus')
-    + card('Requisitos dos 100%', REQ100.filter(r => feito.has('r:' + r[0])).length, REQ100.length, 'trofeus')
-    + card('Segredos', SG.filter(s => feito.has(s.id)).length, SG.length, 'colec');
-  document.getElementById('iniSky').innerHTML = document.getElementById('sky').innerHTML;
+  const card = (ico, cor, t, f, n, aba, sec) => { const pc = n ? Math.round(100 * f / n) : 0;
+    return `<button type="button" data-aba="${aba}" data-sec="${sec}" style="--tc:${cor}" aria-label="${t}: ${f} de ${n}, ${pc}%">${emo(ico)}<b>${pc}%</b><span>${t}<br><span class="small">${f} de ${n}</span></span><span class="meter"><i style="width:${pc}%"></i></span></button>`; };
+  document.getElementById('iniProg').innerHTML = card('📜', 'var(--c-mis)', 'Missões', M.filter(m => feito.has(m.id)).length, M.length, 'missoes', 'missoes')
+    + (nK ? card('💎', 'var(--c-col)', 'Colecionáveis', nK.filter(p => feito.has(p.id)).length, nK.length, 'colec', 'colec') : '')
+    + card('🔫', 'var(--c-arma)', 'Armas únicas', ARMAS.filter((a, i) => feito.has('a' + i)).length, ARMAS.length, 'armas', 'armas')
+    + card('🚗', 'var(--c-carro)', 'Carros raros', CARROS_TOP.filter((c, i) => feito.has('c' + i)).length, CARROS_TOP.length, 'carros', 'carros')
+    + card('🏆', 'var(--c-tro)', 'Troféus', TROFEUS.filter(t => feito.has('t' + t[0])).length, TROFEUS.length, 'trofeus', 'trofeus')
+    + card('✅', 'var(--c-cem)', '100%', REQ100.filter(r => feito.has('r:' + r[0])).length, REQ100.length, 'trofeus', 'trofeus')
+    + card('👁️', 'var(--c-col)', 'Segredos', SG.filter(s => feito.has(s.id)).length, SG.length, 'colec', 'segredos');
+  // 1: mapa de calor — um quadrado por missão, por capítulo
+  const urgIds = new Set([...document.querySelectorAll('#perdiveis .chip.urgente:not(.ok)')].map(c => c.dataset.ir));
+  const pasIds = new Set([...document.querySelectorAll('#perdiveis .chip.passou')].map(c => c.dataset.ir));
+  let h = '';
+  for (const [c, n] of CAPS) {
+    const ms = M.filter(m => m.cap === c); if (!ms.length) continue;
+    h += `<p class="calorCap">${n} · ${ms.filter(m => feito.has(m.id)).length}/${ms.length}</p><div class="calor">` + ms.map(m => {
+      const fe = feito.has(m.id), perde = m.av === 'perde' || m.av === 'prazo' || PRAZO2[m.pt] || LIMITE[m.pt];
+      const cls = fe ? 'f' : urgIds.has(m.id) ? 'u' : pasIds.has(m.id) ? 's' : '';
+      const est = fe ? 'feita' : urgIds.has(m.id) ? 'urgente' : pasIds.has(m.id) ? 'provavelmente já sumiu' : 'falta';
+      return `<button type="button" class="${cls}${perde && !fe ? ' p' : ''}" data-ir="${m.id}" title="${esc(m.pt)} (${est})" aria-label="${esc(m.pt)}: ${est}${perde ? ', pode sumir' : ''}"></button>`;
+    }).join('') + '</div>';
+  }
+  h += '<div class="legC"><span><i style="background:var(--teal)"></i>feita</span><span><i style="background:#3a3150"></i>falta</span><span><i style="background:#3a3150;border-color:var(--orange)"></i>pode sumir</span><span><i style="background:#ff6a3d"></i>fazer logo</span><span><i style="background:#2a2438;opacity:.6"></i>já sumiu</span></div>';
+  document.getElementById('iniCalor').innerHTML = h;
 }
 function pontoSemVolta(iA) {
   const box = document.getElementById('gateBox');
@@ -1107,7 +1248,7 @@ function topo() {
   document.getElementById('nTotal').textContent = M.length;
   document.getElementById('sky').innerHTML = CAPS.map(([c, n]) => {
     const t = M.filter(m => m.cap === c), f = t.filter(m => feito.has(m.id)).length;
-    return `<button type="button" class="cap" data-c="${c}" aria-pressed="${fCap === c}"><b>${f}/${t.length}</b>${n}<span class="meter"><i style="width:${t.length ? Math.round(100 * f / t.length) : 0}%"></i></span></button>`;
+    return `<button type="button" class="cap" data-c="${c}" aria-pressed="${fCap === c}" aria-label="${n}: ${f} de ${t.length} feitas"><span class="capC">${c ? 'Cap. ' + c : 'Livre'}</span><b>${f}/${t.length}</b><span class="capN">${n}</span><span class="meter"><i style="width:${t.length ? Math.round(100 * f / t.length) : 0}%"></i></span></button>`;
   }).join('');
   const iA = hAtual in HIDX ? HIDX[hAtual] : -1;
   let nUrg = 0, nPas = 0;
@@ -1125,6 +1266,13 @@ function topo() {
   pontoSemVolta(iA);
   document.getElementById('histInfo').textContent = iA < 0 ? 'Escolha para o guia avisar o que vai sumir.' :
     `Capítulo ${HIST[iA][2]} · missão ${iA + 1} de ${HIST.length} da história` + (nUrg ? ` · ⚠ ${nUrg} para fazer logo` : '') + (nPas ? ` · ${nPas} provavelmente já sumiram` : '');
+  // 22: selo laranja na aba Missões quando há coisa para fazer logo
+  document.querySelectorAll('#baixo [data-t="missoes"], .tabs [data-t="missoes"]').forEach(b => {
+    let s = b.querySelector('.selo');
+    if (!nUrg) { if (s) s.remove(); b.removeAttribute('aria-description'); return; }
+    if (!s) { s = document.createElement('span'); s.className = 'selo'; s.setAttribute('aria-hidden', 'true'); b.appendChild(s); }
+    s.textContent = nUrg; b.setAttribute('aria-description', nUrg + ' missões para fazer logo');
+  });
 }
 const sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function lista() {
@@ -1217,7 +1365,7 @@ function listaCat(k) {
   let h = `<div class="line" style="margin-top:12px"><div class="lh"><b>${emo(v.ico)} ${esc(v.nome)}</b><span><button type="button" class="tog mini" id="colFalta" aria-pressed="${colSoFalta}">Só o que falta</button></span></div>`, area = null;
   for (const p of its) {
     if (p.area !== area) { area = p.area; h += `<div class="lh" style="background:var(--bg)"><b style="font-size:14px;color:var(--orange)">${esc(area || 'Sem região')}</b></div>`; }
-    h += `<div class="m${feito.has(p.id) ? ' feito' : ''}" id="${p.id}">${ck(p.id, p.nome)}<div><div class="nm">${esc(p.nome)}${p.tipoN && p.tipoN !== p.nome ? `<span class="en">${esc(p.tipoN)}</span>` : ''}</div>${p.desc ? `<p class="info">${esc(p.desc)}</p>` : ''}
+    h += `<div class="m${feito.has(p.id) ? ' feito' : ''}" id="${p.id}">${ck(p.id, p.nome)}<div><div class="nm">${emo(v.ico)}${esc(p.nome)}${p.tipoN && p.tipoN !== p.nome ? `<span class="en">${esc(p.tipoN)}</span>` : ''}</div>${p.desc ? `<p class="info">${esc(p.desc)}</p>` : ''}
       <div class="links"><button type="button" data-ponto="${p.id}">📍 Ver no mapa</button><a class="yt" href="${yt(p.nome)}" target="_blank" rel="noopener">▶ YouTube</a></div></div></div>`;
   }
   return h + (its.length ? '' : '<p class="vazio">Tudo feito aqui!</p>') + '</div>';
@@ -1273,7 +1421,7 @@ const TIPO_N = {m: 'Missão', a: 'Arma única', c: 'Carro raro'};
 function todosItens() { return fTipo === 'x' ? [] : ITENS; }
 function grupos() {
   const g = new Map();
-  for (const it of todosItens()) { if (fTipo && it.tipo !== fTipo) continue;
+  for (const it of todosItens()) { if ((fTipo && it.tipo !== fTipo) || tiposOff.has(it.tipo)) continue;
     for (const p of it.pins) { if (!g.has(p.id)) g.set(p.id, {l: p, its: []}); const gg = g.get(p.id); if (!gg.its.includes(it)) gg.its.push(it); } }
   return g;
 }
@@ -1375,7 +1523,8 @@ function desenharItens() {
     const ok = g.its.every(i => feito.has(i.id)), ll = xy2ll(g.l.x, g.l.y);
     if (ehArea(g.l)) L.circle(ll, {radius: g.l.r / 128, color: cor, weight: 2, dashArray: '6 6', fillOpacity: .08, interactive: false}).addTo(camItens);
     const tam = 26 + Math.min(14, Math.sqrt(n) * 3);
-    const mk = L.marker(ll, {icon: L.divIcon({className: 'bola', iconSize: [tam, tam], html: `<span style="background:${cor};opacity:${ok ? .55 : 1}">${ok ? '✓' : n}</span>`}), title: g.l.rot, riseOnHover: true});
+    const ico = tipos.size === 1 ? emo(ICO_T[g.its[0].tipo]) : '';
+    const mk = L.marker(ll, {icon: L.divIcon({className: 'bola', iconSize: [tam, tam], html: `<span style="background:${cor};opacity:${ok ? .55 : 1}">${ok ? '✓' : (ico || n)}${!ok && ico && n > 1 ? `<em>${n}</em>` : ''}</span>`}), title: g.l.rot, riseOnHover: true});
     mk.bindPopup(() => popupLugar(id), {maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [10, 60]});
     mk.on('popupopen', () => { lugarSel = id; }); mk.on('popupclose', () => { if (lugarSel === id) lugarSel = null; });
     mk._lugar = id; mk.addTo(camItens);
@@ -1605,9 +1754,9 @@ function abrir(t) {
   if (t === 'mais') { abrirMais(); return; }
   fecharFolhas();
   document.body.dataset.aba = t;
-  for (const s of ['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos']) document.getElementById('p-' + s).hidden = s !== t;
+  for (const s of ['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre']) document.getElementById('p-' + s).hidden = s !== t;
   document.body.classList.toggle('modoMapa', t === 'mapa'); document.body.classList.remove('ctlAberto');
-  const grupoMais = ['trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(t);
+  const grupoMais = ['trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre'].includes(t);
   document.querySelectorAll('#baixo button').forEach(b => b.setAttribute('aria-current', b.dataset.t === t || (grupoMais && b.dataset.t === 'mais')));
   if (t !== 'mapa') window.scrollTo(0, 0);
   if (location.hash !== '#' + t && !(t === 'mapa' && location.hash.startsWith('#mapa/'))) history.replaceState(null, '', '#' + t);
@@ -1685,11 +1834,15 @@ document.getElementById('arqBackup').onchange = async ev => {
 const abertosM = new Set();
 const RAIZ = document.documentElement;
 const ACESS_K = 'gta6-acess-v1';
-let acess = {tx: 0, contraste: false, abertos: false};
+let acess = {tx: 0, contraste: false, abertos: false, tema: 'padrao', ocultas: []};
+const SECOES = [['colec', '💎 Coleção'], ['segredos', '👁️ Segredos'], ['trofeus', '🏆 Troféus e 100%'], ['armas', '🔫 Armas únicas'], ['carros', '🚗 Carros raros'], ['rapidos', '🏁 10 mais rápidos'], ['videos', '▶ Vídeos e dicas']];
 try { Object.assign(acess, JSON.parse(localStorage.getItem(ACESS_K) || '{}')); } catch (e) {}
 function aplicarAcess() {
   RAIZ.classList.toggle('tx1', acess.tx === 1); RAIZ.classList.toggle('tx2', acess.tx === 2);
   RAIZ.classList.toggle('contraste', !!acess.contraste); RAIZ.classList.toggle('abertos', !!acess.abertos);
+  RAIZ.classList.toggle('tema-calmo', acess.tema === 'calmo'); RAIZ.classList.toggle('tema-claro', acess.tema === 'claro');
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = acess.tema === 'claro' ? '#ffffff' : acess.tema === 'calmo' ? '#18151f' : '#1a0b2e';
+  for (const [k] of SECOES) RAIZ.classList.toggle('oc-' + k, (acess.ocultas || []).includes(k));
   try { localStorage.setItem(ACESS_K, JSON.stringify(acess)); } catch (e) {}
   marcarDet();
 }
@@ -1698,6 +1851,8 @@ function acessHTML() {
   return `<div class="acess"><h2 style="font:400 24px Anton,Impact,sans-serif;color:var(--orange);margin:4px 0 0">Texto e leitura</h2>
     <h3 id="aTx">Tamanho do texto</h3><div class="seg" role="group" aria-labelledby="aTx">${b('tx', 0, 'Normal', acess.tx === 0)}${b('tx', 1, 'Grande', acess.tx === 1)}${b('tx', 2, 'Bem grande', acess.tx === 2)}</div>
     <h3 id="aCo">Cores</h3><div class="seg" role="group" aria-labelledby="aCo">${b('contraste', 0, 'Normais', !acess.contraste)}${b('contraste', 1, 'Alto contraste', !!acess.contraste)}</div>
+    <h3 id="aTe">Tema de cores</h3><div class="seg" role="group" aria-labelledby="aTe">${b('tema', 'padrao', 'Pôr do sol (padrão)', acess.tema === 'padrao')}${b('tema', 'calmo', 'Escuro calmo', acess.tema === 'calmo')}${b('tema', 'claro', 'Claro (de dia)', acess.tema === 'claro')}</div>
+    <h3 id="aSe">Seções que aparecem (toque para esconder ou mostrar)</h3><div class="seg" role="group" aria-labelledby="aSe">${SECOES.map(([k, n]) => b('sec', k, n, !(acess.ocultas || []).includes(k))).join('')}</div>
     <h3 id="aDe">Listas</h3><div class="seg" role="group" aria-labelledby="aDe">${b('abertos', 0, 'Compactas (toque no nome)', !acess.abertos)}${b('abertos', 1, 'Tudo aberto', !!acess.abertos)}</div>
     <p>Fica salvo neste aparelho. No celular, cada item mostra só o nome e as etiquetas; toque no nome (ou na setinha) para ver onde fica, o prêmio e os links. O mapa não muda de tamanho.</p></div>`;
 }
@@ -1736,7 +1891,10 @@ document.addEventListener('click', e => {
   if (nm && !e.target.closest('a,button')) alternarLinha(nm);
   if (e.target.closest('#bAcess')) { document.getElementById('maisSheet').hidden = true; folhaFn = acessHTML; abrirFolha(); return; }
   const ac = e.target.closest('[data-acess]');
-  if (ac) { const g = ac.dataset.acess, v = +ac.dataset.av; acess[g] = g === 'tx' ? v : !!v; aplicarAcess(); atualizarFolha(); const de = document.querySelector(`[data-acess="${g}"][data-av="${v}"]`); if (de) de.focus(); return; }
+  if (ac) { const g = ac.dataset.acess, v0 = ac.dataset.av, v = +v0;
+    if (g === 'tema') acess.tema = v0;
+    else if (g === 'sec') { const o = new Set(acess.ocultas || []); if (o.has(v0)) o.delete(v0); else o.add(v0); acess.ocultas = [...o]; }
+    else acess[g] = g === 'tx' ? v : !!v; aplicarAcess(); atualizarFolha(); const de = document.querySelector(`[data-acess="${g}"][data-av="${v0}"]`); if (de) de.focus(); return; }
   if (e.target.closest('#pular')) {
     e.preventDefault();
     const sec = [...document.querySelectorAll('body > section[id^="p-"]')].find(s => !s.hidden);
@@ -1769,7 +1927,7 @@ async function lugaresCarregados() {
 function fichaHTML(l) {
   const k = chaveXY(l[1], l[2]), fav = !!favs[k], link = location.origin + location.pathname + `#mapa/7/${l[1]}/${l[2]}`;
   const fl = l[7] || '';
-  return `<div class="pop ficha"><b style="font-size:20px">${esc(l[0])}</b>
+  return `<div class="pop ficha"><b style="font-size:20px">${esc(l[0])}</b>${l[8] ? `<img class="fotoG" src="fotos_lugares/${l[8]}.webp" alt="Foto de ${esc(l[0])} no jogo" loading="lazy"><small>Foto do jogo: gtadb.org (CC BY 4.0)</small>` : ''}
     ${l[3] ? `<p class="pdesc">${esc(l[3])}</p>` : ''}
     <p class="small" style="margin:4px 0">${fl.includes('e') ? 'Dá para entrar · ' : ''}${fl.includes('u') ? 'Nome ou posição ainda sem confirmação · ' : ''}Posição aproximada (mapa da comunidade) · coordenadas ${l[1]}, ${l[2]}</p>
     ${l[4] ? `<p class="info" style="margin-top:10px"><b>Na vida real:</b> ${esc(l[4])}</p>` + (l[5] != null ? `<div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${l[5]},${l[6]}" target="_blank" rel="noopener">🌎 Ver na vida real (Google Maps)</a></div>` : '') : ''}
@@ -1800,13 +1958,45 @@ let notaT = null;
 document.addEventListener('input', e => {
   if (e.target.matches && e.target.matches('[data-nota]')) { const k = e.target.dataset.nota, v = e.target.value; clearTimeout(notaT); notaT = setTimeout(() => { if (v.trim()) notas[k] = v; else delete notas[k]; salvarFavs(); }, 400); }
 });
+/* ===== 29/11 noite: abas do painel do mapa, legenda clicável, créditos em página própria ===== */
+function painelMapa(pane) {
+  document.querySelectorAll('.ctlAbas [data-pane]').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === pane));
+  document.querySelectorAll('.ctlPane').forEach(p => { p.hidden = p.dataset.pane !== pane; });
+  if (pane === 'camadas' && OP) camadasUI();
+  if (pane === 'buscar') { const i = document.getElementById('buscaLugar'); if (i && !celular()) i.focus(); }
+}
+const LEGTIPOS = [['m', '📜', 'Missões', 'var(--c-mis)'], ['a', '🔫', 'Armas', 'var(--c-arma)'], ['c', '🚗', 'Carros', 'var(--c-carro)'], ['k', '💎', 'Coleção', 'var(--c-col)'], ['s', '👁️', 'Segredos', 'var(--c-col)']];
+let colOff = false;
+function legendaMapa() {
+  const box = document.getElementById('mapaLeg'); if (!box) return;
+  const on = t => t === 'k' ? !colOff : t === 's' ? camSeg : !tiposOff.has(t);
+  box.innerHTML = LEGTIPOS.map(([t, ico, n, cor]) => `<button type="button" data-leg="${t}" aria-pressed="${on(t)}" style="--tc:${cor}">${emo(ico)}${n}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const ab = e.target.closest('.ctlAbas [data-pane]');
+  if (ab) { painelMapa(ab.dataset.pane); return; }
+  if (e.target.closest('#fabBusca')) painelMapa('buscar');
+  if (e.target.closest('#fabCam')) painelMapa('camadas');
+  const lg = e.target.closest('[data-leg]');
+  if (lg) {
+    const t = lg.dataset.leg;
+    if (t === 'k') { colOff = !colOff; if (mapa && camPontos) { if (colOff) mapa.removeLayer(camPontos); else camPontos.addTo(mapa); } }
+    else if (t === 's') { camSeg = !camSeg; salvarExtras(); desenharSeg(); }
+    else { if (tiposOff.has(t)) tiposOff.delete(t); else tiposOff.add(t); desenharItens(); }
+    legendaMapa();
+    const n = document.querySelector(`[data-leg="${t}"]`); if (n) n.focus();
+  }
+});
+{ const ft = document.querySelector('body > footer'), sb = document.getElementById('sobreBox');
+  if (ft && sb) { sb.innerHTML = '<h2 class="chtitle">BACKUP DO PROGRESSO E CRÉDITOS</h2>'; sb.appendChild(ft); ft.style.borderTop = '0'; } }
+legendaMapa();
 regioesUI();
 aplicarAcess();
 montarHist(); tudo(); videos(); iniciarFotos();
 const h0 = location.hash.slice(1);
 if (h0.startsWith('restaurar=')) restaurar(h0.slice(10));
 else if (h0.startsWith('mapa/')) abrir('mapa');
-else if (['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos'].includes(h0)) abrir(h0);
+else if (['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre'].includes(h0)) abrir(h0);
 else abrir(celular() ? 'inicio' : 'missoes');
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
