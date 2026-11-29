@@ -253,7 +253,7 @@ footer a{color:var(--orange)}
       <div id="rtTranca" style="display:flex;flex-wrap:wrap;gap:8px"><input id="rtSenha" type="password" inputmode="numeric" autocomplete="off" placeholder="senha" aria-label="Senha" style="font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid #555;width:10em;letter-spacing:.15em"><button type="button" id="rtAbrir" style="font-size:16px;padding:10px 16px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-weight:700;cursor:pointer">Abrir</button></div>
       <div id="rtEstado" style="font-size:15px;margin-top:8px;min-height:1.4em"></div>
       <video id="rtVid" controls playsinline preload="auto" style="width:100%;border-radius:12px;background:#000;display:none"></video>
-      <div id="rtPassos" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+      <div id="rtPassos" style="display:none;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
     </div>
   </div>
 </section>
@@ -290,7 +290,7 @@ footer a{color:var(--orange)}
       vid.src = URL.createObjectURL(new Blob([mp4], { type: 'video/mp4' }));
       vid.style.display = 'block';
       document.getElementById('rtTranca').style.display = 'none';
-      document.getElementById('rtPassos').hidden = false;
+      document.getElementById('rtPassos').style.display = 'flex';
       try { localStorage.setItem('ritual-senha', senha); } catch (e) {}
       msg('Pronto! Aperte ▶ no vídeo. Os botões embaixo pulam direto para cada passo.');
     } catch (e) {
