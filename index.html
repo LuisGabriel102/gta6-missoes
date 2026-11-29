@@ -244,6 +244,74 @@ footer a{color:var(--orange)}
     <div class="sky" id="sky"></div>
   </div>
 </header>
+<!-- TEMPORARIO-INICIO: vídeo da Sala do Ritual com senha (o arquivo fica na Central: /ritual/video.bin) -->
+<section class="band" id="rtTemp" style="padding:14px 0">
+  <div class="wrap">
+    <div style="border:2px solid var(--orange);border-radius:16px;padding:14px;background:rgba(0,0,0,.25)">
+      <h2 style="margin:0 0 6px;font-size:20px">🎬 Vídeo: Sala do Ritual (legendado em português)</h2>
+      <p style="margin:0 0 10px;font-size:15px;opacity:.85">1) Digite a senha e aperte <b>Abrir</b>. 2) Espere baixar (uns 45 MB). 3) Aperte ▶. A legenda já está no vídeo, no alto da tela, e aparece também em tela cheia.</p>
+      <div id="rtTranca" style="display:flex;flex-wrap:wrap;gap:8px"><input id="rtSenha" type="password" inputmode="numeric" autocomplete="off" placeholder="senha" aria-label="Senha" style="font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid #555;width:10em;letter-spacing:.15em"><button type="button" id="rtAbrir" style="font-size:16px;padding:10px 16px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-weight:700;cursor:pointer">Abrir</button></div>
+      <div id="rtEstado" style="font-size:15px;margin-top:8px;min-height:1.4em"></div>
+      <video id="rtVid" controls playsinline preload="auto" style="width:100%;border-radius:12px;background:#000;display:none"></video>
+      <div id="rtPassos" hidden style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const PASSOS = [[12, 'Passo 1'], [58, 'Passo 2'], [113, 'Passo 3'], [150, 'Passo 4'], [300, 'Passo 5'], [328, 'Passo 6']];
+  const est = document.getElementById('rtEstado'), vid = document.getElementById('rtVid'), campo = document.getElementById('rtSenha');
+  const msg = (t, erro) => { est.textContent = t; est.style.color = erro ? '#ff6b6b' : ''; est.style.fontWeight = erro ? '700' : ''; };
+  let dados = null;
+  async function baixar() {
+    if (dados) return dados;
+    const r = await fetch('/ritual/video.bin?v=2', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('download');
+    const total = +r.headers.get('content-length') || 0, partes = []; let n = 0;
+    const leitor = r.body.getReader();
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      partes.push(value); n += value.length;
+      msg('Baixando o vídeo... ' + (total ? Math.round(n * 100 / total) + '%' : Math.round(n / 1048576) + ' MB'));
+    }
+    const b = new Uint8Array(n); let p = 0; for (const x of partes) { b.set(x, p); p += x.length; }
+    return dados = b;
+  }
+  async function abrir() {
+    const senha = campo.value.trim();
+    if (!senha) { msg('Digite a senha primeiro.', true); return; }
+    try {
+      const b = await baixar();
+      msg('Abrindo o vídeo...');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+      const chave = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(4, 20), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const mp4 = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(20, 32) }, chave, b.slice(32));
+      vid.src = URL.createObjectURL(new Blob([mp4], { type: 'video/mp4' }));
+      vid.style.display = 'block';
+      document.getElementById('rtTranca').style.display = 'none';
+      document.getElementById('rtPassos').hidden = false;
+      try { localStorage.setItem('ritual-senha', senha); } catch (e) {}
+      msg('Pronto! Aperte ▶ no vídeo. Os botões embaixo pulam direto para cada passo.');
+    } catch (e) {
+      if (e && e.message === 'download') msg('Não consegui baixar o vídeo. Confira a internet e tente de novo.', true);
+      else { msg('Senha errada. Tente de novo.', true); try { localStorage.removeItem('ritual-senha'); } catch (x) {} }
+    }
+  }
+  document.getElementById('rtAbrir').onclick = abrir;
+  campo.addEventListener('keydown', e => { if (e.key === 'Enter') abrir(); });
+  const caixa = document.getElementById('rtPassos');
+  PASSOS.forEach(([t, nome]) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = '▶ ' + nome;
+    b.style.cssText = 'font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid #555;background:transparent;color:inherit;cursor:pointer';
+    b.onclick = () => { vid.currentTime = t; vid.play(); };
+    caixa.appendChild(b);
+  });
+  try { const s = localStorage.getItem('ritual-senha'); if (s) { campo.value = s; abrir(); } } catch (e) {}
+})();
+</script>
+<!-- TEMPORARIO-FIM -->
 
 <nav class="tabs band" aria-label="Seções"><div class="wrap" role="tablist">
   <button class="tab" role="tab" data-t="inicio" aria-selected="false">Início</button>
