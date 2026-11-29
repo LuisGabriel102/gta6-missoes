@@ -121,6 +121,7 @@ footer a{color:var(--orange)}
 .leaflet-popup-content{margin:12px 14px}
 .leaflet-container a.leaflet-popup-close-button{color:var(--soft)}
 .leaflet-control-attribution{background:rgba(20,10,36,.8)!important;color:var(--soft)}
+@media (max-width:700px){.leaflet-control-attribution{font-size:9px;line-height:1.25;max-width:100%}#mapaLeg{bottom:40px}}
 .leaflet-control-attribution a{color:var(--orange)}
 .leaflet-bar a{background-color:var(--card);color:var(--ink);border-color:var(--line)}
 .bola span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #120a26;color:#120a26;font:700 14px Inter,sans-serif;box-shadow:0 2px 8px #0009}
@@ -162,8 +163,8 @@ footer a{color:var(--orange)}
 .emo{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}
 .pino span img{width:16px;height:16px}
 .catb .ico .emo{width:24px;height:24px}
-.leaflet-marker-icon.marker-cluster{background:rgba(255,61,139,.35);border-radius:50%;width:40px;height:40px}
-.marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;text-align:center;background:#ff3d8b!important;color:#fff;font:700 13px Inter,sans-serif}
+.leaflet-marker-icon.marker-cluster{background:rgba(18,10,38,.45);border-radius:50%;width:40px;height:40px}
+.marker-cluster div{width:30px;height:30px;margin:5px;border-radius:50%;text-align:center;background:#2a1f45!important;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 13px Inter,sans-serif}
 .leaflet-bar a.leaflet-fullscreen-icon{background-color:#f6eefc}
 .marker-cluster span{line-height:30px}
 .leaflet-tooltip.rot-lugar{background:none;border:0;box-shadow:none;color:#fff;font:700 12px Inter,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;padding:0;white-space:nowrap}
@@ -358,6 +359,23 @@ html.oc-colec [data-sec~=colec],html.oc-segredos [data-sec~=segredos],html.oc-tr
 #bandMarca.ok{background:var(--teal)}
 body:has(#bandMarca) #mapaFab{top:86px}
 body:has(#bandMarca) .leaflet-top{top:76px}
+.gk{display:block;width:60%;height:60%;background:currentColor;-webkit-mask:var(--gi) center/contain no-repeat;mask:var(--gi) center/contain no-repeat}
+.leaflet-marker-icon.mg{background:none;border:0}
+.mg>span{position:absolute;inset:0;box-sizing:border-box;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:var(--pc);border:2px solid #fff;box-shadow:2px 3px 6px #000c;display:grid;place-items:center}
+.mg>span>*{transform:rotate(45deg)}
+.mg>span>b{font:800 13px Inter,sans-serif}
+.mg>em{position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;box-sizing:border-box;border-radius:10px;background:#120a26;border:2px solid #fff;color:#fff;font:700 11px/16px Inter,sans-serif;font-style:normal;text-align:center;padding:0 4px}
+.mg.ok{opacity:.75}
+.mg:hover>span,.leaflet-marker-icon.mg:focus>span{border-color:#ffd23f}
+.gib{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--pc);border:2px solid #fff;box-sizing:border-box}
+.gib .gk{width:66%;height:66%}
+#camadasUI .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chip.camG{display:flex;align-items:center;gap:8px;text-align:left;border-left:4px solid var(--pc)!important;min-height:48px;padding:4px 10px}
+.chip.camG .camN{flex:1;min-width:0;line-height:1.2}
+.chip.camG .camC{font-size:12px;color:var(--soft);white-space:nowrap}
+.chip.camG[aria-pressed=false]{opacity:.5}
+.chip.camG[aria-pressed=false] .gib{filter:grayscale(1)}
+#mapaLeg button .gib{width:24px;height:24px}
 /* 24: temas */
 html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
 html.tema-calmo header{background:#211d2a;color:var(--ink)}
@@ -673,6 +691,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   <div class="ferr"><button type="button" class="tog" id="bExport">Gerar link / QR code</button><button type="button" class="tog" id="bBaixar">Baixar arquivo de backup</button><button type="button" class="tog" id="bPontosEu">📋 Copiar meus pontos de missão (para mandar ao Claude)</button><label class="tog" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar de arquivo<input type="file" id="arqBackup" accept=".json,application/json" hidden></label></div>
   <div id="qrBox"></div>
   <p class="small">Pontos exatos de 39 missões, 9 segredos e mais 4 armas/carros (29/11): casados pelo nome do lugar citado no guia com o gtadb.org (CC BY 4.0) e o Open GTA 6 Map (CC BY 4.0); quando o texto não cita lugar, o ponto é onde fica quem dá a missão. O resto continua aproximado (círculo no bairro).</p>
+  <p class="small">Ícones do mapa: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, de Lorc, Delapouite, Skoll, John Colburn, Caro Asercion, Faithtoken e Andymeneely (CC BY 3.0).</p>
   <p class="small">Busca e ficha dos lugares (5.367 lugares, com o equivalente na vida real): "GTA VI Landmarks Data (CC BY 4.0) — <a href="https://map.gtadb.org">https://map.gtadb.org</a>", versão de 29/11/2026, completada com a versão usada pelo <a href="https://github.com/navanem/gta6-leonida-atlas">Leonida Atlas</a>, e <a href="https://gta6map.github.io">gta6map</a> (domínio público). Regiões, favoritos e anotações foram ideias do Leonida Atlas, feitas aqui do zero.</p>
   <p class="small">Mais créditos: pontos sem volta e prazos das missões, <a href="https://github.com/dividedby/leonida-log">leonida-log</a> (MIT); rodovias e nomes do mapa oficial, <a href="https://github.com/enkerewpo/leonida-online-map">Leonida Online Map</a> (MIT); segredos, <a href="https://github.com/obileonardo/thevicefiles">The Vice Files</a> (CC BY-NC 4.0, uso sem fins lucrativos); ícones <a href="https://github.com/jdecked/twemoji">Twemoji</a> (CC BY 4.0); <a href="https://github.com/Leaflet/Leaflet.markercluster">Leaflet.markercluster</a>, <a href="https://github.com/elmarquis/Leaflet.GestureHandling">GestureHandling</a>, <a href="https://github.com/brunob/leaflet.fullscreen">leaflet.fullscreen</a>, <a href="https://github.com/pieroxy/lz-string">lz-string</a> e <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (MIT); <a href="https://github.com/krisk/Fuse">Fuse.js</a> (Apache 2.0); ícones das abas: <a href="https://game-icons.net">game-icons.net</a> (Delapouite, Lorc e Carl Olsen, CC BY 3.0); <a href="https://github.com/Leaflet/Leaflet.heat">Leaflet.heat</a> (BSD-2); funcionamento sem internet com <a href="https://github.com/GoogleChrome/workbox">Workbox</a> (MIT). Descrições em inglês traduzidas por máquina com o <a href="https://github.com/argosopentech/argos-translate">Argos Translate</a>.</p>
   <p class="small"><button type="button" class="tog" id="zerar">Desmarcar tudo</button></p>
@@ -1430,16 +1449,23 @@ function listaCat(k) {
 }
 function camadasUI() {
   const box = document.getElementById('camadasUI'); if (!OP) return;
-  let h = '<div class="row1" style="margin-top:6px"><button type="button" class="tog mini" data-cam="__col">Só colecionáveis</button><button type="button" class="tog mini" data-cam="__nada">Nenhum</button><button type="button" class="tog mini" data-cam="__falta" aria-pressed="' + soFaltaMapa + '">Esconder o que já peguei</button></div>';
+  let h = '<div class="row1" style="margin-top:6px"><button type="button" class="tog mini" data-cam="__col">Só colecionáveis</button><button type="button" class="tog mini" data-cam="__tudo">Mostrar tudo</button><button type="button" class="tog mini" data-cam="__nada">Esconder tudo</button><button type="button" class="tog mini" data-cam="__falta" aria-pressed="' + soFaltaMapa + '">Esconder o que já peguei</button></div>';
   h += `<h3>Extras</h3><div class="chips"><button type="button" class="chip" data-cam="__seg" aria-pressed="${camSeg}">${emo('👁️')} Segredos e easter eggs (${SG.length})</button><button type="button" class="chip" data-cam="__vias" aria-pressed="${camVias}">🛣 Rodovias e nomes de lugares</button></div>`;
   for (const g of ['Colecionáveis', 'Atividades', 'Crime', 'Lugares', 'Outros']) {
     const ks = Object.entries(OPkind).filter(([k, v]) => v.grupo === g && OP.some(p => p.kind === k)); if (!ks.length) continue;
-    h += `<h3>${g}</h3><div class="chips">` + ks.map(([k, v]) => `<button type="button" class="chip" data-cam="${k}" aria-pressed="${camadas.has(k)}" style="border-color:${v.cor}">${emo(v.ico)} ${esc(v.nome)} (${OP.filter(p => p.kind === k && feito.has(p.id)).length}/${OP.filter(p => p.kind === k).length})</button>`).join('') + '</div>';
+    h += `<h3>${g}</h3><div class="chips">` + ks.map(([k, v]) => `<button type="button" class="chip camG" data-cam="${k}" aria-pressed="${camadas.has(k)}" style="--pc:${v.cor}">${giChip(GIK.has(k) ? k : 'other', v.cor)}<span class="camN">${esc(v.nome)}</span><span class="camC">${OP.filter(p => p.kind === k && feito.has(p.id)).length}/${OP.filter(p => p.kind === k).length}</span></button>`).join('') + '</div>';
   }
   box.innerHTML = h;
 }
 let soFaltaMapa = false;
 const emo = s => { const c = [...(s || '')].filter(x => x !== '️').map(x => x.codePointAt(0).toString(16)).join('-'); return c ? `<img class="emo" src="vendor/emoji/${c}.svg" alt="${esc(s)}" draggable="false">` : ''; };
+const GIK = new Set(["_a", "_c", "_eu", "_l", "_m", "_ok", "_s", "aircraft", "arcade", "bank", "basejump", "bookswap", "bottle", "bret", "bridge", "building", "card", "civic", "drone", "event", "fence", "fishing", "flamingo", "food", "gang", "hoop", "hotel", "hunting", "kenton", "knife", "leisure", "magazine", "meditation", "meteorite", "mural", "nature", "other", "package", "payday", "playlist", "race", "range", "safe", "safehouse", "shop", "smash", "store", "streetart", "stunt", "towatm", "transport", "treasure", "underwater", "vehicle", "waink", "weapon"]);
+// pino em gota no estilo dos mapas de jogo: cor da categoria, ícone desenhado (game-icons.net, CC BY 3.0) e borda branca
+const lumi = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || ''); if (!m) return 0; const [r, g, b] = m.slice(1).map(h => parseInt(h, 16) / 255); return .2126 * r + .7152 * g + .0722 * b; };
+const giHTML = k => GIK.has(k) ? `<i class="gk" style="--gi:url(vendor/gi/k/${k}.svg)"></i>` : '';
+const pinoIcon = (k, cor, ok, n, tam = 30) => L.divIcon({className: 'mg' + (ok ? ' ok' : ''), iconSize: [tam, tam], iconAnchor: [tam / 2, Math.round(tam * 1.21)], popupAnchor: [0, -tam],
+  html: `<span style="--pc:${ok ? '#4b4660' : cor};color:${ok || lumi(cor) < .6 ? '#fff' : '#1a0b2e'}">${ok ? giHTML('_ok') : (giHTML(k) || `<b>${n || ''}</b>`)}</span>${n > 1 && giHTML(k) ? `<em>${n}</em>` : ''}`});
+const giChip = (k, cor) => `<span class="gib" style="--pc:${cor};color:${lumi(cor) < .6 ? '#fff' : '#1a0b2e'}">${giHTML(k)}</span>`;
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
 let tSoFalta = false, tOrdem = true;
@@ -1492,12 +1518,12 @@ function iniciarMapa() {
   mapa = L.map('mapaLeaf', opc);
   L.tileLayer('tiles/{z}/{z},{y},{x}.webp', {zoomOffset: -2, minZoom: 2, maxZoom: 9, minNativeZoom: 2, maxNativeZoom: 8, noWrap: true,
     bounds: L.latLngBounds(xy2ll(-12032, -10240), xy2ll(5120, 12032)),
-    attribution: 'Mapa e lugares: <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores (CC BY 4.0); pontos: Open GTA 6 Map (CC BY 4.0)'}).addTo(mapa);
+    attribution: 'Mapa e lugares: <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> e colaboradores (CC BY 4.0); pontos: Open GTA 6 Map (CC BY 4.0); ícones: game-icons.net (CC BY 3.0)'}).addTo(mapa);
   mapa.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   const v0 = vistaHash();
   mapa.setView(v0 ? xy2ll(v0.x, v0.y) : xy2ll(-2200, 300), v0 ? Math.round(v0.z) : 4);
   camVia = L.layerGroup(); camRot = L.layerGroup();
-  camPontos = L.markerClusterGroup ? L.markerClusterGroup({chunkedLoading: true, maxClusterRadius: 48, disableClusteringAtZoom: 7, showCoverageOnHover: false, spiderfyOnMaxZoom: true}) : L.layerGroup();
+  camPontos = L.markerClusterGroup ? L.markerClusterGroup({chunkedLoading: true, maxClusterRadius: 36, disableClusteringAtZoom: 6, showCoverageOnHover: false, spiderfyOnMaxZoom: true}) : L.layerGroup();
   camPontos.addTo(mapa); camSegL = L.layerGroup().addTo(mapa);
   camItens = L.layerGroup().addTo(mapa); camMeus = L.layerGroup().addTo(mapa);
   carregarPontos().then(() => { camadasUI(); desenharPontos(); desenharSeg(); }).catch(() => {});
@@ -1580,9 +1606,8 @@ function desenharItens() {
     const cor = tipos.size === 1 ? COR[g.its[0].tipo] : '#f6eefc';
     const ok = g.its.every(i => feito.has(i.id)), ll = xy2ll(g.l.x, g.l.y);
     if (ehArea(g.l)) L.circle(ll, {radius: g.l.r / 128, color: cor, weight: 2, dashArray: '6 6', fillOpacity: .08, interactive: false}).addTo(camItens);
-    const tam = 26 + Math.min(14, Math.sqrt(n) * 3);
-    const ico = tipos.size === 1 ? emo(ICO_T[g.its[0].tipo]) : '';
-    const mk = L.marker(ll, {icon: L.divIcon({className: 'bola', iconSize: [tam, tam], html: `<span style="background:${cor};opacity:${ok ? .55 : 1}">${ok ? '✓' : (ico || n)}${!ok && ico && n > 1 ? `<em>${n}</em>` : ''}</span>`}), title: g.l.rot, riseOnHover: true});
+    const tam = 32 + Math.min(10, Math.sqrt(n) * 2);
+    const mk = L.marker(ll, {icon: pinoIcon(tipos.size === 1 ? '_' + g.its[0].tipo : '', cor, ok, n, tam), title: g.l.rot, riseOnHover: true});
     mk.bindPopup(() => popupLugar(id), {maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [10, 60]});
     mk.on('popupopen', () => { lugarSel = id; }); mk.on('popupclose', () => { if (lugarSel === id) lugarSel = null; });
     mk._lugar = id; mk.addTo(camItens);
@@ -1602,7 +1627,7 @@ function desenharPontos() {
     if (!camadas.has(p.kind) && p.id !== popSel) continue;
     const ok = feito.has(p.id); if (ok && soFaltaMapa && p.id !== popSel) continue;
     const v = OPkind[p.kind];
-    const mk = L.marker(xy2ll(p.x, p.y), {icon: L.divIcon({className: 'pino' + (ok ? ' ok' : ''), iconSize: [26, 26], html: `<span style="background:${v.cor}">${emo(v.ico)}</span>`}), title: p.nome, keyboard: false});
+    const mk = L.marker(xy2ll(p.x, p.y), {icon: pinoIcon(GIK.has(p.kind) ? p.kind : 'other', v.cor, ok, 0, 28), title: p.nome, keyboard: false});
     mk.bindPopup(() => popupPonto(p.id), {maxWidth: 290});
     mk.on('popupopen', () => { popSel = p.id; }); mk.on('popupclose', () => { if (popSel === p.id) popSel = null; });
     marcadores[p.id] = mk; lote.push(mk);
@@ -1625,7 +1650,7 @@ function desenharSeg() {
   for (const s of SG) { const p = s.pins.find(q => !ehArea(q)) || s.pins[0]; if (!p) continue; const k = p.x + ',' + p.y; if (!por.has(k)) por.set(k, {p, its: []}); por.get(k).its.push(s); }
   for (const {p, its} of por.values()) {
     const ok = its.every(s => feito.has(s.id));
-    L.marker(xy2ll(p.x + 60, p.y - 60), {icon: L.divIcon({className: 'pino' + (ok ? ' ok' : ''), iconSize: [26, 26], html: `<span style="background:#9b5de5">${emo('👁️')}</span>`}), title: 'Segredos: ' + p.rot})
+    L.marker(xy2ll(p.x + 60, p.y - 60), {icon: pinoIcon('_s', '#9b5de5', ok, its.length, 28), title: 'Segredos: ' + p.rot})
       .bindPopup(() => `<div class="pop"><b>${emo('👁️')} Segredos perto de ${esc(p.rot)}</b><small>Posição aproximada (região)</small>` + its.map(s => `<div class="pi${feito.has(s.id) ? ' feito' : ''}">${ck(s.id, s.nome)}<div><span class="${s.spoiler && !vistos.has(s.id) ? 'spoiler' : ''}" data-ver="${s.id}">${esc(s.nome)}</span><small>${esc(s.cat)} · <a href="#" data-goto="${s.id}">ver</a></small></div></div>`).join('') + '</div>', {maxWidth: 290})
       .addTo(camSegL);
   }
@@ -1665,7 +1690,7 @@ function completas() {
 function desenharMeus() {
   if (!mapa) return;
   camMeus.clearLayers();
-  meus.forEach((p, i) => L.marker(xy2ll(p.x, p.y), {icon: L.divIcon({className: 'estrela', iconSize: [28, 28], html: '<span>★</span>'}), title: p.n})
+  meus.forEach((p, i) => L.marker(xy2ll(p.x, p.y), {icon: pinoIcon('_eu', '#ffd23f', false, 0, 30), title: p.n})
     .bindPopup(`<div class="pop"><b>★ ${esc(p.n)}</b><small>Seu ponto (x ${p.x}, y ${p.y})</small><button type="button" data-apagar="${i}">Apagar ponto</button></div>`).addTo(camMeus));
   document.getElementById('nMeus').textContent = meus.length ? `${meus.length} ponto${meus.length > 1 ? 's' : ''} seu${meus.length > 1 ? 's' : ''}` : '';
 }
@@ -1786,6 +1811,7 @@ document.addEventListener('click', e => {
   if (cm) { const k = cm.dataset.cam;
     if (k === '__col') camadas = new Set(Object.keys(OPkind).filter(x => OPkind[x].grupo === 'Colecionáveis'));
     else if (k === '__nada') camadas = new Set();
+    else if (k === '__tudo') camadas = new Set(Object.keys(OPkind));
     else if (k === '__falta') soFaltaMapa = !soFaltaMapa;
     else if (k === '__seg') { camSeg = !camSeg; salvarExtras(); desenharSeg(); }
     else if (k === '__vias') { camVias = !camVias; salvarExtras(); desenharVias(); }
@@ -2035,7 +2061,8 @@ let colOff = false;
 function legendaMapa() {
   const box = document.getElementById('mapaLeg'); if (!box) return;
   const on = t => t === 'k' ? !colOff : t === 's' ? camSeg : t === 'l' ? LUG.every(k => camadas.has(k)) : !tiposOff.has(t);
-  box.innerHTML = LEGTIPOS.map(([t, ico, n, cor]) => `<button type="button" data-leg="${t}" aria-pressed="${on(t)}" style="--tc:${cor}">${emo(ico)}${n}</button>`).join('');
+  const GL = {m: ['_m', '#ffd23f'], a: ['_a', '#ff8a3d'], c: ['_c', '#2fe0c2'], k: ['treasure', '#b07cff'], s: ['_s', '#9b5de5'], l: ['_l', '#7fd1ff']};
+  box.innerHTML = LEGTIPOS.map(([t, ico, n, cor]) => `<button type="button" data-leg="${t}" aria-pressed="${on(t)}" style="--tc:${cor}">${giChip(GL[t][0], GL[t][1])}${n}</button>`).join('');
 }
 document.addEventListener('click', e => {
   const ab = e.target.closest('.ctlAbas [data-pane]');
