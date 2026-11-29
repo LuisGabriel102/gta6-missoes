@@ -376,6 +376,25 @@ body:has(#bandMarca) .leaflet-top{top:76px}
 .chip.camG[aria-pressed=false]{opacity:.5}
 .chip.camG[aria-pressed=false] .gib{filter:grayscale(1)}
 #mapaLeg button .gib{width:24px;height:24px}
+.mgp{min-width:220px}
+.mgH{display:flex;gap:10px;align-items:center;margin:-12px -14px 10px;padding:12px 40px 10px 14px;border-bottom:3px solid var(--pc);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent)}
+.mgH .gib{width:38px;height:38px}
+.mgH b{display:block;font-size:16px;line-height:1.25;margin:0}
+.mgH span{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.achei{display:block;width:100%;min-height:48px;margin:10px 0 6px;border-radius:12px;border:2px solid var(--teal);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.achei.sim{background:var(--teal);color:#1a0b2e}
+.mgProg{height:6px;border-radius:3px;background:#ffffff1f;overflow:hidden;margin:4px 0}
+.mgProg span{display:block;height:100%;background:var(--teal);border-radius:3px}
+.mgPe{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.mgPe button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.mgPe a{color:var(--orange);font:600 13px Inter,sans-serif}
+.mgTot{background:var(--card2);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.mgTot .mgProg{grid-column:1/-1;height:8px}
+.mgTot span{color:var(--soft);font-size:13px}
+.chip.camG{position:relative;overflow:hidden}
+.camB{position:absolute;left:0;bottom:0;height:3px;background:var(--pc)}
+.leaflet-marker-icon.mg.sel{z-index:9999!important}
+.mg.sel>span{border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f88,2px 3px 8px #000c}
 /* 24: temas */
 html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
 html.tema-calmo header{background:#211d2a;color:var(--ink)}
@@ -1234,7 +1253,7 @@ if (typeof EXATO_M2 !== 'undefined') { for (const [k, v] of Object.entries({...E
 for (const it of ITENS) {
   const e = EXATO[it.id]; if (!e) continue;
   const f = it.pins.find(q => q.foto);
-  const px = {id: 'ex:' + it.id, x: e[0], y: e[1], r: 0, tipo: 'p', rot: e[2], reg: 'ex', foto: f && String(e[3] || '').startsWith('o:') ? f.foto : ''};
+  const px = {id: 'ex:' + it.id, x: e[0], y: e[1], r: 0, tipo: 'p', rot: String(e[3] || '').startsWith('o:') ? it.nome : e[2], reg: 'ex', foto: f && String(e[3] || '').startsWith('o:') ? f.foto : ''};
   LGid[px.id] = px; it.pins = [px];
 }
 const ITid = Object.fromEntries(ITENS.map(it => [it.id, it]));
@@ -1450,10 +1469,12 @@ function listaCat(k) {
 function camadasUI() {
   const box = document.getElementById('camadasUI'); if (!OP) return;
   let h = '<div class="row1" style="margin-top:6px"><button type="button" class="tog mini" data-cam="__col">Só colecionáveis</button><button type="button" class="tog mini" data-cam="__tudo">Mostrar tudo</button><button type="button" class="tog mini" data-cam="__nada">Esconder tudo</button><button type="button" class="tog mini" data-cam="__falta" aria-pressed="' + soFaltaMapa + '">Esconder o que já peguei</button></div>';
+  { const mc = OP.filter(p => OPkind[p.kind] && OPkind[p.kind].marca), fc = mc.filter(p => feito.has(p.id)).length, pc = mc.length ? Math.round(fc * 100 / mc.length) : 0;
+    h = `<div class="mgTot"><b>Progresso total</b><span>${fc} de ${mc.length} · ${pc}%</span><div class="mgProg"><span style="width:${pc}%"></span></div></div>` + h; }
   h += `<h3>Extras</h3><div class="chips"><button type="button" class="chip" data-cam="__seg" aria-pressed="${camSeg}">${emo('👁️')} Segredos e easter eggs (${SG.length})</button><button type="button" class="chip" data-cam="__vias" aria-pressed="${camVias}">🛣 Rodovias e nomes de lugares</button></div>`;
   for (const g of ['Colecionáveis', 'Atividades', 'Crime', 'Lugares', 'Outros']) {
     const ks = Object.entries(OPkind).filter(([k, v]) => v.grupo === g && OP.some(p => p.kind === k)); if (!ks.length) continue;
-    h += `<h3>${g}</h3><div class="chips">` + ks.map(([k, v]) => `<button type="button" class="chip camG" data-cam="${k}" aria-pressed="${camadas.has(k)}" style="--pc:${v.cor}">${giChip(GIK.has(k) ? k : 'other', v.cor)}<span class="camN">${esc(v.nome)}</span><span class="camC">${OP.filter(p => p.kind === k && feito.has(p.id)).length}/${OP.filter(p => p.kind === k).length}</span></button>`).join('') + '</div>';
+    h += `<h3>${g}</h3><div class="chips">` + ks.map(([k, v]) => `<button type="button" class="chip camG" data-cam="${k}" aria-pressed="${camadas.has(k)}" style="--pc:${v.cor}">${giChip(GIK.has(k) ? k : 'other', v.cor)}<span class="camN">${esc(v.nome)}</span><span class="camC">${OP.filter(p => p.kind === k && feito.has(p.id)).length}/${OP.filter(p => p.kind === k).length}</span><i class="camB" style="width:${Math.round(OP.filter(p => p.kind === k && feito.has(p.id)).length * 100 / Math.max(1, OP.filter(p => p.kind === k).length))}%"></i></button>`).join('') + '</div>';
   }
   box.innerHTML = h;
 }
@@ -1595,8 +1616,9 @@ function desenharVias() {
 }
 function popupLugar(id) {
   const g = grupos().get(id); if (!g) return '';
-  return `<div class="pop"><b>${esc(g.l.rot)}${g.l.tipo === 'p' ? '' : ' <small>(aprox.)</small>'}</b>${g.l.foto ? `<img src="fotos/${g.l.foto}.jpg" alt="" loading="lazy">` : ''}` +
-    g.its.map(it => `<div class="pi${feito.has(it.id) ? ' feito' : ''}">${ck(it.id, it.nome)}<div><span>${esc(it.nome)}</span><small>${TIPO_N[it.tipo]} · <a href="#" data-goto="${it.id}">ver</a></small></div></div>`).join('') + '</div>';
+  const t0 = g.its[0].tipo, um = g.its.every(i => i.tipo === t0), cor = um ? COR[t0] : '#f6eefc', pz = precisao(g.its[0]);
+  return `<div class="pop mgp"><div class="mgH" style="--pc:${cor}">${giChip(um ? '_' + t0 : '_l', cor)}<div><b>${esc(g.l.rot)}</b><span>${um ? TIPO_N[t0] + (g.its.length > 1 ? 's' : '') : 'Vários'} · ${pz[0]} ${pz[1]}</span></div></div>${g.l.foto ? `<img src="fotos/${g.l.foto}.jpg" alt="" loading="lazy">` : ''}` +
+    g.its.map(it => `<div class="pi${feito.has(it.id) ? ' feito' : ''}">${ck(it.id, it.nome)}<div><span>${esc(it.nome)}</span><small>${TIPO_N[it.tipo]} · <a href="#" data-goto="${it.id}">ver na lista</a></small></div></div>`).join('') + '</div>';
 }
 function desenharItens() {
   if (!mapa) return;
@@ -1609,15 +1631,18 @@ function desenharItens() {
     const tam = 32 + Math.min(10, Math.sqrt(n) * 2);
     const mk = L.marker(ll, {icon: pinoIcon(tipos.size === 1 ? '_' + g.its[0].tipo : '', cor, ok, n, tam), title: g.l.rot, riseOnHover: true});
     mk.bindPopup(() => popupLugar(id), {maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [10, 60]});
-    mk.on('popupopen', () => { lugarSel = id; }); mk.on('popupclose', () => { if (lugarSel === id) lugarSel = null; });
+    mk.on('popupopen', () => { lugarSel = id; if (mk._icon) mk._icon.classList.add('sel'); }); mk.on('popupclose', () => { if (mk._icon) mk._icon.classList.remove('sel'); }); mk.on('popupclose', () => { if (lugarSel === id) lugarSel = null; });
     mk._lugar = id; mk.addTo(camItens);
   }
   if (lugarSel) camItens.eachLayer(m => { if (m._lugar === lugarSel) m.openPopup(); });
 }
 function popupPonto(id) {
-  const p = OPid[id], v = OPkind[p.kind];
-  return `<div class="pop"><b>${emo(v.ico)} ${esc(p.nome)}</b><small>${esc(v.nome)}${p.area ? ' · ' + esc(p.area) : ''}</small>${p.desc ? `<p class="pdesc">${esc(p.desc)}</p>` : ''}${p.tr ? '<small>Texto traduzido por máquina.</small>' : ''}` +
-    (v.marca ? `<div class="pi${feito.has(id) ? ' feito' : ''}">${ck(id, p.nome)}<div><span>${feito.has(id) ? 'Já peguei / já fiz' : 'Marcar como feito'}</span><small><a href="#" data-goto="${id}">ver na lista</a></small></div></div>` : '') + '</div>';
+  const p = OPid[id], v = OPkind[p.kind], ok = feito.has(id);
+  const tot = OP.filter(q => q.kind === p.kind), f = tot.filter(q => feito.has(q.id)).length;
+  return `<div class="pop mgp"><div class="mgH" style="--pc:${v.cor}">${giChip(GIK.has(p.kind) ? p.kind : 'other', v.cor)}<div><b>${esc(p.nome)}</b><span>${esc(v.nome)}${p.area ? ' · ' + esc(p.area) : ''}</span></div></div>` +
+    (p.desc ? `<p class="pdesc">${esc(p.desc)}</p>` : '') + (p.tr ? '<small>Texto traduzido por máquina.</small>' : '') +
+    (v.marca ? `<button type="button" class="achei${ok ? ' sim' : ''}" data-achei="${id}" aria-pressed="${ok}">${ok ? '✓ Encontrado (tocar desfaz)' : 'Marcar como encontrado'}</button><div class="mgProg"><span style="width:${tot.length ? Math.round(f * 100 / tot.length) : 0}%"></span></div><small>${esc(v.nome)}: ${f} de ${tot.length}</small>` : '') +
+    `<div class="mgPe"><button type="button" data-link-ponto="${id}">🔗 Copiar link</button>${v.marca ? `<a href="#" data-goto="${id}">Ver na lista</a>` : ''}</div></div>`;
 }
 function desenharPontos() {
   if (!mapa || !OP) return;
@@ -1629,7 +1654,7 @@ function desenharPontos() {
     const v = OPkind[p.kind];
     const mk = L.marker(xy2ll(p.x, p.y), {icon: pinoIcon(GIK.has(p.kind) ? p.kind : 'other', v.cor, ok, 0, 28), title: p.nome, keyboard: false});
     mk.bindPopup(() => popupPonto(p.id), {maxWidth: 290});
-    mk.on('popupopen', () => { popSel = p.id; }); mk.on('popupclose', () => { if (popSel === p.id) popSel = null; });
+    mk.on('popupopen', () => { popSel = p.id; if (mk._icon) mk._icon.classList.add('sel'); }); mk.on('popupclose', () => { if (mk._icon) mk._icon.classList.remove('sel'); }); mk.on('popupclose', () => { if (popSel === p.id) popSel = null; });
     marcadores[p.id] = mk; lote.push(mk);
   }
   if (camPontos.addLayers) camPontos.addLayers(lote); else lote.forEach(m => m.addTo(camPontos));
@@ -2149,6 +2174,10 @@ function comecarMarcaM(id) {
   faixa(`👆 Toque no mapa onde "${esc(it.nome)}" começa <button type="button" data-faixa-x="1">Cancelar</button>`);
 }
 document.addEventListener('click', e => {
+  const ac = e.target.closest('[data-achei]');
+  if (ac) { const id = ac.dataset.achei; feito.has(id) ? feito.delete(id) : feito.add(id); salvar(); tudo(); return; }
+  const lk = e.target.closest('[data-link-ponto]');
+  if (lk) { copiar(location.origin + location.pathname + '#ponto=' + encodeURIComponent(lk.dataset.linkPonto), lk); return; }
   const mm = e.target.closest('[data-marca-m]');
   if (mm) { comecarMarcaM(mm.dataset.marcaM); return; }
   const tm = e.target.closest('[data-tira-m]');
@@ -2169,6 +2198,7 @@ montarHist(); tudo(); videos(); iniciarFotos();
 const h0 = location.hash.slice(1);
 if (h0.startsWith('restaurar=')) restaurar(h0.slice(10));
 else if (h0.startsWith('mapa/')) abrir('mapa');
+else if (h0.startsWith('ponto=')) focarPonto(decodeURIComponent(h0.slice(6)));
 else if (['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre'].includes(h0)) abrir(h0);
 else abrir(celular() ? 'inicio' : 'missoes');
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
