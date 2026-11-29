@@ -624,7 +624,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 </div></main></section>
 
 <section id="p-colec" hidden><main class="band"><div class="wrap">
-  <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. As descrições estão em inglês, como no original.</p>
+  <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. Nomes e descrições em português (as descrições foram traduzidas por máquina).</p>
   <div id="lst-cartas"></div>
   <div id="lst-colec"></div>
   <div data-sec="segredos"><h2 class="chtitle">SEGREDOS E EASTER EGGS</h2>
@@ -1658,7 +1658,12 @@ function desenharPontos() {
     marcadores[p.id] = mk; lote.push(mk);
   }
   if (camPontos.addLayers) camPontos.addLayers(lote); else lote.forEach(m => m.addTo(camPontos));
-  if (popSel && marcadores[popSel]) { const m = marcadores[popSel]; if (camPontos.zoomToShowLayer) camPontos.zoomToShowLayer(m, () => m.openPopup()); else m.openPopup(); }
+  // o agrupador acrescenta os pinos aos poucos (chunkedLoading): espera o pino existir antes de abrir a janela
+  if (popSel && marcadores[popSel]) { const m = marcadores[popSel], alvo = popSel;
+    const abrirP = n => { if (popSel !== alvo || marcadores[alvo] !== m) return;
+      if (m._map) { m.openPopup(); return; }
+      if (n < 50) setTimeout(() => abrirP(n + 1), 120); };
+    abrirP(0); }
 }
 // segredos (posição aproximada pela região citada)
 const SG = SEGREDOS.map(s => { const ex = typeof EXATO_S !== 'undefined' && EXATO_S['s:' + s[0]];
@@ -1709,8 +1714,8 @@ function listaPts(sel, alvo) {
 }
 function completas() {
   if (!OP) return;
-  if (!document.getElementById('p-armas').hidden) listaPts(p => p.kind === 'weapon' && /unique/i.test(p.tipoN), 'lst-armas2');
-  if (!document.getElementById('p-carros').hidden) listaPts(p => p.kind === 'vehicle' && /standout/i.test(p.tipoN), 'lst-carros2');
+  if (!document.getElementById('p-armas').hidden) listaPts(p => p.kind === 'weapon' && /unique|única/i.test(p.tipoN), 'lst-armas2');
+  if (!document.getElementById('p-carros').hidden) listaPts(p => p.kind === 'vehicle' && /standout|raro/i.test(p.tipoN), 'lst-carros2');
 }
 function desenharMeus() {
   if (!mapa) return;
@@ -2113,11 +2118,13 @@ const RARO = {Standard: ['Comum', '#a9a3b8'], Silver: ['Prata', '#c9cfd8'], Gold
   'Deep Red': ['Vermelho-escuro', '#c8344a'], Blue: ['Azul', '#5b8cff'], Pink: ['Rosa', '#ff6fb5'], 'Navy Blue': ['Azul-marinho', '#3a5bb8'], 'Dusty Pink': ['Rosa-antigo', '#d39aa8'],
   Red: ['Vermelha', '#ff4d4d'], Orange: ['Laranja', '#ff8a3d'], Maroon: ['Bordô', '#a33a4a'], Teal: ['Verde-água', '#2fb3a0'], Yellow: ['Amarela', '#ffe14d'], White: ['Branca', '#f1f1f1'],
   'Light Blue': ['Azul-claro', '#7fc8ff'], 'Bright Orange': ['Laranja viva', '#ff6a00'], Green: ['Verde', '#3cc45a'], Rookie: ['Novato', '#8ce99a']};
+for (const v of Object.values(RARO)) RARO[v[0]] = v;  // os nomes das cartas vêm em PT desde 29/11
 const CONJ_ALIAS = {'The Legends of Ratface': 'Legends of Ratface', 'Americas Next Top Hooker': "America's Next Top Hooker"};
 let cartaSet = null;
 function conjuntoDe(p) {
-  const m = /^(.+?) card\b/i.exec(p.nome || '');
-  let c = m ? m[1] : '';
+  // nomes em PT desde 29/11: "Carta <coleção>: <carta>" (a coleção vai até o ÚLTIMO ": ")
+  const n = p.nome || '', i = n.lastIndexOf(': ');
+  let c = n.startsWith('Carta ') && i > 6 ? n.slice(6, i) : '';
   c = CONJ_ALIAS[c] || c;
   return c;
 }
