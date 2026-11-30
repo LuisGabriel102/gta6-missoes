@@ -391,6 +391,11 @@ body:has(#bandMarca) .leaflet-top{top:76px}
 .ajG{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:6px 0 12px}
 .ajI{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
 .ajI small{display:block;color:var(--soft);font-size:12px}
+.senhas{margin:6px 0 14px}.senhas>summary{cursor:pointer;list-style:none;padding:6px 0}.senhas>summary small{color:var(--soft)}
+.senha{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.senha .cod{font:700 22px/1.15 ui-monospace,Consolas,monospace;color:#ffd23f;background:#14101c;border:2px solid #ffd23f;border-radius:10px;padding:6px 10px;min-width:64px;text-align:center;letter-spacing:.06em}
+.senha small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.senha button{margin-top:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
 #camadasUI .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .chip.camG{display:flex;align-items:center;gap:8px;text-align:left;border-left:4px solid var(--pc)!important;min-height:48px;padding:4px 10px}
 .chip.camG .camN{flex:1;min-width:0;line-height:1.2}
@@ -647,6 +652,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 
 <section id="p-colec" hidden><main class="band"><div class="wrap">
   <p class="intro">Mais de 1.500 colecionáveis e atividades com o ponto exato, do <a href="https://github.com/fbritoferreira/gta6" style="color:var(--orange)">Open GTA 6 Map</a>. Toque numa categoria para abrir a lista (vem em ordem de região) e em "📍 Ver no mapa" para ir até o ponto. Nomes e descrições em português (as descrições foram traduzidas por máquina).</p>
+  <div id="lst-senhas"></div>
   <div id="lst-cartas"></div>
   <div id="lst-colec"></div>
   <div data-sec="segredos"><h2 class="chtitle">SEGREDOS E EASTER EGGS</h2>
@@ -1462,7 +1468,23 @@ function carregarPontos() {
   }).catch(e => { opCarregando = null; throw e; });
   return opCarregando;
 }
+// 30/11: senhas de cofres, portas e garagens (tiradas das descrições do Open GTA 6 Map, CC BY 4.0) + dica dos bancos
+let senhasAberto = true;
+function senhasUI() {
+  const box = document.getElementById('lst-senhas'); if (!box) return;
+  const its = OP ? OP.map(p => ({p, cods: [...new Set([...(p.nome + ' ' + (p.desc || '')).matchAll(/(?:c[óo]digo|senha|code)[^0-9"]{0,30}"?(\d{3,6}|[A-Za-z]+\d+)/gi)].map(m => m[1]))]})).filter(x => x.cods.length && !/fleeca|banco/i.test(x.p.nome))
+    .sort((a, b) => a.p.nome.localeCompare(b.p.nome)) : [];
+  // 30/11: nos BANCOS a senha muda a cada assalto (o 1641 dos guias não serviu no jogo dele): só o passo a passo
+  const banco = [['Bancos (Fleeca, Lombank, Shorefront…)', '?', 'A senha MUDA A CADA ASSALTO, nenhum número da internet serve sempre. Como achar: 1) vá à sala de segurança e cuide dos seguranças; 2) chegue no computador e segure L2 para ver a tela: a senha do cofre está ali; 3) se não tiver, procure um papelzinho colado perto do escritório ou ameace um funcionário com a arma; 4) depois de vista, ela fica nas Notas do celular. A porta grande do cofre abre quando o carro-forte chega com o dinheiro.']];
+  box.innerHTML = `<details class="senhas"${senhasAberto ? ' open' : ''}><summary><h2 class="chtitle" style="display:inline">🔐 SENHAS DOS COFRES</h2> <small>(${its.length} cofres e portas + bancos)</small></summary>` +
+    '<h3 class="vgrupo">Bancos</h3>' + banco.map(([n, c, t]) => `<div class="senha"><b class="cod">${c}</b><div><b>${esc(n)}</b><small>${esc(t)}</small></div></div>`).join('') +
+    '<p class="small">Passo a passo dos bancos: guias da internet (<a href="https://www.gameshedge.com/how-to-rob-the-fleeca-bank-at-vcia-for-insane-money-in-gta-6/" target="_blank" rel="noopener">GamesHedge</a>, <a href="https://www.gta6heists.com/robberies/how-to-open-bank-vaults" target="_blank" rel="noopener">GTA6Heists</a>).</p>' +
+    '<h3 class="vgrupo">Cofres, portas e garagens</h3>' + (OP ? its.map(({p, cods}) => `<div class="senha"><b class="cod">${cods.map(esc).join('<br>')}</b><div><b>${esc(p.nome)}</b><small>${esc(p.area || '')}${p.area && p.desc ? ' · ' : ''}${esc(p.desc || '')}</small><button type="button" data-ponto="${p.id}">📍 Ver no mapa</button></div></div>`).join('') : '<p class="vazio">Carregando…</p>') +
+    '<p class="small">Quando aparecem dois números, jogadores diferentes acharam senhas diferentes: tente os dois.</p></details>';
+}
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('senhas')) senhasAberto = e.target.open; }, true);
 function colecionaveis() {
+  senhasUI();
   const box = document.getElementById('lst-colec');
   if (!OP) { box.innerHTML = '<p class="vazio">Carregando os pontos…</p>'; return; }
   let h = '';
