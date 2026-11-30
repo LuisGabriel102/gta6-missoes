@@ -322,8 +322,9 @@ body:not([data-aba-atual=inicio]) #rtTemp{display:none}
 .ctlAbas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
 .ctlPane[hidden]{display:none!important}
 /* 16: legenda fixa e clicável do mapa */
-#mapaLeg{position:absolute;left:8px;bottom:26px;z-index:600;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 70px)}
-#mapaLeg button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:999px;border:2px solid var(--tc);background:rgba(20,10,36,.92);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+#mapaLeg{position:absolute;left:0;right:0;bottom:26px;z-index:600;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:4px 8px;scrollbar-width:none}
+#mapaLeg::-webkit-scrollbar{display:none}
+#mapaLeg button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;border:2px solid var(--tc);background:rgba(13,10,20,.9);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 #mapaLeg button .emo{width:20px;height:20px}
 #mapaLeg button[aria-pressed=false]{opacity:.45;border-style:dashed;text-decoration:line-through}
 /* 17: ícone do tipo dentro da bolinha do mapa */
@@ -360,15 +361,36 @@ html.oc-colec [data-sec~=colec],html.oc-segredos [data-sec~=segredos],html.oc-tr
 body:has(#bandMarca) #mapaFab{top:86px}
 body:has(#bandMarca) .leaflet-top{top:76px}
 .gk{display:block;width:60%;height:60%;background:currentColor;-webkit-mask:var(--gi) center/contain no-repeat;mask:var(--gi) center/contain no-repeat}
-.leaflet-marker-icon.mg{background:none;border:0}
-.mg>span{position:absolute;inset:0;box-sizing:border-box;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:var(--pc);border:2px solid #fff;box-shadow:2px 3px 6px #000c;display:grid;place-items:center}
-.mg>span>*{transform:rotate(45deg)}
-.mg>span>b{font:800 13px Inter,sans-serif}
-.mg>em{position:absolute;right:-9px;top:-9px;min-width:20px;height:20px;box-sizing:border-box;border-radius:10px;background:#120a26;border:2px solid #fff;color:#fff;font:700 11px/16px Inter,sans-serif;font-style:normal;text-align:center;padding:0 4px}
-.mg.ok{opacity:.75}
-.mg:hover>span,.leaflet-marker-icon.mg:focus>span{border-color:#ffd23f}
-.gib{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--pc);border:2px solid #fff;box-sizing:border-box}
-.gib .gk{width:66%;height:66%}
+/* 30/11: ícones no estilo do radar do GTA: desenho chapado na cor da categoria + contorno preto, centrado no ponto */
+.leaflet-marker-icon.bl{background:none;border:0}
+.bl>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--pc);transform:scale(var(--bs,1));transform-origin:50% 50%;transition:transform .15s;
+  filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000) drop-shadow(0 2px 3px #000b)}
+.bl .gk{width:100%;height:100%}
+.gq{font:400 1.35em/1 Anton,Impact,'Arial Black',sans-serif;color:var(--pc);display:block}
+.bl>span>.gq{font-size:28px}
+.bl.cl>span::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(#0d0a14cc 55%,#0d0a1400 72%);z-index:-1}
+.bl>em{position:absolute;right:-10px;top:-8px;min-width:19px;height:19px;box-sizing:border-box;border-radius:10px;background:#0d0a14;border:1.5px solid #fff;color:#fff;font:700 11px/16px Inter,sans-serif;font-style:normal;text-align:center;padding:0 4px;transform:scale(var(--bs,1))}
+.bl.ok>span{color:#9a93a8}
+.bl.ok{opacity:.8}
+.bl .okv{position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:#2fe0c2;border:1.5px solid #000;color:#000;font:900 10px/13px Inter,sans-serif;font-style:normal;text-align:center}
+.bl:hover>span,.leaflet-marker-icon.bl:focus>span{transform:scale(calc(var(--bs,1) * 1.18))}
+.leaflet-marker-icon.bl.sel{z-index:9999!important}
+.bl.sel>span{transform:scale(1.3);filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000) drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff)}
+.bl.demo{position:relative;display:inline-block;width:32px;height:32px;flex:none;vertical-align:middle}
+.gib{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:#14101c;border:2px solid var(--pc);box-sizing:border-box;color:var(--pc)}
+.gib .gk{width:72%;height:72%}
+.gib .gq{font-size:20px}
+#zDica{position:absolute;top:10px;left:58px;right:66px;z-index:550;pointer-events:none;justify-self:center;margin:0 auto;width:fit-content;max-width:calc(100% - 124px);background:rgba(13,10,20,.86);border:1px solid #ffffff2a;border-radius:12px;padding:5px 10px;color:#f6eefc;font:500 12px/1.35 Inter,sans-serif;text-align:center}
+#zDica:empty{display:none}
+#zDica small{color:#cfc6dd;font-size:11px}
+#zDica .zb{display:inline-flex;gap:3px;margin-right:6px;vertical-align:1px}
+#zDica .zb i{width:6px;height:6px;border-radius:50%;background:#ffffff40}
+#zDica .zb i.on{background:#ffd23f}
+#fabAjuda b{font:400 26px/1 Anton,Impact,sans-serif;color:#ffd23f}
+.ajZ{margin:6px 0 10px;padding-left:20px}.ajZ li{margin:4px 0}
+.ajG{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:6px 0 12px}
+.ajI{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
+.ajI small{display:block;color:var(--soft);font-size:12px}
 #camadasUI .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .chip.camG{display:flex;align-items:center;gap:8px;text-align:left;border-left:4px solid var(--pc)!important;min-height:48px;padding:4px 10px}
 .chip.camG .camN{flex:1;min-width:0;line-height:1.2}
@@ -378,7 +400,7 @@ body:has(#bandMarca) .leaflet-top{top:76px}
 #mapaLeg button .gib{width:24px;height:24px}
 .mgp{min-width:220px}
 .mgH{display:flex;gap:10px;align-items:center;margin:-12px -14px 10px;padding:12px 40px 10px 14px;border-bottom:3px solid var(--pc);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent)}
-.mgH .gib{width:38px;height:38px}
+.mgH .gib{width:38px;height:38px;display:inline-grid;color:var(--pc);margin:0}
 .mgH b{display:block;font-size:16px;line-height:1.25;margin:0}
 .mgH span{display:block;font-size:12px;color:var(--soft);margin-top:2px}
 .achei{display:block;width:100%;min-height:48px;margin:10px 0 6px;border-radius:12px;border:2px solid var(--teal);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
@@ -393,8 +415,6 @@ body:has(#bandMarca) .leaflet-top{top:76px}
 .mgTot span{color:var(--soft);font-size:13px}
 .chip.camG{position:relative;overflow:hidden}
 .camB{position:absolute;left:0;bottom:0;height:3px;background:var(--pc)}
-.leaflet-marker-icon.mg.sel{z-index:9999!important}
-.mg.sel>span{border-color:#ffd23f;box-shadow:0 0 0 4px #ffd23f88,2px 3px 8px #000c}
 /* 24: temas */
 html.tema-calmo{--bg:#0f0d14;--card:#18151f;--card2:#211d2a;--ink:#e9e5ef;--soft:#a39cb2;--line:#2d2837;--pink:#c97a92;--orange:#d9ad6c;--teal:#5fbfae;--c-mis:#d9bf5c;--c-arma:#d98c5c;--c-carro:#5fbfae;--c-col:#9c86cf;--c-tro:#86b9d6;--c-jason:#6c8fd9;--c-lucia:#d27aa0}
 html.tema-calmo header{background:#211d2a;color:var(--ink)}
@@ -573,7 +593,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 </section>
 
 <section id="p-mapa" hidden><main class="band"><div class="wrap">
-  <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. Toque num número para ver e marcar o que tem ali. Círculo tracejado = só se sabe a região; o resto fica no ponto ou no bairro citado pelos guias.</p>
+  <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. De longe os ícones se juntam em grupos com número; aproxime (rodinha, pinça ou toque no grupo) para separar. Toque num ícone para ver e marcar. O botão <b>?</b> no mapa explica cada ícone.</p>
   <div id="mapaCtl"><button type="button" class="fx" id="ctlFechar">← Voltar ao mapa</button>
   <div class="ctlAbas" role="tablist" aria-label="Painel do mapa">
     <button type="button" role="tab" data-pane="buscar" aria-selected="true">🔍 Buscar</button>
@@ -613,8 +633,10 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   </div>
   </div>
   <div id="mapaWrap"><div id="mapaLeaf"></div>
+    <div id="zDica" aria-live="polite"></div>
     <div id="mapaLeg" role="group" aria-label="Mostrar no mapa (toque para ligar ou desligar)"></div>
     <div id="mapaFab">
+      <button type="button" id="fabAjuda" aria-label="Ajuda: o que é cada ícone e como funciona o zoom"><b>?</b></button>
       <button type="button" id="fabBusca" aria-label="Buscar lugar"><i class="gi" style="--i:url(vendor/gi/magnifying-glass.svg)"></i></button>
       <button type="button" id="fabCam" aria-label="Camadas e filtros"><i class="gi" style="--i:url(vendor/gi/stack.svg)"></i></button>
       <button type="button" id="fabCalor" aria-label="Mapa de calor do que falta" aria-pressed="false"><i class="gi" style="--i:url(vendor/gi/flame.svg)"></i></button>
@@ -1483,10 +1505,20 @@ const emo = s => { const c = [...(s || '')].filter(x => x !== '️').map(x => x.
 const GIK = new Set(["_a", "_c", "_eu", "_l", "_m", "_ok", "_s", "aircraft", "arcade", "bank", "basejump", "bookswap", "bottle", "bret", "bridge", "building", "card", "civic", "drone", "event", "fence", "fishing", "flamingo", "food", "gang", "hoop", "hotel", "hunting", "kenton", "knife", "leisure", "magazine", "meditation", "meteorite", "mural", "nature", "other", "package", "payday", "playlist", "race", "range", "safe", "safehouse", "shop", "smash", "store", "streetart", "stunt", "towatm", "transport", "treasure", "underwater", "vehicle", "waink", "weapon"]);
 // pino em gota no estilo dos mapas de jogo: cor da categoria, ícone desenhado (game-icons.net, CC BY 3.0) e borda branca
 const lumi = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || ''); if (!m) return 0; const [r, g, b] = m.slice(1).map(h => parseInt(h, 16) / 255); return .2126 * r + .7152 * g + .0722 * b; };
-const giHTML = k => GIK.has(k) ? `<i class="gk" style="--gi:url(vendor/gi/k/${k}.svg)"></i>` : '';
-const pinoIcon = (k, cor, ok, n, tam = 30) => L.divIcon({className: 'mg' + (ok ? ' ok' : ''), iconSize: [tam, tam], iconAnchor: [tam / 2, Math.round(tam * 1.21)], popupAnchor: [0, -tam],
-  html: `<span style="--pc:${ok ? '#4b4660' : cor};color:${ok || lumi(cor) < .6 ? '#fff' : '#1a0b2e'}">${ok ? giHTML('_ok') : (giHTML(k) || `<b>${n || ''}</b>`)}</span>${n > 1 && giHTML(k) ? `<em>${n}</em>` : ''}`});
-const giChip = (k, cor) => `<span class="gib" style="--pc:${cor};color:${lumi(cor) < .6 ? '#fff' : '#1a0b2e'}">${giHTML(k)}</span>`;
+// 30/11: missão = "?" grande (como as missões de estranhos no GTA); o resto = desenho da categoria
+const giHTML = k => k === '_m' ? '<b class="gq">?</b>' : GIK.has(k) ? `<i class="gk" style="--gi:url(vendor/gi/k/${k}.svg)"></i>` : '';
+// 30/11: ícone no estilo do radar do GTA: desenho na cor da categoria com contorno preto, centrado no ponto (sem gota)
+const pinoIcon = (k, cor, ok, n, tam = 28) => L.divIcon({className: 'bl' + (ok ? ' ok' : ''), iconSize: [tam, tam], iconAnchor: [tam / 2, tam / 2], popupAnchor: [0, -Math.round(tam / 2)],
+  html: `<span style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span>${ok ? '<i class="okv">✓</i>' : n > 1 ? `<em>${n}</em>` : ''}`});
+const giChip = (k, cor) => `<span class="gib" style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span>`;
+// grupos por categoria: de longe viram UM ícone com o número; ao aproximar se separam
+const raioCl = z => z <= 2 ? 170 : z <= 3 ? 140 : z <= 4 ? 90 : z <= 5 ? 56 : 40;
+function novoCl(k, cor, ate = 7) {
+  if (!L.markerClusterGroup) return L.layerGroup();
+  return L.markerClusterGroup({chunkedLoading: ate >= 7, maxClusterRadius: raioCl, disableClusteringAtZoom: ate, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
+    iconCreateFunction: c => { const n = c.getChildCount(), t = Math.round(32 + Math.min(12, Math.log2(n) * 2.2));
+      return L.divIcon({className: 'bl cl', iconSize: [t, t], iconAnchor: [t / 2, t / 2], html: `<span style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span><em>${n}</em>`}); }});
+}
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
 let tSoFalta = false, tOrdem = true;
@@ -1533,8 +1565,8 @@ function grupos() {
 function iniciarMapa() {
   if (mapa) { mapa.invalidateSize(); return; }
   if (!window.L) { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', () => { if (!document.getElementById('p-mapa').hidden) iniciarMapa(); }, {once: true}); return; } document.getElementById('mapaLeaf').innerHTML = '<p class="vazio">Não deu para carregar o mapa (sem internet?).</p>'; return; }
-  const opc = {crs: L.CRS.Simple, minZoom: 2, maxZoom: 9, zoomSnap: 1, zoomDelta: 1, maxBounds: L.latLngBounds(xy2ll(-13500, -11500), xy2ll(6500, 13500)), maxBoundsViscosity: .8};
-  if (L.Map.GestureHandling) Object.assign(opc, {gestureHandling: true, gestureHandlingOptions: {text: {touch: 'Use dois dedos para mexer no mapa', scroll: 'Use Ctrl + rolagem para dar zoom', scrollMac: 'Use ⌘ + rolagem para dar zoom'}, duration: 1200}});
+  // 30/11: sem o "use dois dedos / Ctrl + rolagem": um dedo arrasta, pinça e rodinha aproximam direto
+  const opc = {crs: L.CRS.Simple, minZoom: 2, maxZoom: 9, zoomSnap: 1, zoomDelta: 1, wheelPxPerZoomLevel: 100, maxBounds: L.latLngBounds(xy2ll(-13500, -11500), xy2ll(6500, 13500)), maxBoundsViscosity: .8};
   if (L.Control.FullScreen) Object.assign(opc, {fullscreenControl: true, fullscreenControlOptions: {title: 'Tela cheia', titleCancel: 'Sair da tela cheia', forcePseudoFullscreen: true}});
   mapa = L.map('mapaLeaf', opc);
   L.tileLayer('tiles/{z}/{z},{y},{x}.webp', {zoomOffset: -2, minZoom: 2, maxZoom: 9, minNativeZoom: 2, maxNativeZoom: 8, noWrap: true,
@@ -1544,12 +1576,12 @@ function iniciarMapa() {
   const v0 = vistaHash();
   mapa.setView(v0 ? xy2ll(v0.x, v0.y) : xy2ll(-2200, 300), v0 ? Math.round(v0.z) : 4);
   camVia = L.layerGroup(); camRot = L.layerGroup();
-  camPontos = L.markerClusterGroup ? L.markerClusterGroup({chunkedLoading: true, maxClusterRadius: 36, disableClusteringAtZoom: 6, showCoverageOnHover: false, spiderfyOnMaxZoom: true}) : L.layerGroup();
-  camPontos.addTo(mapa); camSegL = L.layerGroup().addTo(mapa);
+  camPontos = L.layerGroup().addTo(mapa); camSegL = L.layerGroup().addTo(mapa);
+  camArea = L.layerGroup().addTo(mapa);
   camItens = L.layerGroup().addTo(mapa); camMeus = L.layerGroup().addTo(mapa);
   carregarPontos().then(() => { camadasUI(); desenharPontos(); desenharSeg(); }).catch(() => {});
   carregarCamadas().then(desenharVias).catch(() => {});
-  mapa.on('zoomend', desenharVias);
+  mapa.on('zoomend', desenharVias); mapa.on('zoomend', aplicarVis); aplicarVis();
   mapa.on('popupopen', e => {
     if (!celular()) return;
     const pp = e.popup, fn = pp._content, src = pp._source;
@@ -1620,21 +1652,36 @@ function popupLugar(id) {
   return `<div class="pop mgp"><div class="mgH" style="--pc:${cor}">${giChip(um ? '_' + t0 : '_l', cor)}<div><b>${esc(g.l.rot)}</b><span>${um ? TIPO_N[t0] + (g.its.length > 1 ? 's' : '') : 'Vários'} · ${pz[0]} ${pz[1]}</span></div></div>${g.l.foto ? `<img src="fotos/${g.l.foto}.jpg" alt="" loading="lazy">` : ''}` +
     g.its.map(it => `<div class="pi${feito.has(it.id) ? ' feito' : ''}">${ck(it.id, it.nome)}<div><span>${esc(it.nome)}</span><small>${TIPO_N[it.tipo]} · <a href="#" data-goto="${it.id}">ver na lista</a></small></div></div>`).join('') + '</div>';
 }
+// 30/11: o círculo tracejado (só se sabe a região) aparece só com o ponto aberto, não enche mais o mapa
+let CLi = {}, CLs = null, CL = {}, camArea = null;
+function abrirQuando(m, ok) { // o agrupador põe o pino no mapa só quando ele entra na tela: espera ele existir
+  const tenta = n => { if (!ok()) return; if (m._map) { m.openPopup(); return; } if (n < 40) setTimeout(() => tenta(n + 1), 120); };
+  tenta(0);
+}
 function desenharItens() {
   if (!mapa) return;
-  camItens.clearLayers();
+  for (const g of Object.values(CLi)) g.clearLayers();
+  camArea.clearLayers();
+  const lotes = {};
+  let sel = null;
   for (const [id, g] of grupos()) {
-    const n = g.its.length, tipos = new Set(g.its.map(i => i.tipo));
-    const cor = tipos.size === 1 ? COR[g.its[0].tipo] : '#f6eefc';
+    const n = g.its.length, tipos = new Set(g.its.map(i => i.tipo)), tk = tipos.size === 1 ? g.its[0].tipo : 'x';
+    const cor = tk === 'x' ? '#f6eefc' : COR[tk];
     const ok = g.its.every(i => feito.has(i.id)), ll = xy2ll(g.l.x, g.l.y);
-    if (ehArea(g.l)) L.circle(ll, {radius: g.l.r / 128, color: cor, weight: 2, dashArray: '6 6', fillOpacity: .08, interactive: false}).addTo(camItens);
-    const tam = 32 + Math.min(10, Math.sqrt(n) * 2);
-    const mk = L.marker(ll, {icon: pinoIcon(tipos.size === 1 ? '_' + g.its[0].tipo : '', cor, ok, n, tam), title: g.l.rot, riseOnHover: true});
+    const mk = L.marker(ll, {icon: pinoIcon(tk === 'x' ? '_l' : '_' + tk, cor, ok, n, 34), title: g.l.rot, riseOnHover: true});
     mk.bindPopup(() => popupLugar(id), {maxWidth: 300, minWidth: 220, autoPanPaddingTopLeft: [10, 60]});
-    mk.on('popupopen', () => { lugarSel = id; if (mk._icon) mk._icon.classList.add('sel'); }); mk.on('popupclose', () => { if (mk._icon) mk._icon.classList.remove('sel'); }); mk.on('popupclose', () => { if (lugarSel === id) lugarSel = null; });
-    mk._lugar = id; mk.addTo(camItens);
+    mk.on('popupopen', () => { lugarSel = id; if (mk._icon) mk._icon.classList.add('sel');
+      camArea.clearLayers(); if (ehArea(g.l)) L.circle(ll, {radius: g.l.r / 128, color: cor, weight: 2, dashArray: '6 6', fillOpacity: .1, interactive: false}).addTo(camArea); });
+    mk.on('popupclose', () => { if (mk._icon) mk._icon.classList.remove('sel'); camArea.clearLayers(); if (lugarSel === id) lugarSel = null; });
+    mk._lugar = id; (lotes[tk] = lotes[tk] || []).push(mk);
+    if (id === lugarSel) sel = mk;
   }
-  if (lugarSel) camItens.eachLayer(m => { if (m._lugar === lugarSel) m.openPopup(); });
+  // missões, armas e carros: agrupam só bem de longe (até o zoom 4) e se separam a partir do 5
+  for (const [k, ms] of Object.entries(lotes)) {
+    if (!CLi[k]) { CLi[k] = novoCl(k === 'x' ? '_l' : '_' + k, k === 'x' ? '#f6eefc' : COR[k], 5); CLi[k].addTo(camItens); }
+    if (CLi[k].addLayers) CLi[k].addLayers(ms); else ms.forEach(m => m.addTo(CLi[k]));
+  }
+  if (sel) { const alvo = lugarSel; abrirQuando(sel, () => lugarSel === alvo); }
 }
 function popupPonto(id) {
   const p = OPid[id], v = OPkind[p.kind], ok = feito.has(id);
@@ -1644,10 +1691,12 @@ function popupPonto(id) {
     (v.marca ? `<button type="button" class="achei${ok ? ' sim' : ''}" data-achei="${id}" aria-pressed="${ok}">${ok ? '✓ Encontrado (tocar desfaz)' : 'Marcar como encontrado'}</button><div class="mgProg"><span style="width:${tot.length ? Math.round(f * 100 / tot.length) : 0}%"></span></div><small>${esc(v.nome)}: ${f} de ${tot.length}</small>` : '') +
     `<div class="mgPe"><button type="button" data-link-ponto="${id}">🔗 Copiar link</button>${v.marca ? `<a href="#" data-goto="${id}">Ver na lista</a>` : ''}</div></div>`;
 }
+// 30/11: zoom mínimo das camadas "de cidade" (lojas, comida, transporte…): de longe elas só poluem
+const ZMIN = {shop: 6, food: 6, transport: 6, building: 6, other: 6, hotel: 6, nature: 6, civic: 5, leisure: 5};
 function desenharPontos() {
   if (!mapa || !OP) return;
-  camPontos.clearLayers(); marcadores = {};
-  const lote = [];
+  for (const g of Object.values(CL)) g.clearLayers(); marcadores = {};
+  const lotes = {};
   for (const p of OP) {
     if (!camadas.has(p.kind) && p.id !== popSel) continue;
     const ok = feito.has(p.id); if (ok && soFaltaMapa && p.id !== popSel) continue;
@@ -1655,15 +1704,32 @@ function desenharPontos() {
     const mk = L.marker(xy2ll(p.x, p.y), {icon: pinoIcon(GIK.has(p.kind) ? p.kind : 'other', v.cor, ok, 0, 28), title: p.nome, keyboard: false});
     mk.bindPopup(() => popupPonto(p.id), {maxWidth: 290});
     mk.on('popupopen', () => { popSel = p.id; if (mk._icon) mk._icon.classList.add('sel'); }); mk.on('popupclose', () => { if (mk._icon) mk._icon.classList.remove('sel'); }); mk.on('popupclose', () => { if (popSel === p.id) popSel = null; });
-    marcadores[p.id] = mk; lote.push(mk);
+    marcadores[p.id] = mk; (lotes[p.kind] = lotes[p.kind] || []).push(mk);
   }
-  if (camPontos.addLayers) camPontos.addLayers(lote); else lote.forEach(m => m.addTo(camPontos));
-  // o agrupador acrescenta os pinos aos poucos (chunkedLoading): espera o pino existir antes de abrir a janela
-  if (popSel && marcadores[popSel]) { const m = marcadores[popSel], alvo = popSel;
-    const abrirP = n => { if (popSel !== alvo || marcadores[alvo] !== m) return;
-      if (m._map) { m.openPopup(); return; }
-      if (n < 50) setTimeout(() => abrirP(n + 1), 120); };
-    abrirP(0); }
+  for (const [k, ms] of Object.entries(lotes)) {
+    if (!CL[k]) CL[k] = novoCl(GIK.has(k) ? k : 'other', OPkind[k].cor);
+    if (CL[k].addLayers) CL[k].addLayers(ms); else ms.forEach(m => m.addTo(CL[k]));
+  }
+  aplicarVis();
+  if (popSel && marcadores[popSel]) { const m = marcadores[popSel], alvo = popSel; abrirQuando(m, () => popSel === alvo && marcadores[alvo] === m); }
+}
+// liga/desliga cada grupo conforme o zoom e o botão "Coleção"; ícones menores de longe; aviso do que aparece ao aproximar
+function aplicarVis() {
+  if (!mapa) return;
+  const z = mapa.getZoom();
+  for (const [k, g] of Object.entries(CL)) {
+    const v = OPkind[k] || {}, ver = z >= (ZMIN[k] || 0) && !(colOff && v.grupo !== 'Lugares');
+    if (ver && !camPontos.hasLayer(g)) camPontos.addLayer(g); else if (!ver && camPontos.hasLayer(g)) camPontos.removeLayer(g);
+  }
+  mapa.getContainer().style.setProperty('--bs', z <= 3 ? .74 : z === 4 ? .84 : z === 5 ? .92 : 1);
+  zDica();
+}
+function zDica() {
+  const el = document.getElementById('zDica'); if (!el || !mapa) return;
+  const z = mapa.getZoom(), falta = OP ? [...camadas].filter(k => OPkind[k] && (ZMIN[k] || 0) > z && OP.some(p => p.kind === k)) : [];
+  const fase = z <= 4 ? ['Longe', 'grupos com número; toque num grupo para chegar perto'] : z <= 6 ? ['Médio', 'grupos menores; aproxime mais para separar tudo'] : ['Perto', 'cada ícone é um ponto'];
+  el.innerHTML = `<span class="zb">${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `<i class="${i <= z ? 'on' : ''}"></i>`).join('')}</span><b>${fase[0]}</b> · ${fase[1]}` +
+    (falta.length ? `<br><small>Aparecem ao aproximar: ${falta.map(k => esc(OPkind[k].nome.split(/[ ,(]/)[0])).join(', ')}</small>` : '');
 }
 // segredos (posição aproximada pela região citada)
 const SG = SEGREDOS.map(s => { const ex = typeof EXATO_S !== 'undefined' && EXATO_S['s:' + s[0]];
@@ -1675,15 +1741,16 @@ const SGid = Object.fromEntries(SG.map(s => [s.id, s]));
 const vistos = new Set();
 function desenharSeg() {
   if (!mapa) return;
-  camSegL.clearLayers(); if (!camSeg) return;
-  const por = new Map();
+  if (!CLs) { CLs = novoCl('_s', '#9b5de5', 6); CLs.addTo(camSegL); }
+  CLs.clearLayers(); if (!camSeg) return;
+  const por = new Map(), lote = [];
   for (const s of SG) { const p = s.pins.find(q => !ehArea(q)) || s.pins[0]; if (!p) continue; const k = p.x + ',' + p.y; if (!por.has(k)) por.set(k, {p, its: []}); por.get(k).its.push(s); }
   for (const {p, its} of por.values()) {
     const ok = its.every(s => feito.has(s.id));
-    L.marker(xy2ll(p.x + 60, p.y - 60), {icon: pinoIcon('_s', '#9b5de5', ok, its.length, 28), title: 'Segredos: ' + p.rot})
-      .bindPopup(() => `<div class="pop"><b>${emo('👁️')} Segredos perto de ${esc(p.rot)}</b><small>Posição aproximada (região)</small>` + its.map(s => `<div class="pi${feito.has(s.id) ? ' feito' : ''}">${ck(s.id, s.nome)}<div><span class="${s.spoiler && !vistos.has(s.id) ? 'spoiler' : ''}" data-ver="${s.id}">${esc(s.nome)}</span><small>${esc(s.cat)} · <a href="#" data-goto="${s.id}">ver</a></small></div></div>`).join('') + '</div>', {maxWidth: 290})
-      .addTo(camSegL);
+    lote.push(L.marker(xy2ll(p.x + 60, p.y - 60), {icon: pinoIcon('_s', '#9b5de5', ok, its.length, 30), title: 'Segredos: ' + p.rot})
+      .bindPopup(() => `<div class="pop mgp"><div class="mgH" style="--pc:#9b5de5">${giChip('_s', '#9b5de5')}<div><b>Segredos perto de ${esc(p.rot)}</b><span>Posição aproximada (região)</span></div></div>` + its.map(s => `<div class="pi${feito.has(s.id) ? ' feito' : ''}">${ck(s.id, s.nome)}<div><span class="${s.spoiler && !vistos.has(s.id) ? 'spoiler' : ''}" data-ver="${s.id}">${esc(s.nome)}</span><small>${esc(s.cat)} · <a href="#" data-goto="${s.id}">ver</a></small></div></div>`).join('') + '</div>', {maxWidth: 290}));
   }
+  if (CLs.addLayers) CLs.addLayers(lote); else lote.forEach(m => m.addTo(CLs));
 }
 function segredos() {
   document.getElementById('lst-seg').innerHTML = `<div class="lh"><b>${emo('👁️')} Segredos</b><span>${SG.filter(s => feito.has(s.id)).length}/${SG.length}</span></div>` + SG.map(s => {
@@ -2094,7 +2161,26 @@ function legendaMapa() {
   const GL = {m: ['_m', '#ffd23f'], a: ['_a', '#ff8a3d'], c: ['_c', '#2fe0c2'], k: ['treasure', '#b07cff'], s: ['_s', '#9b5de5'], l: ['_l', '#7fd1ff']};
   box.innerHTML = LEGTIPOS.map(([t, ico, n, cor]) => `<button type="button" data-leg="${t}" aria-pressed="${on(t)}" style="--tc:${cor}">${giChip(GL[t][0], GL[t][1])}${n}</button>`).join('');
 }
+// 30/11: ajuda do mapa (o que é cada ícone, como o zoom mostra mais coisa)
+const blDemo = (k, cor, extra = '') => `<span class="bl demo${extra.includes('ok') ? ' ok' : ''}"><span style="--pc:${cor}">${giHTML(k)}</span>${extra.includes('ok') ? '<i class="okv">✓</i>' : extra.includes('n') ? '<em>12</em>' : ''}</span>`;
+function ajudaMapa() {
+  const it = (k, cor, nome, txt, ex) => `<div class="ajI">${blDemo(k, cor, ex)}<div><b>${nome}</b>${txt ? `<small>${txt}</small>` : ''}</div></div>`;
+  let h = '<h2 class="chtitle">COMO USAR O MAPA</h2><h3>Quanto mais perto, mais coisa aparece</h3><ol class="ajZ">' +
+    '<li><b>Longe</b> (zoom 2 a 4): cada tipo vira um ícone só, com o número de quantos tem ali. Toque nele e o mapa chega perto.</li>' +
+    '<li><b>Médio</b> (5 e 6): grupos menores; missões, armas e carros já aparecem soltos; nomes de bairros e rodovias.</li>' +
+    '<li><b>Perto</b> (7 a 9): cada ícone é um ponto. Lojas, comida e transporte só aparecem do zoom 6 em diante.</li></ol>' +
+    '<p class="small">Aproximar: pinça com dois dedos, toque duplo, botão + ou rodinha do mouse. Arrastar: um dedo. As bolinhas amarelas no alto mostram o zoom.</p>' +
+    '<h3>Ícones fixos</h3><div class="ajG">' + it('_m', COR.m, 'Missão', 'amarelo') + it('_a', COR.a, 'Arma única', 'laranja') + it('_c', COR.c, 'Carro raro', 'verde-água') +
+    it('_l', '#f6eefc', 'Lugar com várias coisas', 'branco') + it('_s', '#9b5de5', 'Segredo', 'roxo') + it('_eu', '#ffd23f', 'Ponto seu', 'estrela') +
+    it('treasure', '#e0a100', 'Grupo', 'o número diz quantos', 'n') + it('_m', COR.m, 'Já peguei', 'cinza com ✓', 'ok') + '</div>';
+  if (OP) for (const g of ['Colecionáveis', 'Atividades', 'Crime', 'Lugares', 'Outros']) {
+    const ks = Object.entries(OPkind).filter(([k, v]) => v.grupo === g && OP.some(p => p.kind === k)); if (!ks.length) continue;
+    h += `<h3>${g}</h3><div class="ajG">` + ks.map(([k, v]) => it(GIK.has(k) ? k : 'other', v.cor, esc(v.nome), `${OP.filter(p => p.kind === k).length} no mapa${ZMIN[k] ? ' · aparece no zoom ' + ZMIN[k] : ''}`)).join('') + '</div>';
+  }
+  return h + '<p class="small">Para ligar e desligar tipos: botões embaixo do mapa ou o botão de camadas (pilha) à direita.</p>';
+}
 document.addEventListener('click', e => {
+  if (e.target.closest('#fabAjuda')) { folhaFn = ajudaMapa; abrirFolha(); return; }
   const ab = e.target.closest('.ctlAbas [data-pane]');
   if (ab) { painelMapa(ab.dataset.pane); return; }
   if (e.target.closest('#fabBusca')) painelMapa('buscar');
@@ -2102,9 +2188,9 @@ document.addEventListener('click', e => {
   const lg = e.target.closest('[data-leg]');
   if (lg) {
     const t = lg.dataset.leg;
-    if (t === 'k') { colOff = !colOff; if (mapa && camPontos) { if (colOff) mapa.removeLayer(camPontos); else camPontos.addTo(mapa); } }
+    if (t === 'k') { colOff = !colOff; aplicarVis(); }
     else if (t === 's') { camSeg = !camSeg; salvarExtras(); desenharSeg(); }
-    else if (t === 'l') { const lig = !LUG.every(k => camadas.has(k)); LUG.forEach(k => lig ? camadas.add(k) : camadas.delete(k)); salvarCamadas(); if (lig && colOff && mapa && camPontos) { colOff = false; camPontos.addTo(mapa); } carregarPontos().then(() => { desenharPontos(); camadasUI(); }).catch(() => {}); }
+    else if (t === 'l') { const lig = !LUG.every(k => camadas.has(k)); LUG.forEach(k => lig ? camadas.add(k) : camadas.delete(k)); salvarCamadas(); if (lig && colOff) colOff = false; carregarPontos().then(() => { desenharPontos(); camadasUI(); }).catch(() => {}); }
     else { if (tiposOff.has(t)) tiposOff.delete(t); else tiposOff.add(t); desenharItens(); }
     legendaMapa();
     const n = document.querySelector(`[data-leg="${t}"]`); if (n) n.focus();
