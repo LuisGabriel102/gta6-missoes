@@ -363,17 +363,22 @@ body:has(#bandMarca) .leaflet-top{top:76px}
 .gk{display:block;width:60%;height:60%;background:currentColor;-webkit-mask:var(--gi) center/contain no-repeat;mask:var(--gi) center/contain no-repeat}
 /* 30/11: ícones no estilo do radar do GTA: desenho chapado na cor da categoria + contorno preto, centrado no ponto */
 .leaflet-marker-icon.bl{background:none;border:0}
-.bl>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--pc);transform:scale(var(--bs,1));transform-origin:50% 50%;transition:transform .15s;
-  filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000) drop-shadow(0 2px 3px #000b)}
+.bl>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--pc);transform:scale(var(--bs,1));transform-origin:50% 50%;transition:transform .15s}
+/* 30/11 tarde: contorno = cópia preta maior atrás (filtro drop-shadow deixava o zoom com 6.000 ícones em 5 s) */
+.bl>.ct{position:absolute;inset:0;display:grid;place-items:center;color:#000;text-decoration:none;transform:scale(calc(var(--bs,1) * 1.2));transform-origin:50% 50%;transition:transform .15s}
+.bl.demo>span{filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000)}
 .bl .gk{width:100%;height:100%}
 .gq{font:400 1.35em/1 Anton,Impact,'Arial Black',sans-serif;color:var(--pc);display:block}
-.bl>span>.gq{font-size:28px}
+.bl>span>.gq,.bl>.ct>.gq{font-size:28px}
+.bl>.ct .gq{color:#000;-webkit-text-stroke:2px #000}
 .bl.cl>span::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:radial-gradient(#0d0a14cc 55%,#0d0a1400 72%);z-index:-1}
 .bl>em{position:absolute;right:-10px;top:-8px;min-width:19px;height:19px;box-sizing:border-box;border-radius:10px;background:#0d0a14;border:1.5px solid #fff;color:#fff;font:700 11px/16px Inter,sans-serif;font-style:normal;text-align:center;padding:0 4px;transform:scale(var(--bs,1))}
 .bl.ok>span{color:#9a93a8}
 .bl.ok{opacity:.8}
 .bl .okv{position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:#2fe0c2;border:1.5px solid #000;color:#000;font:900 10px/13px Inter,sans-serif;font-style:normal;text-align:center}
 .bl:hover>span,.leaflet-marker-icon.bl:focus>span{transform:scale(calc(var(--bs,1) * 1.18))}
+.bl:hover>.ct,.leaflet-marker-icon.bl:focus>.ct{transform:scale(calc(var(--bs,1) * 1.4))}
+.bl.sel>.ct{transform:scale(1.55)}
 .leaflet-marker-icon.bl.sel{z-index:9999!important}
 .bl.sel>span{transform:scale(1.3);filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000) drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff)}
 .bl.demo{position:relative;display:inline-block;width:32px;height:32px;flex:none;vertical-align:middle}
@@ -598,7 +603,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 </section>
 
 <section id="p-mapa" hidden><main class="band"><div class="wrap">
-  <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. De longe os ícones se juntam em grupos com número; aproxime (rodinha, pinça ou toque no grupo) para separar. Toque num ícone para ver e marcar. O botão <b>?</b> no mapa explica cada ícone.</p>
+  <p class="intro">Mapa de Leonida da comunidade <a href="https://map.gtadb.org" style="color:var(--orange)">gtadb.org</a>, com zoom. Todos os ícones ligados aparecem sempre, em qualquer zoom; para limpar, use o filtro (botões embaixo, camadas ou busca). Toque num ícone para ver e marcar. O botão <b>?</b> no mapa explica cada ícone.</p>
   <div id="mapaCtl"><button type="button" class="fx" id="ctlFechar">← Voltar ao mapa</button>
   <div class="ctlAbas" role="tablist" aria-label="Painel do mapa">
     <button type="button" role="tab" data-pane="buscar" aria-selected="true">🔍 Buscar</button>
@@ -616,7 +621,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
       <button type="button" data-k="x" aria-pressed="false">Nenhuma</button>
     </div>
   </div>
-  <details class="camadas" id="camadasBox" open><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). Aproxime o mapa para ver os ícones.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
+  <details class="camadas" id="camadasBox" open><summary>Camadas do mapa: colecionáveis, atividades e crimes (toque para escolher). O que estiver ligado aparece sempre no mapa.</summary><div id="camadasUI"><p class="small">Carregando…</p></div></details>
   <div class="leg"><span><i style="background:var(--c-mis)"></i>Missões</span><span><i style="background:var(--c-arma)"></i>Armas</span><span><i style="background:var(--c-carro)"></i>Carros</span><span><i style="background:var(--c-col)"></i>Colecionáveis e segredos</span><span><i style="background:#f6eefc"></i>Misturado</span><span>★ seus pontos</span><span>✓ = tudo feito ali</span></div>
   </div>
   <div class="ctlPane" data-pane="buscar">
@@ -1173,9 +1178,9 @@ const EXATO_M = {"m0":[-3805,-3389,"Skunk Apeology 101","o:random-event-017"],"m
 
 // Gerado por exatos2.py (29/11): ponto do lugar citado, casado pelo nome com gtadb.org (CC BY 4.0) e Open GTA 6 Map (CC BY 4.0).
 // id -> [x, y, lugar, fonte]
-const EXATO_M2 = {"m3":[-2272,-5257,"The Rusty Anchor, Key Lento","gtadb L325"],"m5":[-2272,-5257,"The Rusty Anchor, Key Lento","gtadb L325"],"m6":[-2477,-5974,"Three Sheets Liquor, Key Lento","opengta6 liquor-store-002"],"m8":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m9":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m10":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m18":[-3203,-6688,"Barnacle Beauties, Key Lento","opengta6 haircut-004"],"m19":[-1898,-5504,"Manatee's Rest, Key Lento","opengta6 bar-013"],"m23":[-6748,4031,"Gellhorn Outfitters, Port Gellhorn","gtadb L2413"],"m24":[-5354,3462,"Starlet Motel, Port Gellhorn","opengta6 safehouse-003"],"m27":[-5354,3462,"Starlet Motel, Port Gellhorn","opengta6 safehouse-003"],"m29":[-6445,3283,"Moses, Port Gellhorn (quem dá a missão)","opengta6 fence-007"],"m30":[-6445,3283,"Moses, Port Gellhorn (quem dá a missão)","opengta6 fence-007"],"m33":[-4007,4756,"Thrillbilly Mud Club, Route 32, Condado de Kelly","gtadb L512"],"m37":[-4007,4756,"Thrillbilly Mud Club, Route 32, Condado de Kelly","gtadb L512"],"m47":[-1167,17,"El Rincón Notorio, Little Cuba, Vice City","gtadb L2824"],"m53":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m54":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m55":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m56":[-1252,642,"Vice City Gun & Pawn, Rockridge, Vice City","gtadb L2747"],"m57":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m58":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m59":[1722,1123,"Cafe Orquídea, Vice Beach","opengta6 cafe-takeout-089"],"m60":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m61":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m62":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m63":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m64":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m67":[-6432,3696,"Dunk's Trailer, Port Gellhorn (quem dá a missão)","opengta6 fence-008"],"m78":[-817,4360,"Sundown Private Airfield, Sundown, Waning Sands","gtadb L1566"],"m79":[-7335,3252,"Wild Hog Airfield, Port Gellhorn","gtadb L1554"],"m88":[-355,1741,"Courtyard Bar, Vice City","opengta6 bar-040"]};
-const EXATO_S = {"s:golden-ak-palmer-fishing":[-5357,-3136,"Palmer Fishing Warehouse, Watson Bay","opengta6 gang-operation-011"],"s:ghost-ship-cursed-knife":[664,6331,"St. Lucia Lighthouse, Little Hardin Island","gtadb L3422"],"s:marbelle-hotel-silent-hill":[-647,662,"Marbelle Hotel, Crosstown, Vice City","gtadb L1690"],"s:tiny-arthur-chihuahua":[-272,3738,"Frontier Adventure Golf, Waning Sands","opengta6 mini-golf-002"],"s:liberty-city-mob-memoir":[-2352,-5530,"Jason's House, Key Lento","gtadb L266"],"s:ocean-view-hotel-vintage-pack":[1946,649,"Ocean View Hotel, Shore Dr, Ocean Beach, Vice Beach","gtadb L36"],"s:port-gellhorn-missing-persons":[-5366,3476,"Starlet Motel, Historic Route 628, Condado de Kelly","gtadb L304"],"s:three-sheets-talking-parrots":[-2477,-5974,"Three Sheets Liquor, Key Lento","opengta6 liquor-store-002"],"s:grotti-cheetah-95":[-19,-932,"Pegassi Residences","opengta6 safehouse-006"]};
-const EXATO2 = {"a16":[-3974,-4083,"Crabshack VF5 SMG (Unique Variant)","opengta6 weapon-spawn-024"],"c0":[-3066,-3544,"Truffade Thrax","opengta6 vehicle-spawn-060"],"c6":[-6740,2499,"Annis Elegy (Drift)","opengta6 standout-vehicle-116"],"c28":[-1632,-1802,"Bravado Banshee (Randy's request)","opengta6 vehicle-request-014"]};
+const EXATO_M2 = {"m3":[-2272,-5257,"The Rusty Anchor, Key Lento","gtadb L325"],"m5":[-2272,-5257,"The Rusty Anchor, Key Lento","gtadb L325"],"m6":[-2477,-5974,"Three Sheets Liquor, Key Lento","opengta6 liquor-store-002"],"m8":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m9":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m10":[-2000,-5712,"Kenton, Key Lento (quem dá a missão)","opengta6 fence-014"],"m11":[-2355,-5533,"Casa do Jason, Key Lento","opengta6 safehouse-001"],"m12":[-2355,-5533,"Casa do Jason, Key Lento","opengta6 safehouse-001"],"m13":[-2355,-5533,"Casa do Jason, Key Lento","opengta6 safehouse-001"],"m18":[-3203,-6688,"Barnacle Beauties, Key Lento","opengta6 haircut-004"],"m19":[-1898,-5504,"Manatee's Rest, Key Lento","opengta6 bar-013"],"m21":[-2355,-5533,"Casa do Jason, Key Lento","opengta6 safehouse-001"],"m23":[-6748,4031,"Gellhorn Outfitters, Port Gellhorn","gtadb L2413"],"m24":[-5354,3462,"Starlet Motel, Port Gellhorn","opengta6 safehouse-003"],"m27":[-5354,3462,"Starlet Motel, Port Gellhorn","opengta6 safehouse-003"],"m29":[-6445,3283,"Moses, Port Gellhorn (quem dá a missão)","opengta6 fence-007"],"m30":[-6445,3283,"Moses, Port Gellhorn (quem dá a missão)","opengta6 fence-007"],"m33":[-4007,4756,"Thrillbilly Mud Club, Route 32, Condado de Kelly","gtadb L512"],"m37":[-4007,4756,"Thrillbilly Mud Club, Route 32, Condado de Kelly","gtadb L512"],"m47":[-1167,17,"El Rincón Notorio, Little Cuba, Vice City","gtadb L2824"],"m53":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m54":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m55":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m56":[-1252,642,"Vice City Gun & Pawn, Rockridge, Vice City","gtadb L2747"],"m57":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m58":[-1210,86,"Yasmani, Vice City (quem dá a missão)","opengta6 fence-013"],"m59":[1722,1123,"Cafe Orquídea, Vice Beach","opengta6 cafe-takeout-089"],"m60":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m61":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m62":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m63":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m64":[-2634,854,"Randy, Vice City (quem dá a missão)","opengta6 fence-009"],"m67":[-6432,3696,"Dunk's Trailer, Port Gellhorn (quem dá a missão)","opengta6 fence-008"],"m78":[-817,4360,"Sundown Private Airfield, Sundown, Waning Sands","gtadb L1566"],"m79":[-7335,3252,"Wild Hog Airfield, Port Gellhorn","gtadb L1554"],"m88":[-355,1741,"Courtyard Bar, Vice City","opengta6 bar-040"]};
+const EXATO_S = {"s:golden-ak-palmer-fishing":[-5357,-3136,"Galpão de pesca Palmer, Watson Bay","opengta6 gang-operation-011"],"s:ghost-ship-cursed-knife":[664,6331,"St. Lucia Lighthouse, Little Hardin Island","gtadb L3422"],"s:marbelle-hotel-silent-hill":[-648,665,"Marbelle Hotel, Crosstown, Vice City","gtadb L1690"],"s:tiny-arthur-chihuahua":[-272,3738,"Minigolfe Frontier Adventure, Waning Sands","opengta6 mini-golf-002"],"s:liberty-city-mob-memoir":[-2352,-5530,"Jason's House, Key Lento","gtadb L266"],"s:ocean-view-hotel-vintage-pack":[1946,649,"Ocean View Hotel, Shore Dr, Ocean Beach, Vice Beach","gtadb L36"],"s:port-gellhorn-missing-persons":[-5366,3476,"Starlet Motel, Historic Route 628, Condado de Kelly","gtadb L304"],"s:three-sheets-talking-parrots":[-2477,-5974,"Three Sheets Liquor, Key Lento","opengta6 liquor-store-002"],"s:grotti-cheetah-95":[-19,-932,"Pegassi Residences","opengta6 safehouse-006"]};
+const EXATO2 = {"a16":[-3974,-4083,"Submetralhadora Crabshack VF5 (variante única)","opengta6 weapon-spawn-024"],"c0":[-3066,-3544,"Truffade Thrax","opengta6 vehicle-spawn-060"],"c6":[-6740,2499,"Annis Elegy (drift)","opengta6 standout-vehicle-116"],"c28":[-1632,-1802,"Bravado Banshee (pedido do Randy)","opengta6 vehicle-request-014"]};
 
 const CAPS = [[1,'Capítulo 1'],[2,'Capítulo 2'],[3,'Capítulo 3'],[4,'Capítulo 4'],[0,'Qualquer']];
 const QUEM = {J:['Jason','j'],L:['Lucia','l'],JL:['Jason e Lucia','jl']};
@@ -1533,16 +1538,27 @@ const lumi = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exe
 const giHTML = k => k === '_m' ? '<b class="gq">?</b>' : GIK.has(k) ? `<i class="gk" style="--gi:url(vendor/gi/k/${k}.svg)"></i>` : '';
 // 30/11: ícone no estilo do radar do GTA: desenho na cor da categoria com contorno preto, centrado no ponto (sem gota)
 const pinoIcon = (k, cor, ok, n, tam = 28) => L.divIcon({className: 'bl' + (ok ? ' ok' : ''), iconSize: [tam, tam], iconAnchor: [tam / 2, tam / 2], popupAnchor: [0, -Math.round(tam / 2)],
-  html: `<span style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span>${ok ? '<i class="okv">✓</i>' : n > 1 ? `<em>${n}</em>` : ''}`});
+  html: `<s class="ct">${giHTML(k) || giHTML('_l')}</s><span style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span>${ok ? '<i class="okv">✓</i>' : n > 1 ? `<em>${n}</em>` : ''}`});
 const giChip = (k, cor) => `<span class="gib" style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span>`;
-// grupos por categoria: de longe viram UM ícone com o número; ao aproximar se separam
-const raioCl = z => z <= 2 ? 170 : z <= 3 ? 140 : z <= 4 ? 90 : z <= 5 ? 56 : 40;
-function novoCl(k, cor, ate = 7) {
-  if (!L.markerClusterGroup) return L.layerGroup();
-  return L.markerClusterGroup({chunkedLoading: ate >= 7, maxClusterRadius: raioCl, disableClusteringAtZoom: ate, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
-    iconCreateFunction: c => { const n = c.getChildCount(), t = Math.round(32 + Math.min(12, Math.log2(n) * 2.2));
-      return L.divIcon({className: 'bl cl', iconSize: [t, t], iconAnchor: [t / 2, t / 2], html: `<span style="--pc:${cor}">${giHTML(k) || giHTML('_l')}</span><em>${n}</em>`}); }});
-}
+// 30/11 tarde (pedido dele): SEM agrupar e sem esconder por zoom: tudo aparece sempre, um em cima do outro; quem limpa é o filtro
+// só os ícones da parte visível (com folga) ficam na página: com 6.000 ícones de uma vez o zoom travava; nada fica escondido na tela
+let GrupoVis = null; // criado na 1ª vez: o Leaflet carrega depois (defer)
+const criarGrupoVis = () => L.Layer.extend({
+  initialize() { this._t = []; this._g = L.layerGroup(); this._q = 0; },
+  onAdd(m) { this._g.addTo(m); m.on('moveend zoomend', this._upd, this); this._upd(); },
+  onRemove(m) { m.off('moveend zoomend', this._upd, this); m.removeLayer(this._g); },
+  addLayer(mk) { this._t.push(mk); this._agenda(); return this; },
+  addLayers(ms) { this._t.push(...ms); this._agenda(); return this; },
+  clearLayers() { this._t = []; this._g.clearLayers(); return this; },
+  hasLayer(mk) { return this._g.hasLayer(mk); },
+  _agenda() { if (this._map && !this._q) this._q = requestAnimationFrame(() => { this._q = 0; this._upd(); }); },
+  _upd() {
+    const m = this._map; if (!m) return;
+    const b = m.getBounds().pad(.6);
+    for (const mk of this._t) { const d = b.contains(mk.getLatLng()); if (d !== this._g.hasLayer(mk)) d ? this._g.addLayer(mk) : this._g.removeLayer(mk); }
+  }
+});
+function novoCl() { GrupoVis = GrupoVis || criarGrupoVis(); return new GrupoVis(); }
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
 let tSoFalta = false, tOrdem = true;
@@ -1716,7 +1732,7 @@ function popupPonto(id) {
     `<div class="mgPe"><button type="button" data-link-ponto="${id}">🔗 Copiar link</button>${v.marca ? `<a href="#" data-goto="${id}">Ver na lista</a>` : ''}</div></div>`;
 }
 // 30/11: zoom mínimo das camadas "de cidade" (lojas, comida, transporte…): de longe elas só poluem
-const ZMIN = {shop: 6, food: 6, transport: 6, building: 6, other: 6, hotel: 6, nature: 6, civic: 5, leisure: 5};
+const ZMIN = {}; // 30/11 tarde: nada some de longe (antes lojas/comida/transporte só do zoom 6)
 function desenharPontos() {
   if (!mapa || !OP) return;
   for (const g of Object.values(CL)) g.clearLayers(); marcadores = {};
@@ -1750,6 +1766,7 @@ function aplicarVis() {
 }
 function zDica() {
   const el = document.getElementById('zDica'); if (!el || !mapa) return;
+  el.innerHTML = ''; return; // 30/11 tarde: sem aviso de zoom (tudo aparece sempre)
   const z = mapa.getZoom(), falta = OP ? [...camadas].filter(k => OPkind[k] && (ZMIN[k] || 0) > z && OP.some(p => p.kind === k)) : [];
   const fase = z <= 4 ? ['Longe', 'grupos com número; toque num grupo para chegar perto'] : z <= 6 ? ['Médio', 'grupos menores; aproxime mais para separar tudo'] : ['Perto', 'cada ícone é um ponto'];
   el.innerHTML = `<span class="zb">${[2, 3, 4, 5, 6, 7, 8, 9].map(i => `<i class="${i <= z ? 'on' : ''}"></i>`).join('')}</span><b>${fase[0]}</b> · ${fase[1]}` +
@@ -2189,14 +2206,12 @@ function legendaMapa() {
 const blDemo = (k, cor, extra = '') => `<span class="bl demo${extra.includes('ok') ? ' ok' : ''}"><span style="--pc:${cor}">${giHTML(k)}</span>${extra.includes('ok') ? '<i class="okv">✓</i>' : extra.includes('n') ? '<em>12</em>' : ''}</span>`;
 function ajudaMapa() {
   const it = (k, cor, nome, txt, ex) => `<div class="ajI">${blDemo(k, cor, ex)}<div><b>${nome}</b>${txt ? `<small>${txt}</small>` : ''}</div></div>`;
-  let h = '<h2 class="chtitle">COMO USAR O MAPA</h2><h3>Quanto mais perto, mais coisa aparece</h3><ol class="ajZ">' +
-    '<li><b>Longe</b> (zoom 2 a 4): cada tipo vira um ícone só, com o número de quantos tem ali. Toque nele e o mapa chega perto.</li>' +
-    '<li><b>Médio</b> (5 e 6): grupos menores; missões, armas e carros já aparecem soltos; nomes de bairros e rodovias.</li>' +
-    '<li><b>Perto</b> (7 a 9): cada ícone é um ponto. Lojas, comida e transporte só aparecem do zoom 6 em diante.</li></ol>' +
-    '<p class="small">Aproximar: pinça com dois dedos, toque duplo, botão + ou rodinha do mouse. Arrastar: um dedo. As bolinhas amarelas no alto mostram o zoom.</p>' +
+  let h = '<h2 class="chtitle">COMO USAR O MAPA</h2><h3>Tudo aparece de uma vez</h3>' +
+    '<p>Todos os ícones ligados aparecem sempre, em qualquer zoom, mesmo um em cima do outro. Para achar o que quer, use o filtro: os botões embaixo do mapa, o botão de camadas (pilha) ou a busca (lupa).</p>' +
+    '<p class="small">Aproximar: pinça com dois dedos, toque duplo, botão + ou rodinha do mouse. Arrastar: um dedo. Se dois ícones estão juntos, aproxime para tocar no certo.</p>' +
     '<h3>Ícones fixos</h3><div class="ajG">' + it('_m', COR.m, 'Missão', 'amarelo') + it('_a', COR.a, 'Arma única', 'laranja') + it('_c', COR.c, 'Carro raro', 'verde-água') +
     it('_l', '#f6eefc', 'Lugar com várias coisas', 'branco') + it('_s', '#9b5de5', 'Segredo', 'roxo') + it('_eu', '#ffd23f', 'Ponto seu', 'estrela') +
-    it('treasure', '#e0a100', 'Grupo', 'o número diz quantos', 'n') + it('_m', COR.m, 'Já peguei', 'cinza com ✓', 'ok') + '</div>';
+    it('treasure', '#e0a100', 'Várias coisas no mesmo lugar', 'o número diz quantas', 'n') +it('_m', COR.m, 'Já peguei', 'cinza com ✓', 'ok') + '</div>';
   if (OP) for (const g of ['Colecionáveis', 'Atividades', 'Crime', 'Lugares', 'Outros']) {
     const ks = Object.entries(OPkind).filter(([k, v]) => v.grupo === g && OP.some(p => p.kind === k)); if (!ks.length) continue;
     h += `<h3>${g}</h3><div class="ajG">` + ks.map(([k, v]) => it(GIK.has(k) ? k : 'other', v.cor, esc(v.nome), `${OP.filter(p => p.kind === k).length} no mapa${ZMIN[k] ? ' · aparece no zoom ' + ZMIN[k] : ''}`)).join('') + '</div>';
