@@ -260,6 +260,27 @@ body:not([data-aba-atual=inicio]) #rtTemp{display:none}
 #lst-colec .m,#lst-seg .m{--tc:var(--c-col);--ti:url(vendor/emoji/1f48e.svg)}
 #lst-seg .m{--ti:url(vendor/emoji/1f441.svg)}
 #lst-trofeus .m{--tc:var(--c-tro);--ti:url(vendor/emoji/1f3c6.svg)}
+#lst-trofeus .m{scroll-margin-top:130px}
+.plTopo{background:var(--card);border:2px solid var(--c-tro);border-radius:16px;padding:14px;margin:4px 0 12px}
+.plL{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.plN{font-size:16px;color:var(--soft)}.plN b{font-size:34px;color:var(--c-tro);margin-right:4px}.plF{font-size:16px;color:var(--soft)}.plF b{color:var(--ink);font-size:20px}
+.plBar{height:14px;border-radius:99px;background:var(--card2);overflow:hidden}.plBar i{display:block;height:100%;background:var(--c-tro);border-radius:99px}
+.plPt{margin:14px 0 6px;font-weight:800;color:var(--ink)}
+.plIr{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:6px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.plIr span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c-tro);color:#1a0b2e;font-weight:800}
+details.plFase{margin:12px 0;border-radius:14px;background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--fc);overflow:hidden}
+details.plFase>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:10px 14px;font-weight:800;font-size:16px;color:var(--fc);cursor:pointer;list-style:none}
+details.plFase>summary::-webkit-details-marker{display:none}
+details.plFase>summary::after{content:"▾";color:var(--soft);margin-left:6px}details.plFase:not([open])>summary::after{content:"▸"}
+.plC{margin-left:auto;font-size:14px;color:var(--soft);font-weight:700}
+.plE{margin:0;padding:0 14px 10px}
+details.pl{margin-top:8px}
+details.pl>summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--teal);font-weight:800}
+.pt{font-size:13px;font-weight:600;color:var(--soft)}
+.pq{margin:2px 0 6px;color:var(--orange);font-weight:700}
+details.pl ol{margin:4px 0 10px 20px;padding:0}details.pl li{margin:6px 0;line-height:1.5}
+.pa{margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,106,61,.14);border-left:4px solid #ff6a3d;line-height:1.5}
+.pv{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#c4302b;color:#fff!important;text-decoration:none;font-weight:800}
 #lst-100 .m{--tc:var(--c-cem);--ti:url(vendor/emoji/2705.svg)}
 .m[style*="--ti"],#lista .m,#lst-armas .m,#lst-armas2 .m,#lst-carros .m,#lst-carros2 .m,#lst-ganhos .m,#lst-colec .m,#lst-seg .m,#lst-trofeus .m,#lst-100 .m,#gateBox .m{border-left:6px solid var(--tc)}
 #lista .nm,#lst-armas .nm,#lst-armas2 .nm,#lst-carros .nm,#lst-carros2 .nm,#lst-ganhos .nm,#lst-seg .nm,#lst-trofeus .nm,#lst-100 .nm,#gateBox .nm{padding-left:34px;position:relative}
@@ -464,7 +485,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   .info,.en,.small,.leg,.tg{font-size:max(.875rem,14px)}
   .tg{padding:3px 8px;white-space:normal}
   /* lista compacta: nome + etiquetas; tocar no nome abre o resto */
-  html:not(.abertos) .m.temDet:not(.aberto)>div>:not(.nm):not(.tags){display:none}
+  html:not(.abertos) .m.temDet:not(.aberto)>div>:not(.nm):not(.tags):not(.pl){display:none}
   html:not(.abertos) .m.temDet>div>.nm{cursor:pointer;position:relative;padding-right:34px;min-height:34px}
   html:not(.abertos) .m.temDet>div>.nm::after{content:'▾';position:absolute;right:2px;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--card2);color:var(--ink);font-size:15px}
   html:not(.abertos) .m.temDet.aberto>div>.nm::after{content:'▴'}
@@ -666,7 +687,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
 </div></main></section>
 
 <section id="p-trofeus" hidden><main class="band"><div class="wrap">
-  <p class="intro">Os 55 troféus do PS5, com o que cada um pede. Os marcados "pode ser perdível" ainda não foram confirmados: na dúvida, faça antes de avançar a história.</p>
+  <p class="intro">🏆 Guia da platina: os 55 troféus com o nome do jogo em português, na ordem para fazer. Toque em "Como fazer" para ver o passo a passo de cada um.</p>
   <div class="row1"><button type="button" class="tog" id="togOrdem" aria-pressed="true">Em ordem para fazer</button> <button type="button" class="tog" id="togTro" aria-pressed="false">Esconder conquistados</button></div>
   <div class="line" id="lst-trofeus"></div>
   <h2 class="chtitle">PARA OS 100%</h2>
@@ -1166,6 +1187,138 @@ const ROTEIRO_TRO = [
   [14, 1]],
 ];
 
+// Guia da platina (02/12/2026). Nomes e textos oficiais em PT-BR (TechTudo e República DG, iguais nos dois).
+// Passo a passo resumido com as minhas palavras a partir dos guias da Solo Jugadores (solojugadores.com/pt), Rackoon e Caverna Games.
+// Quando nenhum guia explica, está escrito que ainda não se sabe (nada inventado).
+// TRO_PT[n] = [nome oficial em PT, o que o jogo pede (texto oficial)]
+const TRO_PT = {
+ 1: ['Vice City cobra caro!', 'Parabéns! Você é uma lenda de Leonida.'],
+ 2: ['Vivendo no Paraíso', 'Conclua "Tá nervoso? Vai pescar".'],
+ 3: ['Paraíso perdido', 'Conclua o capítulo 1.'],
+ 4: ['T***, rabeta, droga e grana', 'Conclua o capítulo 2.'],
+ 5: ['Vice City, baby!', 'Conclua o capítulo 3.'],
+ 6: ['No topo do mundo', 'Conclua o capítulo 4.'],
+ 7: ['Tem que saber a hora de sair', 'Conclua a última missão.'],
+ 8: ['Confia', 'Conclua "Café da manhã pra viagem".'],
+ 9: ['Fechando a conta', 'Conclua "Golpe do cartel".'],
+ 10: ['Questões de família', 'Conclua "Brincadeira de criança".'],
+ 11: ['DWNGRADE', 'Conclua "Atrações principais".'],
+ 12: ['Extraviado', 'Conclua "Turbulência no Aeroporto de Vice City".'],
+ 13: ['Empoderado', 'Conclua "Operação glória brutal".'],
+ 14: ['Longa estrada', 'Conclua 100% do jogo.'],
+ 15: ['Manobras e crânios rachados', 'Conclua 250 acrobacias.'],
+ 16: ['Pau pra toda obra', 'Tente todos os tipos de atividade uma vez.'],
+ 17: ['O atirador', 'Conquiste medalha de ouro em todos os Estandes de Tiro.'],
+ 18: ['Top Fun', 'Vença uma Corrida de Drones da Top Fun em todos os locais.'],
+ 19: ['Sempre no corre', 'Vença 20 corridas diferentes.'],
+ 20: ['Pega na minha vara', 'Derrote o Cal em um desafio de Pesca.'],
+ 21: ['Meia-lua e soco', 'Conclua um jogo de fliperama.'],
+ 22: ['Rumo à reabilitação', 'Conclua a última missão da Andy.'],
+ 23: ['Não foi acidente de barco', 'Conclua a última missão de Kenton.'],
+ 24: ['Estrada solitária', 'Conclua a última missão do Billy.'],
+ 25: ['Estranhos e doidos', 'Conclua 8 segmentos de missões para pessoas desconhecidas ao longo do estado de Leonida.'],
+ 26: ['Oferta e procura', 'Conclua a última missão do Randy.'],
+ 27: ['Spin On This!', 'Conclua a última missão do Tyrone.'],
+ 28: ['Pensamentos positivos', 'Medite em todos os Locais de Meditação em Leonida.'],
+ 29: ['Presa fácil', 'Cace um animal notável para o Bret.'],
+ 30: ['Não toca no meu baralho', 'Complete 3 conjuntos de cartas colecionáveis.'],
+ 31: ['Só no WAiNK', 'Use o WAiNK IT em 100 locais.'],
+ 32: ['Só mais uma coisa', 'Conclua 50 desafios.'],
+ 33: ['Pressão a dois', 'Perca um Nível de Procurado de 4 estrelas com seu parceiro.'],
+ 34: ['Banho de loja', 'Roube 3 lojas consecutivas com seu parceiro sem perder o seu nível de procurado.'],
+ 35: ['Autos achados', 'Descubra 100 veículos.'],
+ 36: ['Pontaria focada', 'Mate 5 inimigos em um único uso do Foco de Combate.'],
+ 37: ['Prenda-me se for capaz', 'Faça uma decolagem improvisada no Aeroporto Internacional de Vice City.'],
+ 38: ['Tanquinho invejável', 'É meio quente dentro desses Rhinos.'],
+ 39: ['Mão leve', 'Roube uma joalheria sem detectarem você.'],
+ 40: ['Sacou, vazou', 'Roube 5 caixas-fortes de banco e escape.'],
+ 41: ['Jogada ensaiada clássica', 'Roube um carro-forte e escape.'],
+ 42: ['O Estado da Curtição', 'Explore toda Leonida.'],
+ 43: ['Fazendo a limpa', 'Roube uma operação ilegal de cada gangue.'],
+ 44: ['No início…', 'Saboreie um coquetel com vista em Ocean Beach.'],
+ 45: ['Infração capital', 'Saia de uma concessionária quebrando tudo como nos velhos tempos.'],
+ 46: ['Bora pro boliche', 'Faça tudo na pista de boliche da Kolt e Associados.'],
+ 47: ['Recorde pessoal', 'Uma parceria massa.'],
+ 48: ['Melhor fazer do que falar', 'Escolhas foram feitas (para melhor ou para pior).'],
+ 49: ['Azar, eu acho', 'Na segunda vez, vai.'],
+ 50: ['A verdade está lá fora', 'Caraca, o que foi isso?'],
+ 51: ['Strike', 'Derrube geral com golpes passando com seu veículo.'],
+ 52: ['Lavou, tá novo', 'Ganhe 250 mil dólares lavando cédulas marcadas por meio dos seus contatos.'],
+ 53: ['Eu mereço', 'Gaste 100 mil em todas as Lojas.'],
+ 54: ['Tudo reservado', 'Compre todas as propriedades de garagem.'],
+ 55: ['Tá na mão', 'Registre 10 veículos no aplicativo Scooter Bros.'],
+};
+
+// Os 18 que ele já tinha em 02/12/2026 (capítulos 1 a 3 terminados). O link #ganhei=... marca estes.
+const TRO_JA_TINHA = [2, 3, 4, 5, 8, 9, 20, 33, 38, 39, 41, 46, 47, 50, 52, 53, 54, 55];
+
+// COMO[n] = {q: quando dá para fazer, p: [passo a passo], a: aviso (perdível / ponto sem volta), t: tempo, s: '?' quando ninguém sabe ainda}
+const COMO = {
+ 28: {q: 'Confira AGORA (é o único troféu que pode já estar perdido).', t: 'Médio: uns 40 minutos rodando o mapa',
+  p: ['Abra Progresso no menu e veja o contador de meditação.',
+      'São 10 lugares e 18 meditações: em 8 lugares o Jason e a Lucia meditam cada um uma vez; o primeiro (varanda) e o último (círculo de pedras) são de uma vez só.',
+      'Lugares: varanda da casa do Jason (Key Lento) · banco de areia a oeste de Capri · píer da torre de vigia em Buckskin Swamp · acampamento na beira do Emerald River · cruzamento do trem com a rodovia em Manifest Canyon · roda-d\'água da fábrica de papel ao sul de Moreau · torre com vista para a mina no Mount Kalaga · cachoeira a noroeste de Tallaloko · pedra na praia a leste de Waning Sands.',
+      'Em cada um: vá com um personagem, medite, troque de personagem e medite de novo.',
+      'Depois dos 8 lugares duplos aparece o 10º: o círculo de pedras no topo do Mount Kalaga, com os dois.'],
+  a: 'A meditação da varanda só existe no capítulo 1 (de manhã, depois de "Caindo na real", seguindo a Lucia até a varanda). Os guias dizem que ela some quando o capítulo acaba. Se ela não aparecer como feita no Progresso, avise: pode ser que este troféu precise de um jogo novo.'},
+ 10: {q: 'Capítulo 4 (história).', t: 'Sai jogando', p: ['Jogue a história até terminar a missão "Brincadeira de criança".', 'A escolha sobre o Gustavo não muda nada: o resultado é o mesmo.']},
+ 11: {q: 'Capítulo 4 (história).', t: 'Sai jogando', p: ['Termine a missão "Atrações principais".']},
+ 12: {q: 'Capítulo 4 (história).', t: 'Sai jogando', p: ['Termine a missão "Turbulência no Aeroporto de Vice City".', 'A escolha sobre o Omar não dá nada a mais.']},
+ 6: {q: 'Fim do capítulo 4.', t: 'Sai jogando', p: ['Termine o capítulo 4. Às vezes o troféu só aparece quando começa a primeira missão do capítulo 5.']},
+ 40: {q: 'Fim do capítulo 4, depois da missão do aeroporto.', t: 'Longo: umas 2 horas',
+  p: ['Depois do golpe do aeroporto, espere a ligação do Yasmani: ela abre a missão das caixas-fortes.',
+      'Na missão: sente perto da janela do café em Ocean Beach, siga o carro-forte até o banco e siga o guarda da maleta.',
+      'Entre enquanto a caixa-forte está aberta, pegue o dinheiro e passe uma das bolsas para o parceiro (é pesado demais para um só).',
+      'Fuja das 4 estrelas: moto rápida no meio do trânsito e depois troque de veículo.',
+      'Repita em 5 das 8 caixas-fortes (Fleeca do aeroporto, Fleeca Tequesta, Lombank Downtown, Fleeca Downtown, Lombank Ocean Beach (2), Fleeca Ocean Beach, Shorefront Ocean Beach).',
+      'Dica: o Yasmani vende por US$ 10.000 o aviso de quando o carro-forte vai a um banco (precisa ter roubado 2 casas de empréstimo antes).'],
+  a: 'A senha/caminho do banco muda a cada assalto: não confie em número decorado.'},
+ 36: {q: 'Já dá para fazer.', t: 'Rápido', p: ['Encha o Foco de Combate antes (ele aumenta meditando e nos estandes de tiro).', 'Ache um grupo de inimigos juntos (uma operação ilegal de gangue serve).', 'Mire e aperte os dois analógicos para ligar o Foco; com um fuzil, derrube 5 antes de o Foco acabar.']},
+ 37: {q: 'Já dá para fazer.', t: 'Rápido', p: ['Vá ao Aeroporto Internacional de Vice City, nos terminais E3 ou E4 (os mais fáceis).', 'Roube um avião de passageiros e decole.', 'Voe até ficar 1 km longe do aeroporto.']},
+ 44: {q: 'Já dá para fazer.', t: 'Rápido', p: ['Vá ao Ocean View Rooftop Bar, em Ocean Beach (bar no terraço).', 'Peça um coquetel no balcão.'], a: 'Só um guia diz o nome do bar; se não der, procure outro bar com vista para o mar em Ocean Beach.'},
+ 45: {q: 'Já dá para fazer (precisa da ferramenta de clonar chave que o Randy dá no capítulo 3).', t: 'Rápido', p: ['Vá à concessionária ao sul de Vice City onde fica o Banshee azul na vitrine.', 'Use a ferramenta de clonar chave no Banshee.', 'Saia acelerando por cima da vitrine.']},
+ 51: {q: 'Já dá para fazer.', t: 'Rápido', p: ['Pegue uma moto (a Maibatsu Sanchez é boa).', 'Numa calçada cheia, passe devagar dando chutes nos pedestres.', 'Um guia diz que são 10 pessoas em 60 segundos.']},
+ 34: {q: 'Já dá para fazer (com o parceiro junto).', t: 'Rápido: uns 10 minutos', p: ['Escolha 3 lojas pequenas (conveniência, lanchonete, bebidas) perto uma da outra.', 'Vá de colete, com bombas adesivas e cura.', 'Roube a primeira e, ainda procurado, vá direto à segunda e à terceira.', 'O troféu pode demorar uns 30 segundos; se não vier, roube uma quarta.']},
+ 21: {q: 'Já dá para fazer.', t: 'Médio', p: ['Jogue um dos 4 jogos até o fim (todos os níveis): Tenebrae Lux, Street Trash III, Time Jackers Rewind ou Bang For Your Buck.', 'Em casa (Key Lento), o videogame da sala tem 3 deles (volta a funcionar no capítulo 3).', 'Bang For Your Buck só nas máquinas de fliperama (Vice City tem 9). Nele: atire nos cervos machos e NÃO nas fêmeas.']},
+ 43: {q: 'Já dá para fazer (muitas aparecem explorando).', t: 'Longo: umas 2–3 horas', p: ['São 9 grupos: Kingfishers, Kolt e Associados, M7, La Polilla Negra, Final Chapter, San4San, PTT Youngin$, Guardia Brothers e criminosos independentes.', 'Roube UMA operação de cada grupo (conta só se pegar todos os objetos importantes, não basta matar os guardas).', 'O progresso por gangue fica no menu Progresso.', 'Sugestões: Kingfishers = Fishing Shacks (chegue de barco pelo sul) · Kolt = Kingpin Bowling (precisa de bomba adesiva) · M7 = Weed Grow (leste de Lummox) · Polilla Negra = Palmer Fishing Warehouse (Watson Bay) · Final Chapter = Farm Fix Meth Lab (Belville) · San4San = JanJak\'s Garage (La Perle) · PTT Youngin$ = Kamar Devon Community Center · Guardia = Casa Guardia (Little Cuba) · independentes = Exotic Animals Front (Key Lento; pergunte 2 vezes ao papagaio: o dinheiro está no duto do gerador).']},
+ 22: {q: 'Lucia, a partir do capítulo 3.', t: 'Médio', p: ['Faça as 5 missões da Andy (só a Lucia faz) até a última.']},
+ 23: {q: 'Jason; o Kenton volta entre os capítulos 2 e 3.', t: 'Longo', p: ['Faça os pedidos do Kenton (Island Dreams, em Key Lento): ele pede achados de naufrágios.', 'Naufrágios: Nuestra Señora del Ocio (leste de Key Lento), de la Noche e de la Ética Laxa (sudeste de Key Lento), e depois Urca de Cinco Torres, Lujuriosa e Urca de Santa Sierra (mais a leste).', 'Venda os achados na loja dele até ele dar a última missão.'], a: 'Ainda não se sabe quantos conjuntos a última missão pede.'},
+ 24: {q: 'A partir do capítulo 2 (Thrillbilly Mud Club, norte de Kelly).', t: 'Médio', p: ['Depois de "Caipiração", faça os 4 trabalhos do Billy (pode ser com qualquer um dos dois).']},
+ 26: {q: 'A partir do capítulo 3.', t: 'Médio', p: ['Com a ferramenta de clonar chave, entregue ao Randy (Balsero) todos os carros de luxo da lista dele.']},
+ 27: {q: 'Jason, a partir do capítulo 3.', t: 'Médio', p: ['Destrua os laboratórios marcados no mapa de Vice City até o Tyrone (La Perle) dar a última missão.']},
+ 29: {q: 'Jason, depois de "Pausa pro café" (capítulo 2).', t: 'Médio', p: ['Atenda a mensagem do Bret Vogel (extremo norte, Lummox) SEM a Lucia junto.', 'Faça as listas de caça dele (rifle de caça; use o Foco para seguir o rastro).', 'O troféu vem ao caçar um dos 8 animais únicos (versões raras) para ele.'], a: 'Os guias ainda não dizem qual animal é. Salve antes de cada caçada.'},
+ 25: {q: 'Ao longo do jogo.', t: 'Longo', p: ['Contam: Kirk, Kyle, Yago, Piloto Pete e mais 4 entre Bret, Randy, Dunk, Kenton e Papa Audacity (faça todas para garantir).', 'NÃO contam: Shirley, Cal, Moses, Billy, Andy, Yasmani, Tyrone, Eddie Acosta.', 'Veja o contador do troféu antes e depois de cada final de história.'], a: 'A corrida contra o Yago tem prazo (ícone de ampulheta) e some se passar. As buscas do Kirk são à noite.'},
+ 16: {q: 'Já dá para fazer.', t: 'Médio', p: ['Faça uma vez cada: pesca, caça, golfe (minigolfe), estande de tiro, sinuca, basquete (uma cesta), fliperama, acrobacia e corrida.']},
+ 17: {q: 'Já dá para fazer.', t: 'Longo: 2–3 horas', p: ['São 2 estandes: Griffin (noroeste de Vice City, 18 ouros) e Rodgers Ranch (nordeste de Port Gellhorn, 24 ouros).', 'Fale com o atendente, pague US$ 5; alugar arma por US$ 10 já basta.', 'Griffin: vale o tempo (a Lucia corre mais rápido); atire rápido, não precisa ser no centro.', 'Rodgers: vale a pontuação (multiplicador até x5): corpo 1–2 vezes e depois cabeça; no "polícia e ladrão", não acerte o policial.']},
+ 18: {q: 'Já dá para fazer.', t: 'Médio', p: ['São 14 lugares (ícone azul no mapa): Hamlet, Watson Bay, Capri, Buckskin Swamp, Balsero, Downtown, Dalton Island (só de barco ou avião), Vice Beach, Waning Sands, Ambrosia, Port Gellhorn, Draper Island, Moreau Sawmill e Millport.', 'Vença UMA corrida de drone em cada lugar.', 'Dica: segure para a frente e evite bater.']},
+ 19: {q: 'Já dá para fazer.', t: 'Longo', p: ['Vença 20 corridas diferentes (o jogo tem 40).', 'Mais perto: Thrillbilly Mud Club (8, norte de Kelly) e Gellhorn International Raceway (11, sul de Port Gellhorn: comece pela corrida de apresentação).', 'Animal Crackers (8) aparece quando você chega perto, em Lummox e Mariana.']},
+ 15: {q: 'Já dá para fazer.', t: 'Longo', p: ['Valem 4 tipos: saltos com veículo (130), passar por baixo de pontes (202), avião entre prédios de lado (40) e salto de paraquedas (25).', 'O mais rápido: passar por baixo das pontes.', 'Para saltos, a moto Maibatsu Sanchez é a mais segura. Vice City, Vice Beach e o aeroporto têm 42 saltos juntos.']},
+ 32: {q: 'Já dá para fazer.', t: 'Longo (muitos saem sozinhos)', p: ['A lista fica em Progresso › Desafios (80, em 8 grupos de 10).', 'Os de lojas saem gastando dinheiro.', 'Faça 50 de qualquer grupo.']},
+ 30: {q: 'Melhor depois da história.', t: 'Longo', p: ['Comece pelos conjuntos menores: Backyard Wrestling (12 cartas) e Delights Dancers (18); depois um de 24.', 'Cartas ficam em ruas, telhados, garagens, cabines telefônicas amarelas, caixas de ferramentas e cofres.', 'Use a aba Colecionáveis deste guia.']},
+ 31: {q: 'Melhor depois da história.', t: 'Longo', p: ['WAiNK é o app do celular: segure o direcional para cima, aponte e segure R1 quando o controle vibrar.', 'Valem monumentos, curiosidades e esculturas (não vale arte de rua).', 'Progresso › Colecionáveis mostra quantos faltam. Key Lento e Mariana têm mais (28).']},
+ 35: {q: 'Já dá para fazer.', t: 'Médio', p: ['Escaneie 100 veículos diferentes com o WAiNK.', 'Não precisa dirigir: pare numa avenida movimentada e escaneie o trânsito.']},
+ 42: {q: 'Melhor depois da história.', t: 'Longo', p: ['Passe por todas as regiões do mapa até ele ficar todo descoberto.', 'De avião ou helicóptero é mais rápido; comece pelas bordas.']},
+ 13: {q: 'Capítulo 5 (história).', t: 'Sai jogando', p: ['Termine a missão "Operação glória brutal".']},
+ 7: {q: 'Fim da história.', t: 'Sai jogando', p: ['Termine a última missão. O final escolhido não muda o troféu.', 'Faça um save manual antes de "Abe honesto" e outro antes de "Sob custódia".'],
+  a: 'Ao começar "Sob custódia" você vai direto às 2 últimas missões, sem voltar ao mapa. Para o final bom: relação no máximo, perfil Profissional e US$ 2.000.000 na Poupança da Família ANTES disso. Depois do fim o mapa volta aberto para o resto da platina.'},
+ 48: {q: 'Vai somando sozinho.', t: 'Sai jogando', p: ['São umas 500 ações que mexem no seu Perfil Criminal (boas ou ruins).', 'Continue jogando: ele cai sozinho.']},
+ 49: {q: '?', t: '?', s: '?', p: ['Nenhum guia descobriu ainda o que este pede ("Na segunda vez, vai.").', 'Quando aparecer, eu atualizo aqui.']},
+ 14: {q: 'Depois da história.', t: 'Muito longo', p: ['A lista do que falta aparece em Progresso › Estatísticas › Completado em 100% (só depois da história).', 'Tudo o que você já fez conta.', 'Deixe desafios e acrobacias para o fim. A lista "Para os 100%" aqui embaixo ajuda.'], a: 'Nada feito com trapaça (código) conta.'},
+ 1: {q: 'No fim.', t: '', p: ['Sai sozinha quando o último troféu cair.', 'Não use trapaças (códigos): enquanto estiverem ligadas, os troféus não saem.']},
+};
+
+// Ordem do guia para quem terminou o capítulo 3 (02/12/2026)
+const FASES_PLAT = [
+ ['⚠️ Primeiro: confira isto', '#ff6a3d', 'O único troféu que pode já ter passado. Leva 1 minuto para conferir no menu.', [28]],
+ ['📖 Agora: capítulo 4 da história', '#ffd23f', 'Saem sozinhos jogando. Faça um save manual no começo de cada missão.', [10, 11, 12, 6]],
+ ['⚡ Rápidos: dá para fazer hoje', '#2fe0c2', 'Cada um leva poucos minutos. Bons para quando cansar da história.', [37, 44, 45, 51, 36, 34, 21]],
+ ['💰 Crimes (fim do capítulo 4)', '#ff8a3d', 'Depois do golpe do aeroporto o Yasmani libera as caixas-fortes.', [40, 43]],
+ ['👥 Missões dos personagens', '#b07cff', 'Faça quando aparecerem. Quase todas continuam depois do fim.', [22, 24, 26, 27, 29, 23, 25]],
+ ['🏁 Atividades (aos poucos)', '#7fd1ff', 'Misture com o resto. Muitas avançam sozinhas.', [16, 35, 18, 19, 17, 15, 32]],
+ ['🎬 Fim da história', '#ffd23f', 'Atenção ao ponto sem volta da última parte.', [13, 7]],
+ ['🗺️ Depois da história', '#9be27a', 'O mapa fica todo aberto: coleções e o 100%.', [30, 31, 42, 48, 49, 14, 1]],
+];
+
 // Gerado em 28/11 casando armas únicas e carros raros do guia com o Open GTA 6 Map (CC BY 4.0). id do guia -> [x, y, nome lá, id do ponto]
 const EXATO = {"a0":[-2685,-6056,"Donnie's H&L .38","o:unique-weapon-039"],"a1":[-1335,7145,"Marabunta Grande Type 9","o:unique-weapon-023"],"a2":[-1131,1320,"Backdoor Hobo","o:unique-weapon-058"],"a3":[-3680,1573,"Swamp Bait Akulus","o:weapon-spawn-055"],"a4":[-1394,206,"The Guardian ES18","o:unique-weapon-044"],"a6":[-3298,4241,"Jack Sheepe H&L .38","o:unique-weapon-045"],"a7":[-2318,717,"GRX 556","o:unique-weapon-032"],"a8":[-6459,3681,"Couch Potato Mustang .357","o:weapon-spawn-078"],"a10":[-1993,3942,"Ride Free H&L .38","o:unique-weapon-022"],"a12":[-6382,3226,"Gutterball Moreland 850","o:unique-weapon-002"],"a15":[882,-340,"Cargo H&L .38","o:weapon-spawn-071"],"a17":[-3463,-4487,"Kingfishers Akulus","o:weapon-spawn-073"],"a18":[-2140,-5537,"Mahi Nipper .38","o:unique-weapon-047"],"a19":[-3562,-4078,"Cruel Huntsman's SM-69","o:unique-weapon-036"],"a20":[-1771,-2475,"Honky Tonk Mustang .357","o:unique-weapon-062"],"a21":[-270,1846,"Iron & Oak WCR-1","o:unique-weapon-063"],"a23":[-782,4391,"Pete's KZ-59","o:unique-weapon-074"],"a25":[-4010,8295,"Lyle's H&L .38","o:unique-weapon-009"],"a27":[-7364,-704,"Turnt Nipper .38","o:weapon-spawn-076"],"c1":[826,429,"Truffade Andrew Node's Thrax","o:standout-vehicle-049"],"c3":[930,633,"Grotti Itali RSX","o:vehicle-spawn-111"],"c4":[509,1213,"Progen Royal Ruby Emerus","o:standout-vehicle-044"],"c5":[102,365,"Progen Purple Drank Emerus","o:standout-vehicle-051"],"c7":[560,1280,"Maibatsu Penumbra FF (Paul Walker tribute)","o:standout-vehicle-086"],"c8":[-758,1709,"Pegassi Charred Toros","o:standout-vehicle-041"],"c17":[-2310,678,"Canis Gunrunner Kamacho","o:standout-vehicle-048"],"c18":[-1386,160,"Dundreary Cherry Bomb Chino","o:standout-vehicle-054"],"c19":[-2022,3930,"LCC Monarch Avarus","o:standout-vehicle-030"],"c20":[1834,1482,"Pegassi Valiant Tempesta","o:standout-vehicle-042"],"c21":[1978,563,"Pegassi Gold Rush Tempesta","o:standout-vehicle-090"],"c22":[-359,-1212,"Pegassi Mojito Tempesta","o:standout-vehicle-271"],"c23":[-980,1376,"Pfister Growler (Vanessa's)","o:standout-vehicle-112"],"c24":[-6842,3971,"Vapid Firebug Dominator","o:standout-vehicle-029"],"c25":[-1264,1206,"Declasse Pink Gin Tulip","o:standout-vehicle-045"],"c26":[-4006,8298,"Declasse Martha's Vamos","o:standout-vehicle-001"],"c27":[-2739,4554,"Pegassi Gold Rope Infernus","o:standout-vehicle-022"],"c29":[-1395,3046,"Ocelot Bloodless Jugular","o:standout-vehicle-038"],"c30":[886,1283,"Pegassi Lustrous Toros","o:standout-vehicle-140"],"c31":[585,2850,"Buckingham Diamond Jubilee","o:standout-vehicle-201"],"c32":[455,1375,"Grotti Dolce Vita RSX","o:standout-vehicle-224"],"c33":[-1046,-2675,"Granforma Tsunami Zorrusso","o:standout-vehicle-068"],"c35":[606,371,"Pegassi Dante's Vitello","o:standout-vehicle-248"],"c36":[-7191,596,"Pegassi Splattered Vitello","o:standout-vehicle-115"],"c37":[-7432,603,"Progen Seaspray Emerus","o:standout-vehicle-130"],"c38":[-5533,2239,"Grotti Status RSX","o:standout-vehicle-290"],"c39":[-2573,4237,"Bravado Copperheads Gauntlet","o:standout-vehicle-026"],"c40":[-2771,4077,"Bravado Devil's Rope Gauntlet","o:standout-vehicle-027"]};
 
@@ -1562,27 +1715,44 @@ function novoCl() { GrupoVis = GrupoVis || criarGrupoVis(); return new GrupoVis(
 const GRAU = {p: ['Platina', '#9fd8ff'], o: ['Ouro', '#ffd23f'], a: ['Prata', '#d6d6e6'], b: ['Bronze', '#d08a52']};
 const TIPOT = {h: 'História', a: 'Atividade', c: 'Coleção'};
 let tSoFalta = false, tOrdem = true;
+const nomeTro = t => (typeof TRO_PT !== 'undefined' && TRO_PT[t[0]]) ? TRO_PT[t[0]] : [t[1], t[3]];
 function trofeus() {
   document.getElementById('lst-100').innerHTML = REQ100.map(r => `<div class="m${feito.has('r:' + r[0]) ? ' feito' : ''}">${ck('r:' + r[0], r[1])}<div><div class="nm">${esc(r[1])}<span class="en">${esc(r[2])} · precisa de ${esc(r[3])}</span></div></div></div>`).join('');
-  const f = TROFEUS.filter(t => feito.has('t' + t[0])).length;
-  document.getElementById('nTro').textContent = `${f}/${TROFEUS.length}`;
+  const f = TROFEUS.filter(t => feito.has('t' + t[0])).length, tot = TROFEUS.length;
+  document.getElementById('nTro').textContent = `${f}/${tot}`;
+  const temGuia = typeof COMO !== 'undefined' && typeof FASES_PLAT !== 'undefined';
   const cartaoT = t => {
-      const id = 't' + t[0], g = GRAU[t[2]];
-      return `<div class="m${feito.has(id) ? ' feito' : ''}" id="${id}">${ck(id, t[1])}<div><div class="nm">${esc(t[1])}<span class="en">${esc(t[3])}</span></div>
-        <div class="tags"><span class="tg" style="background:${g[1]};color:#1a0b2e">${g[0]}</span>${TIPOT[t[4]] ? `<span class="tg">${TIPOT[t[4]]}</span>` : ''}${t[5] ? '<span class="tg perde">Pode ser perdível (não confirmado)</span>' : ''}</div>
-        ${t[6] ? `<p class="info">${esc(t[6])}</p>` : ''}</div></div>`;
+    const id = 't' + t[0], g = GRAU[t[2]], pt = nomeTro(t), c = temGuia ? COMO[t[0]] : null, ok = feito.has(id);
+    const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('GTA 6 troféu ' + pt[0]);
+    const como = ok ? '' : c ? `<details class="pl"><summary>${c.s ? '❓ Ainda ninguém descobriu' : '📋 Como fazer'}${c.t && c.t !== '?' ? `<span class="pt">⏱ ${esc(c.t)}</span>` : ''}</summary>
+        ${c.q && c.q !== '?' ? `<p class="pq">🕒 ${esc(c.q)}</p>` : ''}<ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        ${c.a ? `<p class="pa">⚠️ ${esc(c.a)}</p>` : ''}<a class="pv" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeo no YouTube</a></details>`
+      : (t[6] ? `<p class="info">${esc(t[6])}</p>` : '');
+    return `<div class="m${ok ? ' feito' : ''}" id="${id}">${ck(id, pt[0])}<div><div class="nm">${esc(pt[0])}<span class="en">${esc(pt[1])}</span></div>
+      <div class="tags"><span class="tg" style="background:${g[1]};color:#1a0b2e">${g[0]}</span>${!ok && c && c.a ? '<span class="tg perde">⚠️ Atenção</span>' : ''}${ok ? '<span class="tg fica">✓ Você tem</span>' : ''}</div>${como}</div></div>`;
   };
   const mostra = t => !tSoFalta || !feito.has('t' + t[0]);
-  let h = `<div class="lh"><b>Troféus</b><span>${f}/${TROFEUS.length}</span></div>`;
-  if (tOrdem && typeof ROTEIRO_TRO !== 'undefined') {
-    const porN = Object.fromEntries(TROFEUS.map(t => [t[0], t]));
-    ROTEIRO_TRO.forEach(([titulo, expl, ids]) => {
-      const ts = ids.map(n => porN[n]).filter(Boolean);
-      const fe = ts.filter(t => feito.has('t' + t[0])).length;
-      h += `<div class="lh" style="background:var(--bg)"><b style="font-size:15px;color:var(--orange)">${esc(titulo)}</b><span>${fe}/${ts.length}</span></div>`
-        + `<p class="info" style="margin:0;padding:8px 14px 10px">${esc(expl)}</p>`
-        + ts.filter(mostra).map(cartaoT).join('');
+  const porN = Object.fromEntries(TROFEUS.map(t => [t[0], t]));
+  let h = '';
+  if (temGuia) {
+    const ordem = FASES_PLAT.flatMap(x => x[3]);
+    const prox = ordem.filter(n => !feito.has('t' + n) && COMO[n] && !COMO[n].s).slice(0, 3);
+    h += `<div class="plTopo"><div class="plL"><span class="plN"><b>${f}</b> de ${tot}</span><span class="plF">${f >= tot ? '🏆 Platina!' : 'faltam <b>' + (tot - f) + '</b>'}</span></div>
+      <div class="plBar" role="img" aria-label="${f} de ${tot} troféus"><i style="width:${Math.round(f / tot * 100)}%"></i></div>
+      ${prox.length ? `<p class="plPt">👉 Próximos passos</p>${prox.map((n, i) => `<button type="button" class="plIr" data-irtro="${n}"><span>${i + 1}</span>${esc(nomeTro(porN[n])[0])}</button>`).join('')}` : ''}</div>`;
+  }
+  h += `<div class="lh"><b>Troféus</b><span>${f}/${tot}</span></div>`;
+  if (tOrdem && temGuia) {
+    const usados = new Set();
+    FASES_PLAT.forEach(([titulo, cor, expl, ids]) => {
+      const ts = ids.map(n => porN[n]).filter(Boolean); ts.forEach(t => usados.add(t[0]));
+      const fe = ts.filter(t => feito.has('t' + t[0])).length, lista = ts.filter(mostra);
+      if (!lista.length) return;
+      h += `<details class="plFase" style="--fc:${cor}"${fe < ts.length ? ' open' : ''}><summary><span>${esc(titulo)}</span><span class="plC">${fe}/${ts.length}</span></summary>
+        <p class="info plE">${esc(expl)}</p>${lista.map(cartaoT).join('')}</details>`;
     });
+    const resto = TROFEUS.filter(t => !usados.has(t[0]) && mostra(t));
+    if (resto.length) h += `<details class="plFase" style="--fc:var(--teal)"><summary><span>✅ Os que você já pegou</span><span class="plC">${resto.filter(t => feito.has('t' + t[0])).length}/${resto.length}</span></summary>${resto.map(cartaoT).join('')}</details>`;
   } else h += TROFEUS.filter(mostra).map(cartaoT).join('');
   document.getElementById('lst-trofeus').innerHTML = h;
 }
@@ -1957,6 +2127,8 @@ document.addEventListener('click', e => {
     salvarCamadas(); camadasUI(); desenharPontos(); return; }
   if (e.target.closest('#bMarcar')) { marcando = !marcando; syncMarcar(); return; }
   if (e.target.closest('#togOrdem')) { tOrdem = !tOrdem; const b = e.target.closest('#togOrdem'); b.setAttribute('aria-pressed', tOrdem); b.textContent = tOrdem ? 'Em ordem para fazer' : 'Por número'; trofeus(); return; }
+  const irT = e.target.closest('[data-irtro]');
+  if (irT) { const el = document.getElementById('t' + irT.dataset.irtro); if (el) { const fz = el.closest('details.plFase'); if (fz) fz.open = true; const d = el.querySelector('details.pl'); if (d) d.open = true; el.scrollIntoView({behavior: 'smooth', block: 'start'}); } return; }
   if (e.target.closest('#togTro')) { tSoFalta = !tSoFalta; e.target.closest('#togTro').setAttribute('aria-pressed', tSoFalta); trofeus(); return; }
   const tk = e.target.closest('#segTipo button');
   if (tk) { fTipo = tk.dataset.k; mapas(); return; }
@@ -2090,7 +2262,7 @@ function marcarDet() {
   document.querySelectorAll('.m').forEach(m => {
     const corpo = m.children[1], nm = corpo && corpo.querySelector(':scope > .nm');
     if (!nm) return;
-    const tem = [...corpo.children].some(c => !c.classList.contains('nm') && !c.classList.contains('tags'));
+    const tem = [...corpo.children].some(c => !c.classList.contains('nm') && !c.classList.contains('tags') && !c.classList.contains('pl'));   // 02/12: o "Como fazer" dos troféus fica sempre à vista
     m.classList.toggle('temDet', tem);
     if (m.id && abertosM.has(m.id)) m.classList.add('aberto');
     if (tem && compacto) { nm.setAttribute('role', 'button'); nm.tabIndex = 0; nm.setAttribute('aria-expanded', m.classList.contains('aberto')); }
@@ -2328,7 +2500,14 @@ regioesUI();
 aplicarAcess();
 montarHist(); tudo(); videos(); iniciarFotos();
 const h0 = location.hash.slice(1);
-if (h0.startsWith('restaurar=')) restaurar(h0.slice(10));
+// 02/12: link #ganhei=2,3,... marca os troféus que ele já tem (também com o app já aberto)
+function ganhei(h) {
+  h.slice(7).split(',').map(Number).filter(n => n >= 1 && n <= 55).forEach(n => feito.add('t' + n));
+  salvar(); tudo(); history.replaceState(null, '', '#trofeus'); abrir('trofeus');
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('ganhei=')) ganhei(h); });
+if (h0.startsWith('ganhei=')) ganhei(h0);
+else if (h0.startsWith('restaurar=')) restaurar(h0.slice(10));
 else if (h0.startsWith('mapa/')) abrir('mapa');
 else if (h0.startsWith('ponto=')) focarPonto(decodeURIComponent(h0.slice(6)));
 else if (['inicio', 'missoes', 'mapa', 'colec', 'trofeus', 'armas', 'carros', 'rapidos', 'videos', 'sobre'].includes(h0)) abrir(h0);
