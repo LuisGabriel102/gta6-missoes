@@ -197,11 +197,12 @@ footer a{color:var(--orange)}
 /* no Map Genie a troca vira uma faixa em cima (não cobre o menu deles) */
 #mapaWrap.genie #mgTroca{position:relative;left:auto;top:auto;transform:none;justify-content:center;align-items:center;margin-top:10px;border-radius:14px}
 #mapaWrap.genie .mgNova{display:inline-flex}
+.mgRec{display:none;width:40px;min-height:40px;margin-left:4px;border-radius:50%;border:1px solid #ffffff44;background:none;color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}#mapaWrap.genie .mgRec{display:inline-block}
 #mapaWrap:not(.genie) #mapaFab{top:62px}
 #mapaWrap.genie #mapaLeaf,#mapaWrap.genie #mapaFab,#mapaWrap.genie #zDica{display:none!important}
 #mapaWrap.genie #mgBox{display:block}
 @media(max-width:760px){body.modoMapa #mgFrame{height:calc(100dvh - 58px - 48px - env(safe-area-inset-bottom,0px));min-height:0;margin:0;border:0;border-radius:0}
-body.modoMapa #mapaWrap.genie #mgTroca{margin:0;border-radius:0;border-width:0 0 1px;height:48px;box-sizing:border-box}#mgTroca{top:8px}#mgTroca button{padding:0 10px;font-size:12.5px}}
+body.modoMapa #mapaWrap.genie #mgTroca{margin:0;border-radius:0;border-width:0 0 1px;height:48px;box-sizing:border-box}#mgTroca{top:8px}#mgTroca button{padding:0 8px;font-size:12.5px}.mgNova{padding:0 9px;margin-left:2px}.mgRec{width:36px!important;margin-left:2px}#mapaWrap.genie #mgTroca{padding:3px 4px}}
 #mapaFab{position:absolute;right:10px;top:10px;z-index:500;display:flex;flex-direction:column;gap:8px}
 #mapaFab button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(26,11,46,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #000a}
 #mapaFab button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
@@ -732,7 +733,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   </div>
   </div>
   <div id="mapaWrap">
-    <div id="mgTroca" role="group" aria-label="Escolher o mapa"><button type="button" data-qmapa="nosso" aria-pressed="true">🗺️ Nosso mapa</button><button type="button" data-qmapa="genie" aria-pressed="false">🧞 Map Genie</button><a class="mgNova" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">↗ Nova aba</a></div>
+    <div id="mgTroca" role="group" aria-label="Escolher o mapa"><button type="button" data-qmapa="nosso" aria-pressed="true">🗺️ Nosso mapa</button><button type="button" data-qmapa="genie" aria-pressed="false">🧞 Map Genie</button><a class="mgNova" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">↗ Nova aba</a><button type="button" class="mgRec" data-mgrec="1" aria-label="Recarregar o Map Genie (depois de fazer o login)">↻</button></div>
     <div id="mapaLeaf"></div>
     <div id="mgBox" hidden><iframe id="mgFrame" title="Map Genie (o site deles, com a sua conta)" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-write"></iframe></div>
     <div id="zDica" aria-live="polite"></div>
@@ -1430,10 +1431,10 @@ const TRO_MAPA = {28: ['meditation'], 18: ['drone'], 17: ['range'], 19: ['race']
  16: ['fishing', 'hunting', 'range', 'arcade', 'hoop', 'race'], 36: ['gang'], 22: [], 35: []};
 
 // 02/12 (melhoria 10): o que mudou, para avisar uma vez quando o app mudar
-const APP_VER = '2026-12-02d';
+const APP_VER = '2026-12-02e';
 const APP_NOVO = [
  ['🧞', 'Map Genie dentro do app', 'No mapa, em cima: "Nosso mapa" ou "Map Genie". O Map Genie é o site deles, com a sua conta: o que você marcar lá fica salvo lá.'],
- ['↗️', 'Se o login não ficar salvo', 'Use o botão "↗ Nova aba", em cima do Map Genie.'],
+ ['↗️', 'Se o login não ficar salvo', 'Faça o login na página que abrir, volte aqui e toque em ↻ (Recarregar). Se mesmo assim pedir login, use o botão ↗ Nova aba.'],
 ];
 
 // Gerado em 28/11 casando armas únicas e carros raros do guia com o Open GTA 6 Map (CC BY 4.0). id do guia -> [x, y, nome lá, id do ponto]
@@ -2828,6 +2829,7 @@ function qualMapa(q, salvarQ) {
   if (salvarQ) try { localStorage.setItem('gta6-qmapa', q); } catch (e) {}
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-qmapa]'); if (b) qualMapa(b.dataset.qmapa, true); });
+document.addEventListener('click', e => { if (e.target.closest('[data-mgrec]')) { const fr = document.getElementById('mgFrame'); fr.src = 'https://mapgenie.io/grand-theft-auto-6/maps/leonida'; } });
 try { if (localStorage.getItem('gta6-qmapa') === 'genie') qualMapa('genie', false); } catch (e) {}
 // 02/12: link #ganhei=2,3,... marca os troféus que ele já tem (também com o app já aberto)
 function ganhei(h) {
