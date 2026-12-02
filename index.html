@@ -197,6 +197,7 @@ footer a{color:var(--orange)}
 /* no Map Genie a troca vira uma faixa em cima (não cobre o menu deles) */
 #mapaWrap.genie #mgTroca{position:relative;left:auto;top:auto;transform:none;justify-content:center;align-items:center;margin-top:10px;border-radius:14px}
 #mapaWrap.genie .mgNova{display:inline-flex}
+.mgEntrar{background:#ffd23f;color:#1a0b2e!important;border-color:#ffd23f!important}
 .mgRec{display:none;width:40px;min-height:40px;margin-left:4px;border-radius:50%;border:1px solid #ffffff44;background:none;color:#fff;font:700 18px Inter,sans-serif;cursor:pointer}#mapaWrap.genie .mgRec{display:inline-block}
 #mapaWrap:not(.genie) #mapaFab{top:62px}
 #mapaWrap.genie #mapaLeaf,#mapaWrap.genie #mapaFab,#mapaWrap.genie #zDica{display:none!important}
@@ -733,7 +734,7 @@ html.contraste .spoiler{filter:none;background:#fff;color:#fff}
   </div>
   </div>
   <div id="mapaWrap">
-    <div id="mgTroca" role="group" aria-label="Escolher o mapa"><button type="button" data-qmapa="nosso" aria-pressed="true">🗺️ Nosso mapa</button><button type="button" data-qmapa="genie" aria-pressed="false">🧞 Map Genie</button><a class="mgNova" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">↗ Nova aba</a><button type="button" class="mgRec" data-mgrec="1" aria-label="Recarregar o Map Genie (depois de fazer o login)">↻</button></div>
+    <div id="mgTroca" role="group" aria-label="Escolher o mapa"><button type="button" data-qmapa="nosso" aria-pressed="true">🗺️ Nosso mapa</button><button type="button" data-qmapa="genie" aria-pressed="false">🧞 Map Genie</button><a class="mgNova mgEntrar" href="https://mapgenie.io/login" target="_blank" rel="noopener">🔑 Entrar</a><a class="mgNova" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener" aria-label="Abrir o Map Genie em nova aba">↗</a><button type="button" class="mgRec" data-mgrec="1" aria-label="Recarregar o Map Genie (depois de fazer o login)">↻</button></div>
     <div id="mapaLeaf"></div>
     <div id="mgBox" hidden><iframe id="mgFrame" title="Map Genie (o site deles, com a sua conta)" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-write"></iframe></div>
     <div id="zDica" aria-live="polite"></div>
@@ -1431,10 +1432,11 @@ const TRO_MAPA = {28: ['meditation'], 18: ['drone'], 17: ['range'], 19: ['race']
  16: ['fishing', 'hunting', 'range', 'arcade', 'hoop', 'race'], 36: ['gang'], 22: [], 35: []};
 
 // 02/12 (melhoria 10): o que mudou, para avisar uma vez quando o app mudar
-const APP_VER = '2026-12-02e';
+const APP_VER = '2026-12-02f';
 const APP_NOVO = [
- ['🧞', 'Map Genie dentro do app', 'No mapa, em cima: "Nosso mapa" ou "Map Genie". O Map Genie é o site deles, com a sua conta: o que você marcar lá fica salvo lá.'],
- ['↗️', 'Se o login não ficar salvo', 'Faça o login na página que abrir, volte aqui e toque em ↻ (Recarregar). Se mesmo assim pedir login, use o botão ↗ Nova aba.'],
+ ['🧞', 'Map Genie dentro do app', 'No mapa, em cima, toque em "Map Genie".'],
+ ['🔑', 'Para entrar com a sua conta', '1) Toque no botão amarelo "🔑 Entrar". 2) Faça o login na página que abrir. 3) Volte aqui e toque em ↻.'],
+ ['↗', 'Se continuar sem a sua conta', 'Toque em ↗ para abrir o Map Genie numa aba própria.'],
 ];
 
 // Gerado em 28/11 casando armas únicas e carros raros do guia com o Open GTA 6 Map (CC BY 4.0). id do guia -> [x, y, nome lá, id do ponto]
